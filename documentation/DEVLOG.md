@@ -94,7 +94,7 @@ of the player over bright covers, and reaction to music.
 
 Device check (reported by the owner, 2026-11-28): Phase 5 approved.
 
-## 2026-11-28 — Phase 6 (awaiting device check)
+## 2026-11-28 — Phase 6 (complete)
 - Landscape layout per theme: two or three columns, eight panels that can be shown, hidden,
   dragged or moved from a menu, column widths, panel heights, switches for favorite, shuffle,
   repeat and the moving background, named profiles, restore of the theme's design.
@@ -112,3 +112,4 @@ measured level of the test tone and that switching off restores it.
 Needs a real device: how the presets sound, clicks while moving sliders, headphone and
 Bluetooth detection, comfort of dragging, and layouts on the owner's screen size.
 
+Device check (reported by the owner, 2026-11-28): Phase 6 approved.
