@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AppearanceTest {
-    @Test fun unknownThemeIsDefault() = assertEquals(ThemeId.DARK_MODERN, ThemeId.fromName("removed"))
+    @Test fun unknownThemeIsDefault() = assertEquals(ThemeId.BOTANICAL, ThemeId.fromName("removed"))
     @Test fun autoFollowsWindow() {
         assertEquals(true, OrientationMode.AUTO.usesLandscape(true))
         assertEquals(false, OrientationMode.AUTO.usesLandscape(false))

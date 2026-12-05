@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.amusic.core.common.AccentColor
 import com.amusic.core.common.EqualizerSettings
 import com.amusic.core.common.OrientationMode
 import com.amusic.core.common.VisualizerSettings
@@ -34,7 +35,7 @@ private const val SCALE = 0.36f
 
 /** The theme's real player drawn small with sample data; touches and screen readers skip it. */
 @Composable
-internal fun ThemePreview(theme: PlayerTheme, landscape: Boolean) {
+internal fun ThemePreview(theme: PlayerTheme, landscape: Boolean, accent: AccentColor) {
     val width = if (landscape) 760 else 360
     val height = if (landscape) 360 else 720
     val title = stringResource(R.string.preview_song)
@@ -70,7 +71,7 @@ internal fun ThemePreview(theme: PlayerTheme, landscape: Boolean) {
         CompositionLocalProvider(
             LocalDensity provides Density(density.density * SCALE, density.fontScale),
         ) {
-            ApplyTheme(theme, dark) {
+            ApplyTheme(theme, dark, accent) {
                 Surface(
                     Modifier.fillMaxSize(),
                     color = Color.Transparent,

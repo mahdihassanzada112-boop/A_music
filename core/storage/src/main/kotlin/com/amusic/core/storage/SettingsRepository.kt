@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.amusic.core.common.AccentColor
 import com.amusic.core.common.AutoBackground
 import com.amusic.core.common.BackgroundCodec
 import com.amusic.core.common.BackgroundScene
@@ -58,6 +59,17 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         .map { ThemeId.fromName(it[THEME_ID]) }
         .distinctUntilChanged()
 
+    fun accent(theme: ThemeId): Flow<AccentColor> = store.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { AccentColor.fromName(it[accentKey(theme)]) }
+        .distinctUntilChanged()
+
+    suspend fun setAccent(theme: ThemeId, accent: AccentColor) {
+        store.edit { it[accentKey(theme)] = accent.name }
+    }
+
+    private fun accentKey(theme: ThemeId) = stringPreferencesKey("accent_${theme.name}")
+
     val orientationMode: Flow<OrientationMode> = store.data
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { OrientationMode.fromName(it[ORIENTATION]) }
@@ -71,11 +83,12 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         store.edit { it[ORIENTATION] = mode.name }
     }
 
-    /** Back to the default theme and automatic orientation; other settings are kept. */
+    /** Back to the default theme, its colours and automatic orientation; other settings are kept. */
     suspend fun resetThemeSettings() {
         store.edit {
             it.remove(THEME_ID)
             it.remove(ORIENTATION)
+            ThemeId.entries.forEach { theme -> it.remove(accentKey(theme)) }
         }
     }
 

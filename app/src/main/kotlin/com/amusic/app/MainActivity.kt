@@ -24,6 +24,7 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val mode by viewModel.themeMode.collectAsStateWithLifecycle()
             val themeId by viewModel.themeId.collectAsStateWithLifecycle()
+            val accent by viewModel.accent.collectAsStateWithLifecycle()
             val current = mode ?: return@setContent
             val theme = themeId?.let(::themeFor) ?: return@setContent
             val dark = when (current) {
@@ -36,7 +37,7 @@ class MainActivity : AppCompatActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
-            ApplyTheme(theme, dark) { AMusicApp(viewModel::onLibraryAccess) }
+            ApplyTheme(theme, dark, accent) { AMusicApp(viewModel::onLibraryAccess) }
         }
     }
 }

@@ -14,8 +14,8 @@ android {
         applicationId = "com.amusic.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("string", "app_name", providers.gradleProperty("APP_NAME").get())
     }
@@ -50,8 +50,8 @@ dependencies {
     implementation(project(":core:audio"))
     implementation(project(":data"))
     implementation(project(":core:theming"))
-    implementation(project(":themes:darkmodern"))
-    implementation(project(":themes:glass"))
+    implementation(project(":themes:botanical"))
+    implementation(project(":themes:lime"))
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

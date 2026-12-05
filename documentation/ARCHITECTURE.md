@@ -35,14 +35,16 @@ Themes read it through the `AudioFeed` interface.
 ## Phase order
 1 Foundation · 2 Local playback and audio chain · 3 Theme contract + Dark Modern and
 Glass UI (portrait and landscape) · 4 Lyrics and visualizers · 5 Background Studio ·
-6 Landscape customization and equalizer · 7 Remaining 8 themes · 8 Video creator ·
+6 Landscape customization and equalizer · 7 New theme set (Botanical, Lime, Arch, Night Blue; replaces
+the earlier themes), accent colours and settings redesign · 8 Video creator ·
 9 Online music · 10 Final testing and release
 
 ## Themes
 A theme implements `PlayerTheme` and sees only `PlayerUi`, `PlayerActions`, `HomeUi` and
 `HomeActions`, never the engine, so switching themes cannot affect playback. Library, search,
 playlists and settings share one implementation styled by the theme's colors, type, shapes
-and background. To add a theme: new module, new `ThemeId`, one line in `app/Themes.kt`.
+and background. To add a theme: new module, new `ThemeId`, one line in `app/Themes.kt`. The listener may replace a
+theme's accent (`AccentColor`); `ApplyTheme` applies it, so themes only read the colour scheme.
 
 ## Background Studio
 - A `BackgroundScene` (core/common) is up to six layers, one per style, plus shared settings

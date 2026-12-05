@@ -10,7 +10,7 @@ include(
     ":app",
     ":core:common", ":core:design", ":core:database", ":core:storage", ":core:audio",
     ":core:theming",
-    ":themes:darkmodern", ":themes:glass",
+    ":themes:botanical", ":themes:lime",
     ":data",
     ":features:home", ":features:library", ":features:settings", ":features:player",
     ":features:studio", ":features:customize",

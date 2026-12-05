@@ -1,6 +1,7 @@
 package com.amusic.core.storage
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.amusic.core.common.AccentColor
 import com.amusic.core.common.AutoBackground
 import com.amusic.core.common.BackgroundSettings
 import com.amusic.core.common.BuiltInPreset
@@ -42,13 +43,17 @@ class SettingsRepositoryTest {
         }
         val repository = SettingsRepository(store)
         repository.setThemeMode(ThemeMode.LIGHT)
-        repository.setThemeId(ThemeId.GLASS)
+        repository.setThemeId(ThemeId.LIME)
         repository.setOrientationMode(OrientationMode.LANDSCAPE)
-        assertEquals(ThemeId.GLASS, repository.themeId.first())
+        repository.setAccent(ThemeId.LIME, AccentColor.BLUE)
+        assertEquals(AccentColor.BLUE, repository.accent(ThemeId.LIME).first())
+        assertEquals(AccentColor.THEME, repository.accent(ThemeId.BOTANICAL).first())
+        assertEquals(ThemeId.LIME, repository.themeId.first())
         assertEquals(OrientationMode.LANDSCAPE, repository.orientationMode.first())
 
         repository.resetThemeSettings()
-        assertEquals(ThemeId.DARK_MODERN, repository.themeId.first())
+        assertEquals(AccentColor.THEME, repository.accent(ThemeId.LIME).first())
+        assertEquals(ThemeId.BOTANICAL, repository.themeId.first())
         assertEquals(OrientationMode.AUTO, repository.orientationMode.first())
         assertEquals(ThemeMode.LIGHT, repository.themeMode.first())
     }
@@ -109,16 +114,16 @@ class SettingsRepositoryTest {
             folder.root.resolve("layout.preferences_pb")
         }
         val repository = SettingsRepository(store)
-        assertEquals(null, repository.landscapeLayout(ThemeId.GLASS).first())
-        repository.updateLandscapeLayout(ThemeId.GLASS) { LandscapeLayout.ThreeColumns }
-        repository.updateLandscapeLayout(ThemeId.DARK_MODERN) { LandscapeLayout.TwoColumns }
-        repository.updateLandscapeLayout(ThemeId.GLASS) { it!!.hide(LandscapePanel.QUEUE) }
+        assertEquals(null, repository.landscapeLayout(ThemeId.LIME).first())
+        repository.updateLandscapeLayout(ThemeId.LIME) { LandscapeLayout.ThreeColumns }
+        repository.updateLandscapeLayout(ThemeId.BOTANICAL) { LandscapeLayout.TwoColumns }
+        repository.updateLandscapeLayout(ThemeId.LIME) { it!!.hide(LandscapePanel.QUEUE) }
         assertEquals(
             LandscapeLayout.ThreeColumns.hide(LandscapePanel.QUEUE),
-            repository.landscapeLayout(ThemeId.GLASS).first(),
+            repository.landscapeLayout(ThemeId.LIME).first(),
         )
-        assertEquals(LandscapeLayout.TwoColumns, repository.landscapeLayout(ThemeId.DARK_MODERN).first())
-        repository.updateLandscapeLayout(ThemeId.GLASS) { null }
-        assertEquals(null, repository.landscapeLayout(ThemeId.GLASS).first())
+        assertEquals(LandscapeLayout.TwoColumns, repository.landscapeLayout(ThemeId.BOTANICAL).first())
+        repository.updateLandscapeLayout(ThemeId.LIME) { null }
+        assertEquals(null, repository.landscapeLayout(ThemeId.LIME).first())
     }
 }

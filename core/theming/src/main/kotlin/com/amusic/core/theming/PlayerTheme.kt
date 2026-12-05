@@ -8,6 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import com.amusic.core.common.AccentColor
 import com.amusic.core.common.LandscapeLayout
 import com.amusic.core.common.LandscapePanel
 import com.amusic.core.common.ThemeId
@@ -68,13 +71,31 @@ val LocalDarkTheme = staticCompositionLocalOf { true }
 val LocalPlayerTheme = staticCompositionLocalOf<PlayerTheme> { error("No player theme provided") }
 
 @Composable
-fun ApplyTheme(theme: PlayerTheme, dark: Boolean, content: @Composable () -> Unit) {
+fun ApplyTheme(
+    theme: PlayerTheme,
+    dark: Boolean,
+    accent: AccentColor = AccentColor.THEME,
+    content: @Composable () -> Unit,
+) {
     CompositionLocalProvider(LocalPlayerTheme provides theme, LocalDarkTheme provides dark) {
         MaterialTheme(
-            colorScheme = theme.colors(dark),
+            colorScheme = theme.colors(dark).withAccent(accent, dark),
             typography = theme.typography,
             shapes = theme.shapes,
             content = content,
         )
     }
+}
+
+/** Light schemes use a deeper shade of the chosen colour so that text stays readable. */
+fun ColorScheme.withAccent(accent: AccentColor, dark: Boolean): ColorScheme {
+    val chosen = Color(accent.argb ?: return this)
+    val main = if (dark) chosen else lerp(chosen, Color.Black, 0.5f)
+    val container = lerp(surface, chosen, 0.25f)
+    return copy(
+        primary = main,
+        onPrimary = if (dark) Color(0xFF121014) else Color.White,
+        secondaryContainer = container,
+        onSecondaryContainer = onSurface,
+    )
 }

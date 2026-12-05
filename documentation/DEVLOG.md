@@ -113,3 +113,10 @@ Needs a real device: how the presets sound, clicks while moving sliders, headpho
 Bluetooth detection, comfort of dragging, and layouts on the owner's screen size.
 
 Device check (reported by the owner, 2026-11-28): Phase 6 approved.
+
+## 2026-12-05 — Phase 7, step 1 (awaiting verification)
+- Botanical and Lime themes replace Dark Modern and Glass UI; a stored old choice falls back
+  to Botanical. Landscape layouts saved for the old themes are no longer shown.
+- Accent colour per theme, chosen on the Skin screen, which also has light/dark/system.
+- Not yet: Arch and Night Blue themes, settings redesign. The preview's search, categories and
+  Explore/Favorites tabs are not part of these themes.
