@@ -1,0 +1,26 @@
+name: Compare signatures
+on:
+  push:
+    branches: [phase7-themes]
+    paths: [.github/workflows/compare-signatures.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print identity and certificate of earlier APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for run in 46130130909 47535853062 47544298365 47546796048; do
+            mkdir "$run"
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n A-Music-debug-apk -D "$run" || continue
+            for apk in "$run"/*.apk; do
+              echo "RESULT run=$run $("$tools"/aapt dump badging "$apk" | grep -o "versionCode='[0-9]*' versionName='[^']*'")"
+              echo "RESULT $("$tools"/apksigner verify --print-certs "$apk" | grep 'certificate SHA-256')"
+              echo "RESULT size=$(stat -c %s "$apk")"
+            done
+          done
