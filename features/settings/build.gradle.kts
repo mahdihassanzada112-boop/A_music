@@ -26,6 +26,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    implementation(project(":core:audio"))
     implementation(project(":core:common"))
     implementation(project(":core:design"))
     implementation(libs.androidx.lifecycle.runtime.compose)

@@ -20,4 +20,10 @@
     <string name="accent_blue">آبی</string>
     <string name="accent_purple">بنفش</string>
     <string name="accent_red">قرمز</string>
+    <string name="settings_playback">تنظیمات پخش</string>
+    <string name="settings_keep_playing">جلوگیری از توقف موسیقی</string>
+    <string name="settings_notifications">تنظیمات اعلان</string>
+    <string name="settings_about">درباره برنامه</string>
+    <string name="settings_version">نسخه %s</string>
+    <string name="settings_close">بستن</string>
 </resources>

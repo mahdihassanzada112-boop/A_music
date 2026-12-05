@@ -120,3 +120,9 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Accent colour per theme, chosen on the Skin screen, which also has light/dark/system.
 - Not yet: Arch and Night Blue themes, settings redesign. The preview's search, categories and
   Explore/Favorites tabs are not part of these themes.
+
+## 2026-12-05 — Phase 7, settings redesign (awaiting verification)
+- Settings is now grouped rows (icon, name, value, arrow) with dialogs for sleep timer,
+  player orientation, language and about. Battery and notification rows open system pages.
+- Light/dark moved to the Skin screen. The user reported only that settings looked unchanged
+  in 0.7.0, which had not touched it.

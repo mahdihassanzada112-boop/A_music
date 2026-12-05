@@ -20,4 +20,10 @@
     <string name="accent_blue">Blue</string>
     <string name="accent_purple">Purple</string>
     <string name="accent_red">Red</string>
+    <string name="settings_playback">Playback settings</string>
+    <string name="settings_keep_playing">Keep music from stopping</string>
+    <string name="settings_notifications">Notification settings</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %s</string>
+    <string name="settings_close">Close</string>
 </resources>
