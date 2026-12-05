@@ -2,7 +2,7 @@ package com.amusic.core.common
 
 /** Player themes. The first entry is the default. */
 enum class ThemeId {
-    BOTANICAL, LIME;
+    BOTANICAL, LIME, ARCH, NIGHT_BLUE;
 
     companion object {
         fun fromName(name: String?): ThemeId = entries.firstOrNull { it.name == name } ?: BOTANICAL

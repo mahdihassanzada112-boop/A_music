@@ -126,3 +126,8 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
   player orientation, language and about. Battery and notification rows open system pages.
 - Light/dark moved to the Skin screen. The user reported only that settings looked unchanged
   in 0.7.0, which had not touched it.
+
+## 2026-12-05 — Phase 7, Purple Arch and Night Blue (awaiting verification)
+- The user reported that the 0.7.1 APK did not install; cause unknown. CI now prints the
+  package version and signing certificate of each APK.
+- Purple Arch and Night Blue themes added; four themes in all.

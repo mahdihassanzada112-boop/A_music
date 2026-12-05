@@ -29,6 +29,13 @@ jobs:
           key: debug-keystore-v1
       - name: Unit tests, lint and debug APK
         run: ./gradlew :core:common:test testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - name: APK identity and signing certificate
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=$(ls app/build/outputs/apk/debug/*.apk)
+          "$tools"/aapt dump badging "$apk" | grep -E "^package|sdkVersion|native-code|testOnly" || true
+          "$tools"/apksigner verify --print-certs -v "$apk" | grep -E "Verified using|SHA-256"
+          ls -l "$apk"
       - name: Test counts and Room schema
         run: |
           grep -ho 'testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' $(find . -path '*/build/test-results/*' -name '*.xml')
