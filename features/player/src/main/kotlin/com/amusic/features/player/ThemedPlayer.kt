@@ -92,6 +92,7 @@ private class Actions(
     override fun setEqualizer(settings: EqualizerSettings) = vm.setEqualizer(settings)
     override fun openEqualizer() = screens().equalizer()
     override fun openLayoutEditor() = screens().layoutEditor()
+    override fun openVideoCreator() = screens().video()
     override fun importLyrics() = onImport()
     override fun editLyrics() = vm.editLyrics()
     override fun removeLyrics() = vm.askToRemoveLyrics()
@@ -140,6 +141,7 @@ class PlayerScreens(
     val studio: () -> Unit = {},
     val equalizer: () -> Unit = {},
     val layoutEditor: () -> Unit = {},
+    val video: () -> Unit = {},
 )
 
 @Composable

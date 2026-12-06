@@ -74,6 +74,14 @@ theme's accent (`AccentColor`); `ApplyTheme` applies it, so themes only read the
 - The editor (features/customize) changes the stored layout directly; dragging and the panel
   menus use the same operations.
 
+## Video creator
+- `features/video` makes an MP4 on the device with Media3 Transformer: one blank image as the
+  picture track, `FrameRenderer` drawn over every frame, and the song's own sound clipped and
+  encoded as AAC. The equalizer and playback speed are not applied.
+- `OffscreenBackground` (core/theming) reuses the studio's drawing. It moves with time but not
+  with the audio, so the spectrum and waveform layers rest.
+- The export runs while its screen is open; it is not a background service.
+
 ## Equalizer
 - The app processes the audio itself (`EqualizerDsp`, core/common) instead of using the
   device's audio effects, which differ between manufacturers and are sometimes missing.

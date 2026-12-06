@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_no_song">اول یک آهنگ پخش کن.</string>
+    <string name="video_preview">پیش‌نمایش ویدیو</string>
+    <string name="video_portrait">۹:۱۶</string>
+    <string name="video_square">۱:۱</string>
+    <string name="video_landscape">۱۶:۹</string>
+    <string name="video_whole">کل آهنگ</string>
+    <string name="video_seconds">%1$d ثانیه</string>
+    <string name="video_range">از %1$s تا %2$s</string>
+    <string name="video_lyrics">متن هماهنگ</string>
+    <string name="video_no_lyrics">این آهنگ متن زمان‌دار ندارد</string>
+    <string name="video_studio">پس‌زمینهٔ استودیو</string>
+    <string name="video_make">ساخت ویدیو</string>
+    <string name="video_working">در حال ساخت: %1$d%%</string>
+    <string name="video_stay">تا پایان در همین صفحه بمان.</string>
+    <string name="video_cancel">لغو</string>
+    <string name="video_saved">در Movies/A-Music ذخیره شد</string>
+    <string name="video_open">باز کردن</string>
+    <string name="video_share">هم‌رسانی</string>
+    <string name="video_failed">ویدیو ساخته یا ذخیره نشد.</string>
+</resources>

@@ -73,6 +73,8 @@ interface PlayerActions {
     fun openEqualizer()
     /** The editor for the current theme's landscape arrangement. */
     fun openLayoutEditor()
+    /** Makes a video of the current song. */
+    fun openVideoCreator()
     fun importLyrics()
     fun editLyrics()
     /** Asks for confirmation first. */

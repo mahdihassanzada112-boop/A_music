@@ -75,3 +75,9 @@ fun VisualizerButton(ui: PlayerUi, actions: PlayerActions, active: Color, stageV
         actions.setVisualizer(ui.visualizer.copy(enabled = !on))
     }
 }
+
+/** Opens the video creator for the current song. */
+@Composable
+fun VideoButton(actions: PlayerActions) = IconButton(actions::openVideoCreator) {
+    Icon(painterResource(R.drawable.ic_video), stringResource(R.string.player_video))
+}

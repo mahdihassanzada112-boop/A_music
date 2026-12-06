@@ -1,5 +1,7 @@
 package com.amusic.core.theming
 
+import com.amusic.core.common.BackgroundScene
+import androidx.compose.material3.ColorScheme
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -51,7 +53,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private class Cover(val uri: Uri, val bitmap: Bitmap, val colors: List<Int>)
+internal class Cover(val uri: Uri, val bitmap: Bitmap, val colors: List<Int>)
 
 private val Backdrop = Color(0xFF07070C)
 
@@ -102,26 +104,8 @@ fun BackgroundStage(
     }
     val filter = remember(matrix) { ColorFilter.colorMatrix(ColorMatrix(matrix)) }
     val scheme = MaterialTheme.colorScheme
-    val themeColors = listOf(
-        scheme.primary, scheme.tertiary,
-        lerp(scheme.background, scheme.primary, 0.25f), scheme.secondary,
-    ).map { it.toArgb() or 0xFF000000.toInt() }
-    val artColors = cover?.colors.orEmpty().let { found ->
-        if (found.isEmpty()) themeColors else completed(found)
-    }
-    fun paletteColors(layer: BackgroundLayer): List<Int> {
-        var palette = layer.palette
-        if (palette == BackgroundPalette.AUTO) palette = scene.palette
-        return when (palette) {
-            BackgroundPalette.ARTWORK, BackgroundPalette.AUTO -> artColors
-            BackgroundPalette.THEME -> themeColors
-            BackgroundPalette.CUSTOM -> completed(listOf(layer.color))
-            else -> palette.colors
-        }
-    }
-    val colors = visible.associate { layer ->
-        layer.style to paletteColors(layer).map { Color(applyColorMatrix(it, matrix)) }
-    }
+    val themeColors = themeBackgroundColors(scheme)
+    val colors = layerColors(scene, themeColors, cover?.colors.orEmpty(), matrix)
 
     val motion = remember { BackgroundMotion() }
     var frameTime by remember { mutableLongStateOf(0) }
@@ -191,6 +175,32 @@ fun BackgroundStage(
     }
 }
 
+internal fun themeBackgroundColors(scheme: ColorScheme): List<Int> = listOf(
+    scheme.primary, scheme.tertiary,
+    lerp(scheme.background, scheme.primary, 0.25f), scheme.secondary,
+).map { it.toArgb() or 0xFF000000.toInt() }
+
+/** The adjusted colors each visible layer is drawn with. */
+internal fun layerColors(
+    scene: BackgroundScene,
+    themeColors: List<Int>,
+    coverColors: List<Int>,
+    matrix: FloatArray,
+): Map<BackgroundStyle, List<Color>> {
+    val artColors = if (coverColors.isEmpty()) themeColors else completed(coverColors)
+    return scene.visibleLayers.associate { layer ->
+        var palette = layer.palette
+        if (palette == BackgroundPalette.AUTO) palette = scene.palette
+        val chosen = when (palette) {
+            BackgroundPalette.ARTWORK, BackgroundPalette.AUTO -> artColors
+            BackgroundPalette.THEME -> themeColors
+            BackgroundPalette.CUSTOM -> completed(listOf(layer.color))
+            else -> palette.colors
+        }
+        layer.style to chosen.map { Color(applyColorMatrix(it, matrix)) }
+    }
+}
+
 /** Keeps the previous cover until the next one has loaded, so songs blend into each other. */
 @Composable
 private fun rememberCover(uri: Uri?): Cover? {
@@ -205,17 +215,17 @@ private fun rememberCover(uri: Uri?): Cover? {
 }
 
 /** Some covers are decoded as hardware bitmaps, whose pixels cannot be read directly. */
-private fun readable(bitmap: Bitmap): Bitmap =
+internal fun readable(bitmap: Bitmap): Bitmap =
     if (bitmap.config == Bitmap.Config.ARGB_8888) bitmap else bitmap.copy(Bitmap.Config.ARGB_8888, false)
 
-private fun colorsOf(bitmap: Bitmap): List<Int> {
+internal fun colorsOf(bitmap: Bitmap): List<Int> {
     val small = Bitmap.createScaledBitmap(readable(bitmap), 48, 48, true)
     val pixels = IntArray(48 * 48)
     small.getPixels(pixels, 0, 48, 0, 0, 48, 48)
     return dominantColors(pixels)
 }
 
-private fun blur(bitmap: Bitmap, step: Int): Bitmap {
+internal fun blur(bitmap: Bitmap, step: Int): Bitmap {
     // Softer settings use a smaller picture, which blurs further for the same work.
     val side = 240 - step * 17
     val small = Bitmap.createScaledBitmap(readable(bitmap), side, side, true)
@@ -225,7 +235,7 @@ private fun blur(bitmap: Bitmap, step: Int): Bitmap {
 }
 
 /** At least four colors, filling in lighter and darker relatives. */
-private fun completed(colors: List<Int>): List<Int> {
+internal fun completed(colors: List<Int>): List<Int> {
     val result = colors.map { Color(it) }.toMutableList()
     val first = result.first()
     val relatives = listOf(lerp(first, Color.White, 0.3f), lerp(first, Color.Black, 0.45f), lerp(first, Color.White, 0.15f))

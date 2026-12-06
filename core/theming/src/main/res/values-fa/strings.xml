@@ -103,4 +103,5 @@
     <string name="eq_electronic">الکترونیک</string>
     <string name="eq_acoustic">آکوستیک</string>
     <string name="eq_custom">دلخواه</string>
+    <string name="player_video">ساخت ویدیو</string>
 </resources>

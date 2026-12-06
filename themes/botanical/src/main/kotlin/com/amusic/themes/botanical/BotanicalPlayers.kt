@@ -65,6 +65,7 @@ import com.amusic.core.theming.RepeatButton
 import com.amusic.core.theming.SeekBar
 import com.amusic.core.theming.ShuffleButton
 import com.amusic.core.theming.StudioButton
+import com.amusic.core.theming.VideoButton
 import com.amusic.core.theming.SleepMenu
 import com.amusic.core.theming.SpeedMenu
 import com.amusic.core.theming.R as ThemingR
@@ -250,6 +251,7 @@ private fun TopBar(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        VideoButton(actions)
         OrientationControls(ui, actions, isLandscape)
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_no_song">Play a song first.</string>
+    <string name="video_preview">Video preview</string>
+    <string name="video_portrait">9:16</string>
+    <string name="video_square">1:1</string>
+    <string name="video_landscape">16:9</string>
+    <string name="video_whole">Whole song</string>
+    <string name="video_seconds">%1$d s</string>
+    <string name="video_range">From %1$s to %2$s</string>
+    <string name="video_lyrics">Synced lyrics</string>
+    <string name="video_no_lyrics">This song has no timed lyrics</string>
+    <string name="video_studio">Studio background</string>
+    <string name="video_make">Make video</string>
+    <string name="video_working">Making the video: %1$d%%</string>
+    <string name="video_stay">Stay on this screen until it finishes.</string>
+    <string name="video_cancel">Cancel</string>
+    <string name="video_saved">Saved to Movies/A-Music</string>
+    <string name="video_open">Open</string>
+    <string name="video_share">Share</string>
+    <string name="video_failed">The video could not be made or saved.</string>
+</resources>

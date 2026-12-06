@@ -133,3 +133,7 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Purple Arch and Night Blue themes added; four themes in all.
 - Checked in CI: 0.7.0, 0.7.1 and 0.7.2 share one signing certificate (SHA-256 1daa82c0…);
   0.6.0 was signed with a different one, so it cannot be updated in place.
+
+## 2026-12-06 — Phase 8, video creator (awaiting verification)
+- Requested by the user: cover and title, synced lyrics and the studio background; 9:16, 1:1
+  and 16:9; a chosen part or the whole song. No visualizer.

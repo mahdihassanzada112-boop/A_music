@@ -108,6 +108,7 @@ private object NoActions : PlayerActions {
     override fun openBackgroundStudio() = Unit
     override fun setEqualizer(settings: EqualizerSettings) = Unit
     override fun openEqualizer() = Unit
+    override fun openVideoCreator() = Unit
     override fun openLayoutEditor() = Unit
     override fun importLyrics() = Unit
     override fun editLyrics() = Unit

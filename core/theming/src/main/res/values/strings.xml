@@ -103,4 +103,5 @@
     <string name="eq_electronic">Electronic</string>
     <string name="eq_acoustic">Acoustic</string>
     <string name="eq_custom">Custom</string>
+    <string name="player_video">Make video</string>
 </resources>
