@@ -137,3 +137,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 ## 2026-12-06 — Phase 8, video creator (awaiting verification)
 - Requested by the user: cover and title, synced lyrics and the studio background; 9:16, 1:1
   and 16:9; a chosen part or the whole song. No visualizer.
+- The first build, on a new branch, was signed with a new key: Actions caches are scoped to a
+  branch, so `debug-keystore-v1` is only found on phase7-themes (or after it exists on main).
+  Releases for the owner are built on phase7-themes until a permanent key is set up.
