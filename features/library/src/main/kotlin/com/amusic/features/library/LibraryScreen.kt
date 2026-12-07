@@ -1,5 +1,14 @@
 package com.amusic.features.library
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.platform.LocalContext
+import com.amusic.core.design.CustomCovers
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +71,23 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
     var adding by remember { mutableStateOf<List<Song>?>(null) }
     var creating by remember { mutableStateOf<List<Song>?>(null) }
     var info by remember { mutableStateOf<Song?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var coverFor by rememberSaveable { mutableLongStateOf(-1L) }
+    var coverFailed by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+        val album = coverFor
+        if (picked != null && album >= 0) {
+            scope.launch { coverFailed = !CustomCovers.set(context, album, picked) }
+        }
+    }
+    if (coverFailed) {
+        AlertDialog(
+            onDismissRequest = { coverFailed = false },
+            confirmButton = { TextButton({ coverFailed = false }) { Text(stringResource(R.string.action_close)) } },
+            text = { Text(stringResource(R.string.cover_failed)) },
+        )
+    }
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
 
@@ -85,6 +111,16 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
             MenuAction(R.string.action_favorite) { viewModel.setFavorite(listOf(song), true) }
         },
         MenuAction(R.string.action_add_to_playlist) { adding = listOf(song) },
+        MenuAction(R.string.action_change_cover) {
+            coverFor = song.albumId
+            picker.launch("image/*")
+        },
+    ) + listOfNotNull(
+        if (CustomCovers.has(context, song.albumId)) {
+            MenuAction(R.string.action_restore_cover) { scope.launch { CustomCovers.remove(context, song.albumId) } }
+        } else {
+            null
+        },
         MenuAction(R.string.action_info) { info = song },
     )
 
@@ -151,12 +187,12 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
             }
         }
         OutlinedTextField(
-            browse.query, viewModel::search,
+            viewModel.queryText, viewModel::search,
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             label = { Text(stringResource(R.string.library_search)) },
             singleLine = true,
             trailingIcon = {
-                if (browse.query.isNotEmpty()) {
+                if (viewModel.queryText.isNotEmpty()) {
                     IconButton(onClick = { viewModel.search("") }) {
                         Icon(Icons.Filled.Close, stringResource(R.string.action_clear_search))
                     }

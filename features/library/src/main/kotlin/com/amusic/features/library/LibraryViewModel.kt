@@ -1,5 +1,8 @@
 package com.amusic.features.library
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amusic.core.audio.PlayerController
@@ -88,6 +91,13 @@ class LibraryViewModel @Inject constructor(
 ) : ViewModel() {
     private val browse = MutableStateFlow(Browse())
 
+    /**
+     * The text in the search box. It is kept apart from [state], which is computed on another
+     * thread and arrives late: showing that older text in the box dropped typed letters.
+     */
+    var queryText by mutableStateOf("")
+        private set
+
     private val _selection = MutableStateFlow(emptySet<Long>())
     val selection = _selection.asStateFlow()
 
@@ -155,19 +165,28 @@ class LibraryViewModel @Inject constructor(
 
     fun show(section: Section) {
         browse.value = Browse(section)
+        queryText = ""
         clearSelection()
     }
 
-    fun search(query: String) = browse.update { it.copy(query = query) }
+    fun search(query: String) {
+        queryText = query
+        browse.update { it.copy(query = query) }
+    }
 
     fun openGroup(key: String) {
+        queryText = ""
         browse.update { it.copy(groupKey = key, query = "") }
         clearSelection()
     }
 
-    fun openPlaylist(id: Long) = browse.update { it.copy(playlistId = id, query = "") }
+    fun openPlaylist(id: Long) {
+        queryText = ""
+        browse.update { it.copy(playlistId = id, query = "") }
+    }
 
     fun back() {
+        queryText = ""
         browse.update { it.copy(groupKey = null, playlistId = null, query = "") }
         clearSelection()
     }

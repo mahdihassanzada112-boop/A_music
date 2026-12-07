@@ -61,6 +61,9 @@ fun LyricsPanel(ui: PlayerUi, position: Position, actions: PlayerActions, modifi
             ) {
                 Text(stringResource(R.string.lyrics_none), textAlign = TextAlign.Center)
                 Button(onClick = actions::importLyrics) { Text(stringResource(R.string.lyrics_import)) }
+                TextButton(onClick = actions::openVideoCreator) {
+                    Text(stringResource(R.string.player_video), color = LocalContentColor.current)
+                }
                 TextButton(onClick = actions::editLyrics) {
                     Text(stringResource(R.string.lyrics_write), color = LocalContentColor.current)
                 }
@@ -165,6 +168,7 @@ private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions) {
                     text = { Text(stringResource(label)) },
                     onClick = { open = false; action() },
                 )
+                item(R.string.player_video, actions::openVideoCreator)
                 item(R.string.lyrics_edit, actions::editLyrics)
                 item(R.string.lyrics_import, actions::importLyrics)
                 if (lyrics.offsetMs != 0L) item(R.string.lyrics_reset_timing) { actions.setLyricsOffset(0) }

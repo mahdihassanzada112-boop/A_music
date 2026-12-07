@@ -32,6 +32,8 @@ private val cache = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxM
     override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
 }
 
+internal fun clearCache() = cache.evictAll()
+
 /** Album art for a MediaStore album-art URI, with a music-note placeholder. */
 @Composable
 fun Artwork(uri: Uri?, modifier: Modifier = Modifier) {
@@ -43,7 +45,7 @@ fun Artwork(uri: Uri?, modifier: Modifier = Modifier) {
         val context = LocalContext.current
         val limit = with(LocalDensity.current) { 640.dp.roundToPx() }
         val pixels = constraints.maxWidth.coerceIn(1, limit)
-        val key = "$uri@$pixels"
+        val key = "$uri@$pixels@${CustomCovers.version}"
         val bitmap by produceState(cache.get(key), key) {
             value = cache.get(key)
             if (value == null && uri != null) {
@@ -69,7 +71,10 @@ fun Artwork(uri: Uri?, modifier: Modifier = Modifier) {
 suspend fun loadArtwork(context: Context, uri: Uri, pixels: Int): Bitmap? =
     withContext(Dispatchers.IO) { load(context, uri, pixels) }
 
-private fun load(context: Context, uri: Uri, pixels: Int): Bitmap? = runCatching {
+private fun load(context: Context, uri: Uri, pixels: Int): Bitmap? =
+    CustomCovers.read(context, uri) ?: loadOriginal(context, uri, pixels)
+
+private fun loadOriginal(context: Context, uri: Uri, pixels: Int): Bitmap? = runCatching {
     if (Build.VERSION.SDK_INT >= 29) {
         val albums = android.provider.MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI
         val album = ContentUris.withAppendedId(albums, ContentUris.parseId(uri))

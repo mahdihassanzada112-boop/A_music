@@ -58,4 +58,7 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
+    <string name="action_change_cover">Change cover</string>
+    <string name="action_restore_cover">Restore original cover</string>
+    <string name="cover_failed">This picture could not be used as a cover.</string>
 </resources>

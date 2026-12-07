@@ -58,4 +58,7 @@
         <item quantity="one">%d انتخاب‌شده</item>
         <item quantity="other">%d انتخاب‌شده</item>
     </plurals>
+    <string name="action_change_cover">تغییر جلد</string>
+    <string name="action_restore_cover">بازگرداندن جلد اصلی</string>
+    <string name="cover_failed">این تصویر برای جلد قابل استفاده نبود.</string>
 </resources>

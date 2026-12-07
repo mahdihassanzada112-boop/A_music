@@ -140,3 +140,10 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - The first build, on a new branch, was signed with a new key: Actions caches are scoped to a
   branch, so `debug-keystore-v1` is only found on phase7-themes (or after it exists on main).
   Releases for the owner are built on phase7-themes until a permanent key is set up.
+
+## 2026-12-07 — Fixes after Phase 8 (awaiting verification)
+- Search: the box showed text that had travelled through a background-thread flow, so letters
+  typed quickly (Persian and English) were lost. The box now keeps its own text.
+- Cover from gallery: Change cover in a song's menu; stored per album in the app's files and
+  used by every list, the player, backgrounds and videos. The notification keeps the original.
+- Video: also reachable from the lyrics panel.
