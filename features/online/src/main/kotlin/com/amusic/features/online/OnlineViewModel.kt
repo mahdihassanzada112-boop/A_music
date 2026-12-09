@@ -165,7 +165,7 @@ class OnlineViewModel @Inject constructor(
             val result = fetch { listOf(readFeed(address.trim())) }
             val feed = result.items.firstOrNull()
             if (feed == null) {
-                podcastResults = result.copy(items = emptyList(), failed = true)
+                podcastResults = Page(failed = true, message = result.message)
             } else {
                 podcastResults = Page()
                 val info = PodcastInfo(feed.title.ifEmpty { titleFromUrl(address) }, "", address.trim(), feed.image)
