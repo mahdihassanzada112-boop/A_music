@@ -74,6 +74,14 @@ theme's accent (`AccentColor`); `ApplyTheme` applies it, so themes only read the
 - The editor (features/customize) changes the stored layout directly; dragging and the panel
   menus use the same operations.
 
+## Online music
+- `features/online`: Radio (radio-browser.info), free music (Jamendo, needs the listener's own
+  free client ID), podcasts (iTunes search plus RSS feeds) and a pasted link. Plain
+  `HttpURLConnection`; the only new libraries are for unit tests.
+- Online items are `OnlineTrack`s with negative ids, played through the same player. They have
+  no favourite mark, saved lyrics or play history, and the video creator needs a local song.
+- Cleartext http is allowed because many radio streams have no https.
+
 ## Video creator
 - `features/video` makes an MP4 on the device with Media3 Transformer: one blank image as the
   picture track, `FrameRenderer` drawn over every frame, and the song's own sound clipped and

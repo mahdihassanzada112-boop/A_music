@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ import com.amusic.features.player.NowPlayingScreen
 import com.amusic.features.player.PlayerBackdrop
 import com.amusic.features.player.PlayerScreens
 import com.amusic.features.settings.SettingsScreen
+import com.amusic.features.online.OnlineScreen
 import com.amusic.features.settings.ThemesScreen
 import com.amusic.features.studio.StudioScreen
 import com.amusic.features.video.VideoScreen
@@ -54,6 +56,7 @@ private val FULL_SCREEN = listOf(PLAYER_ROUTE, STUDIO_ROUTE, EQUALIZER_ROUTE, LA
 private enum class Destination(val route: String, @param:StringRes val label: Int, val icon: ImageVector) {
     HOME("home", R.string.nav_home, Icons.Filled.Home),
     LIBRARY("library", R.string.nav_library, Icons.AutoMirrored.Filled.List),
+    ONLINE("online", R.string.nav_online, Icons.Filled.Search),
     SETTINGS("settings", R.string.nav_settings, Icons.Filled.Settings),
 }
 
@@ -105,6 +108,7 @@ fun AMusicApp(onLibraryAccess: () -> Unit) {
                 composable(Destination.LIBRARY.route) {
                     LibraryAccessGate(onLibraryAccess) { LibraryScreen() }
                 }
+                composable(Destination.ONLINE.route) { OnlineScreen() }
                 composable(Destination.SETTINGS.route) {
                     SettingsScreen(
                         onOpenThemes = { navController.navigate(THEMES_ROUTE) },

@@ -181,7 +181,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     fun toggleFavorite() {
-        val id = player.state.value.current?.songId ?: return
+        val id = currentSongId() ?: return
         val favorite = ui.value?.favorite ?: return
         viewModelScope.launch { library.setFavorite(listOf(id), !favorite) }
     }
@@ -202,7 +202,8 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch { settings.updateEqualizer { value } }
     }
 
-    fun currentSongId(): Long? = player.state.value.current?.songId
+    /** Null for something from the internet: it has no favourite mark and no saved lyrics. */
+    fun currentSongId(): Long? = player.state.value.current?.songId?.takeIf { it > 0 }
 
     fun editLyrics() {
         val id = currentSongId() ?: return

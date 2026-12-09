@@ -147,3 +147,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Cover from gallery: Change cover in a song's menu; stored per album in the app's files and
   used by every list, the player, backgrounds and videos. The notification keeps the original.
 - Video: also reachable from the lyrics panel.
+
+## 2026-12-09 — Phase 9, online music (awaiting verification)
+- All four kinds were requested: radio, free music, podcasts and a pasted address.

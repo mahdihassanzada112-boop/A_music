@@ -72,7 +72,21 @@ suspend fun loadArtwork(context: Context, uri: Uri, pixels: Int): Bitmap? =
     withContext(Dispatchers.IO) { load(context, uri, pixels) }
 
 private fun load(context: Context, uri: Uri, pixels: Int): Bitmap? =
-    CustomCovers.read(context, uri) ?: loadOriginal(context, uri, pixels)
+    if (uri.scheme == "http" || uri.scheme == "https") loadFromWeb(uri.toString(), pixels)
+    else CustomCovers.read(context, uri) ?: loadOriginal(context, uri, pixels)
+
+private fun loadFromWeb(address: String, pixels: Int): Bitmap? = runCatching {
+    val connection = java.net.URL(address).openConnection().apply {
+        connectTimeout = 8_000
+        readTimeout = 8_000
+    }
+    val bytes = connection.getInputStream().use { it.readBytes() }
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    var sample = 1
+    while (bounds.outWidth / (sample * 2) >= pixels) sample *= 2
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
+}.getOrNull()
 
 private fun loadOriginal(context: Context, uri: Uri, pixels: Int): Bitmap? = runCatching {
     if (Build.VERSION.SDK_INT >= 29) {

@@ -151,7 +151,7 @@ class PlaybackService : MediaSessionService() {
             val item = player.currentMediaItem
             if (player.isPlaying && item != null && item !== countedItem) {
                 countedItem = item
-                item.mediaId.toLongOrNull()?.let { id -> scope.launch { library.recordPlay(id) } }
+                item.mediaId.toLongOrNull()?.takeIf { it > 0 }?.let { id -> scope.launch { library.recordPlay(id) } }
             }
         }
     }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="online_title">آنلاین</string>
+    <string name="online_radio">رادیو</string>
+    <string name="online_music">آهنگ‌های آزاد</string>
+    <string name="online_podcasts">پادکست</string>
+    <string name="online_link">آدرس</string>
+    <string name="online_popular">پرطرفدار</string>
+    <string name="online_persian">فارسی</string>
+    <string name="online_saved">ذخیره‌شده</string>
+    <string name="online_search_radio">جست‌وجوی ایستگاه</string>
+    <string name="online_search_music">جست‌وجوی آهنگ آزاد</string>
+    <string name="online_search_podcasts">جست‌وجوی پادکست یا چسباندن لینک فید</string>
+    <string name="online_search">جست‌وجو</string>
+    <string name="online_clear">پاک کردن</string>
+    <string name="online_save">ذخیرهٔ ایستگاه</string>
+    <string name="online_unsave">حذف از ذخیره‌شده‌ها</string>
+    <string name="online_nothing">چیزی پیدا نشد.</string>
+    <string name="online_failed">بارگیری نشد. اینترنت را بررسی کن و دوباره امتحان کن.</string>
+    <string name="online_key_help">آهنگ‌های آزاد از Jamendo می‌آیند و یک کلید رایگان می‌خواهند. در devportal.jamendo.com بساز و «client ID» را اینجا بچسبان.</string>
+    <string name="online_key">Jamendo client ID</string>
+    <string name="online_key_save">ذخیرهٔ کلید</string>
+    <string name="online_key_change">تغییر کلید</string>
+    <string name="online_back">بازگشت</string>
+    <string name="online_subscribe">دنبال کردن</string>
+    <string name="online_unsubscribe">لغو دنبال کردن</string>
+    <string name="online_subscribed">پادکست‌های تو</string>
+    <string name="online_podcasts_empty">برای دنبال کردن، یک پادکست جست‌وجو کن.</string>
+    <string name="online_link_help">آدرس یک فایل صوتی، جریان رادیو یا فهرست pls یا m3u را بچسبان.</string>
+    <string name="online_link_label">آدرس (https://…)</string>
+    <string name="online_link_failed">این آدرس قابل پخش نیست.</string>
+    <string name="online_play">پخش</string>
+</resources>

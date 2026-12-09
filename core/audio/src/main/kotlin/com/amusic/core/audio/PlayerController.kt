@@ -10,6 +10,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import com.amusic.core.common.OnlineTrack
 import com.amusic.core.common.Song
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -47,6 +48,13 @@ class PlayerController @Inject constructor(@param:ApplicationContext private val
     fun play(songs: List<Song>, startIndex: Int = 0) = command {
         if (songs.isEmpty()) return@command
         it.setMediaItems(songs.map { song -> song.toMediaItem() }, startIndex, 0)
+        it.prepare()
+        it.play()
+    }
+
+    fun playOnline(tracks: List<OnlineTrack>, startIndex: Int = 0) = command {
+        if (tracks.isEmpty()) return@command
+        it.setMediaItems(tracks.map { track -> track.toMediaItem() }, startIndex.coerceIn(tracks.indices), 0)
         it.prepare()
         it.play()
     }

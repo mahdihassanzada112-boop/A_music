@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="online_title">Online</string>
+    <string name="online_radio">Radio</string>
+    <string name="online_music">Free music</string>
+    <string name="online_podcasts">Podcasts</string>
+    <string name="online_link">Link</string>
+    <string name="online_popular">Popular</string>
+    <string name="online_persian">Persian</string>
+    <string name="online_saved">Saved</string>
+    <string name="online_search_radio">Search stations</string>
+    <string name="online_search_music">Search free music</string>
+    <string name="online_search_podcasts">Search podcasts or paste a feed link</string>
+    <string name="online_search">Search</string>
+    <string name="online_clear">Clear</string>
+    <string name="online_save">Save station</string>
+    <string name="online_unsave">Remove from saved</string>
+    <string name="online_nothing">Nothing found.</string>
+    <string name="online_failed">Could not load. Check the internet and try again.</string>
+    <string name="online_key_help">Free music comes from Jamendo, which needs a free key. Make one at devportal.jamendo.com, then paste its client ID here.</string>
+    <string name="online_key">Jamendo client ID</string>
+    <string name="online_key_save">Save key</string>
+    <string name="online_key_change">Change key</string>
+    <string name="online_back">Back</string>
+    <string name="online_subscribe">Subscribe</string>
+    <string name="online_unsubscribe">Unsubscribe</string>
+    <string name="online_subscribed">Your podcasts</string>
+    <string name="online_podcasts_empty">Search for a podcast to follow it.</string>
+    <string name="online_link_help">Paste the address of an audio file, a radio stream or a .pls or .m3u list.</string>
+    <string name="online_link_label">Address (https://…)</string>
+    <string name="online_link_failed">This is not a playable web address.</string>
+    <string name="online_play">Play</string>
+</resources>

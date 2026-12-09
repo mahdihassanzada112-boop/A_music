@@ -13,5 +13,5 @@ include(
     ":themes:botanical", ":themes:lime", ":themes:arch", ":themes:nightblue",
     ":data",
     ":features:home", ":features:library", ":features:settings", ":features:player",
-    ":features:studio", ":features:video", ":features:customize",
+    ":features:studio", ":features:video", ":features:online", ":features:customize",
 )
