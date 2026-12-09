@@ -162,7 +162,7 @@ class OnlineViewModel @Inject constructor(
         podcastResults = Page(busy = true)
         podcastJob?.cancel()
         podcastJob = viewModelScope.launch {
-            val result = fetch { readFeed(address.trim()) }
+            val result = fetch { listOf(readFeed(address.trim())) }
             val feed = result.items.firstOrNull()
             if (feed == null) {
                 podcastResults = result.copy(items = emptyList(), failed = true)
