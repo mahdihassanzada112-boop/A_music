@@ -150,3 +150,7 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 2026-12-09 — Phase 9, online music (awaiting verification)
 - All four kinds were requested: radio, free music, podcasts and a pasted address.
+
+## 2026-12-10 — Phase 10, release checks (awaiting verification)
+- The release build (R8 shrinking) is built in CI and started on both emulators.
+- Release signing reads a permanent key from environment secrets when present.

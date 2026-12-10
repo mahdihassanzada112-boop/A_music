@@ -40,6 +40,13 @@ jobs:
         run: |
           grep -ho 'testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' $(find . -path '*/build/test-results/*' -name '*.xml')
           cat core/database/schemas/*/5.json
+      - name: Release APK (shrunk)
+        run: ./gradlew :app:assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v6
+        with:
+          name: A-Music-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
       - uses: actions/upload-artifact@v6
         with:
           name: A-Music-debug-apk
@@ -72,7 +79,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: x86_64
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
-          script: ./gradlew :app:connectedDebugAndroidTest --stacktrace || (adb logcat -d -t 400 '*:W'; exit 1)
+          script: ./gradlew :app:connectedDebugAndroidTest --stacktrace && ./scripts/release-smoke.sh || (adb logcat -d -t 400 '*:W'; exit 1)
     strategy:
       fail-fast: false
       matrix:
