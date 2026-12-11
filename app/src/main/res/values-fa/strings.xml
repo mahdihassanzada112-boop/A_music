@@ -7,4 +7,8 @@
     <string name="access_reason">برای ساختن کتابخانه، برنامه به فایل‌های صوتی دستگاه شما دسترسی لازم دارد.</string>
     <string name="access_allow">اجازه دادن</string>
     <string name="access_settings">باز کردن تنظیمات برنامه</string>
+    <string name="crash_title">برنامه خودش بسته شد</string>
+    <string name="crash_help">از این متن یک عکس بگیر و بفرست.</string>
+    <string name="crash_copy">کپی</string>
+    <string name="crash_close">بستن</string>
 </resources>

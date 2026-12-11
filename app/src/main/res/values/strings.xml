@@ -7,4 +7,8 @@
     <string name="access_reason">A-Music needs access to the audio files on your device to build your library.</string>
     <string name="access_allow">Allow access</string>
     <string name="access_settings">Open app settings</string>
+    <string name="crash_title">The app closed by itself</string>
+    <string name="crash_help">Send a screenshot of this text to the developer.</string>
+    <string name="crash_copy">Copy</string>
+    <string name="crash_close">Close</string>
 </resources>

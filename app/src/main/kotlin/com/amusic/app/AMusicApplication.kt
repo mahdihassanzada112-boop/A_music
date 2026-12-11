@@ -4,4 +4,9 @@ import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class AMusicApplication : Application()
+class AMusicApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        CrashReport.install(this)
+    }
+}

@@ -154,3 +154,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 ## 2026-12-10 — Phase 10, release checks (awaiting verification)
 - The release build (R8 shrinking) is built in CI and started on both emulators.
 - Release signing reads a permanent key from environment secrets when present.
+- 2026-12-11: the release APK closed itself when playing on the user's phone, though it ran fine
+  on both emulators (a tone file). Release builds now keep readable names, and the app shows
+  the last crash text on its next start so the cause can be found.
