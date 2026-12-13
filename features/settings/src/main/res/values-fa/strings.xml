@@ -26,4 +26,5 @@
     <string name="settings_about">درباره برنامه</string>
     <string name="settings_version">نسخه %s</string>
     <string name="settings_close">بستن</string>
+    <string name="settings_vault">گاوصندوق</string>
 </resources>

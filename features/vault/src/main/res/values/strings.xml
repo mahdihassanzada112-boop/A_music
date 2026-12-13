@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">Vault</string>
+    <string name="vault_back">Back</string>
+    <string name="vault_intro">Songs you move here disappear from the library, search, favorites, playlists and history. You can only play them from the vault, after typing your PIN or pattern.</string>
+    <string name="vault_warning">The audio files themselves stay on your phone, so other apps and file managers can still see them. If you forget your PIN or pattern it cannot be recovered; the only way back in is to clear the app data, which also deletes your playlists and settings.</string>
+    <string name="vault_use_pin">Use a PIN</string>
+    <string name="vault_use_pattern">Use a pattern</string>
+    <string name="vault_new_pin">Choose a PIN (4 to 8 digits)</string>
+    <string name="vault_new_pattern">Draw a pattern (at least 4 dots)</string>
+    <string name="vault_repeat_pin">Enter the PIN again</string>
+    <string name="vault_repeat_pattern">Draw the pattern again</string>
+    <string name="vault_mismatch">They did not match. Try again.</string>
+    <string name="vault_pattern_short">Connect at least 4 dots.</string>
+    <string name="vault_enter_pin">Enter your PIN</string>
+    <string name="vault_enter_pattern">Draw your pattern</string>
+    <string name="vault_wrong">Wrong. Try again.</string>
+    <string name="vault_wait">Too many wrong tries. Wait %1$d s.</string>
+    <string name="vault_add">Add songs</string>
+    <string name="vault_move">Move (%1$d)</string>
+    <string name="vault_search">Search</string>
+    <string name="vault_lock_now">Lock now</string>
+    <string name="vault_change_lock">Change PIN or pattern</string>
+    <string name="vault_empty">The vault is empty. Use + to add songs, or the song menu in the library.</string>
+    <string name="vault_remove">Take out</string>
+    <string name="vault_remove_text">Move this song back to the library?</string>
+    <string name="vault_cancel">Cancel</string>
+</resources>

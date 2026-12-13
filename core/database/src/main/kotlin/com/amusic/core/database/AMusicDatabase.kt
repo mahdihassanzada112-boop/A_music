@@ -8,9 +8,9 @@ import androidx.room.RoomDatabase
         SongEntity::class, FavoriteEntity::class, PlaylistEntity::class,
         PlaylistSongEntity::class, PlayHistoryEntity::class,
         LyricsEntity::class, BackgroundPresetEntity::class,
-        LayoutProfileEntity::class, EqPresetEntity::class,
+        LayoutProfileEntity::class, EqPresetEntity::class, VaultEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class AMusicDatabase : RoomDatabase() {

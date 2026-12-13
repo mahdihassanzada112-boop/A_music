@@ -39,7 +39,7 @@ jobs:
       - name: Test counts and Room schema
         run: |
           grep -ho 'testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' $(find . -path '*/build/test-results/*' -name '*.xml')
-          cat core/database/schemas/*/5.json
+          cat core/database/schemas/*/6.json
       - name: Release APK (shrunk)
         run: ./gradlew :app:assembleRelease --stacktrace
       - uses: actions/upload-artifact@v6

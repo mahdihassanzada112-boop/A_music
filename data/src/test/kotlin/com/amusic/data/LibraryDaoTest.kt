@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.amusic.core.database.AMusicDatabase
 import com.amusic.core.database.PlaylistEntity
 import com.amusic.core.database.SongEntity
+import com.amusic.core.database.VaultEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -35,6 +36,17 @@ class LibraryDaoTest {
         db.songDao().replaceAll((1L..2000L).map(::song))
         db.songDao().replaceAll(listOf(song(5), song(3000)))
         assertEquals(listOf(5L, 3000L), db.songDao().allIds().sorted())
+    }
+
+    @Test fun vaultKeepsItsSongsThroughRescans() = runBlocking {
+        val dao = db.libraryDao()
+        db.songDao().replaceAll(listOf(song(1), song(2)))
+        dao.addToVault(listOf(VaultEntity(1, 10), VaultEntity(2, 20), VaultEntity(1, 30)))
+        assertEquals(listOf(2L, 1L), dao.observeVaultIds().first())
+        db.songDao().replaceAll(listOf(song(2)))
+        assertEquals(listOf(2L, 1L), dao.observeVaultIds().first())
+        dao.removeFromVault(listOf(2))
+        assertEquals(listOf(1L), dao.observeVaultIds().first())
     }
 
     @Test fun playlistKeepsEntriesWhenSongTemporarilyDisappears() = runBlocking {

@@ -41,6 +41,7 @@ import com.amusic.features.settings.SettingsScreen
 import com.amusic.features.online.OnlineScreen
 import com.amusic.features.settings.ThemesScreen
 import com.amusic.features.studio.StudioScreen
+import com.amusic.features.vault.VaultScreen
 import com.amusic.features.video.VideoScreen
 
 private const val PLAYER_ROUTE = "player"
@@ -49,9 +50,10 @@ private const val STUDIO_ROUTE = "studio"
 private const val EQUALIZER_ROUTE = "equalizer"
 private const val LAYOUT_ROUTE = "layout"
 private const val VIDEO_ROUTE = "video"
+private const val VAULT_ROUTE = "vault"
 
 /** Screens that use the whole window, without the mini player and navigation bar. */
-private val FULL_SCREEN = listOf(PLAYER_ROUTE, STUDIO_ROUTE, EQUALIZER_ROUTE, LAYOUT_ROUTE, VIDEO_ROUTE)
+private val FULL_SCREEN = listOf(PLAYER_ROUTE, STUDIO_ROUTE, EQUALIZER_ROUTE, LAYOUT_ROUTE, VIDEO_ROUTE, VAULT_ROUTE)
 
 private enum class Destination(val route: String, @param:StringRes val label: Int, val icon: ImageVector) {
     HOME("home", R.string.nav_home, Icons.Filled.Home),
@@ -115,6 +117,7 @@ fun AMusicApp(onLibraryAccess: () -> Unit) {
                         onOpenStudio = { open(STUDIO_ROUTE) },
                         onOpenEqualizer = { open(EQUALIZER_ROUTE) },
                         onOpenLayoutEditor = { open(LAYOUT_ROUTE) },
+                        onOpenVault = { open(VAULT_ROUTE) },
                     )
                 }
                 composable(THEMES_ROUTE) {
@@ -136,6 +139,9 @@ fun AMusicApp(onLibraryAccess: () -> Unit) {
                 }
                 composable(LAYOUT_ROUTE) {
                     LayoutEditorScreen(onBack = { navController.popBackStack() })
+                }
+                composable(VAULT_ROUTE) {
+                    VaultScreen(onBack = { navController.popBackStack() })
                 }
                 composable(VIDEO_ROUTE) {
                     VideoScreen(onBack = { navController.popBackStack() })

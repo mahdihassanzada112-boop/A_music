@@ -18,7 +18,7 @@ object DatabaseModule {
         Room.databaseBuilder(context, AMusicDatabase::class.java, "amusic.db")
             // Version 1 shipped before scanning existed, so it never held any data.
             .fallbackToDestructiveMigrationFrom(true, 1)
-            .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+            .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
             .build()
 
     @Provides

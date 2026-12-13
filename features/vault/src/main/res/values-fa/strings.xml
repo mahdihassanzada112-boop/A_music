@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_title">گاوصندوق</string>
+    <string name="vault_back">بازگشت</string>
+    <string name="vault_intro">آهنگ‌هایی که اینجا ببری از کتابخانه، جستجو، علاقه‌مندی‌ها، پلی‌لیست‌ها و تاریخچه ناپدید می‌شوند. فقط از داخل گاوصندوق و بعد از وارد کردن پین یا الگو پخش می‌شوند.</string>
+    <string name="vault_warning">خود فایل‌های صوتی روی گوشی می‌مانند، پس برنامه‌های دیگر و فایل‌منیجر هنوز آن‌ها را می‌بینند. اگر پین یا الگو را فراموش کنی بازیابی نمی‌شود؛ تنها راه پاک کردن اطلاعات برنامه است که پلی‌لیست‌ها و تنظیمات را هم پاک می‌کند.</string>
+    <string name="vault_use_pin">استفاده از پین</string>
+    <string name="vault_use_pattern">استفاده از الگو</string>
+    <string name="vault_new_pin">یک پین انتخاب کن (۴ تا ۸ رقم)</string>
+    <string name="vault_new_pattern">یک الگو بکش (حداقل ۴ نقطه)</string>
+    <string name="vault_repeat_pin">پین را دوباره وارد کن</string>
+    <string name="vault_repeat_pattern">الگو را دوباره بکش</string>
+    <string name="vault_mismatch">یکسان نبودند. دوباره امتحان کن.</string>
+    <string name="vault_pattern_short">حداقل ۴ نقطه را وصل کن.</string>
+    <string name="vault_enter_pin">پین را وارد کن</string>
+    <string name="vault_enter_pattern">الگو را بکش</string>
+    <string name="vault_wrong">اشتباه بود. دوباره امتحان کن.</string>
+    <string name="vault_wait">تلاش اشتباه زیاد بود. %1$d ثانیه صبر کن.</string>
+    <string name="vault_add">افزودن آهنگ</string>
+    <string name="vault_move">انتقال (%1$d)</string>
+    <string name="vault_search">جستجو</string>
+    <string name="vault_lock_now">قفل کن</string>
+    <string name="vault_change_lock">تغییر پین یا الگو</string>
+    <string name="vault_empty">گاوصندوق خالی است. با + آهنگ اضافه کن، یا از منوی آهنگ در کتابخانه.</string>
+    <string name="vault_remove">بیرون آوردن</string>
+    <string name="vault_remove_text">این آهنگ به کتابخانه برگردد؟</string>
+    <string name="vault_cancel">انصراف</string>
+</resources>

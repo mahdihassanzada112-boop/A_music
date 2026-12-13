@@ -52,8 +52,12 @@ class LibraryRepository @Inject constructor(
     private val _scanState = MutableStateFlow(ScanState.IDLE)
     val scanState: StateFlow<ScanState> = _scanState.asStateFlow()
 
-    val songs: Flow<List<Song>> = songDao.observeAll()
-        .map { list -> list.map { it.toSong() } }
+    private val vaultIds: Flow<Set<Long>> = libraryDao.observeVaultIds().map { it.toSet() }
+
+    /** Without the songs in the vault: nothing built on this list can show them. */
+    val songs: Flow<List<Song>> = combine(songDao.observeAll(), vaultIds) { list, hidden ->
+        list.filter { it.id !in hidden }.map { it.toSong() }
+    }
         .shareIn(scope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
     val favoriteIds: Flow<List<Long>> = libraryDao.observeFavoriteIds()
@@ -63,8 +67,9 @@ class LibraryRepository @Inject constructor(
     val playlists: Flow<List<PlaylistSummary>> = libraryDao.observePlaylists()
 
     fun playlistItems(id: Long): Flow<List<PlaylistItem>> =
-        libraryDao.observePlaylistEntries(id)
-            .map { entries -> entries.map { PlaylistItem(it, it.song.toSong()) } }
+        combine(libraryDao.observePlaylistEntries(id), vaultIds) { entries, hidden ->
+            entries.filter { it.song.id !in hidden }.map { PlaylistItem(it, it.song.toSong()) }
+        }
 
     /** Returns the songs that still exist, in the order of [ids] (repeats included). */
     suspend fun songsByIds(ids: List<Long>): List<Song> {

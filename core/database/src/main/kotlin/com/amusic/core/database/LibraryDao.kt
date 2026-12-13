@@ -19,6 +19,16 @@ abstract class LibraryDao {
     @Query("DELETE FROM favorites WHERE songId = :songId")
     abstract suspend fun removeFavorite(songId: Long)
 
+    // Vault
+    @Query("SELECT songId FROM vault ORDER BY addedAt DESC")
+    abstract fun observeVaultIds(): Flow<List<Long>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun addToVault(items: List<VaultEntity>)
+
+    @Query("DELETE FROM vault WHERE songId IN (:songIds)")
+    abstract suspend fun removeFromVault(songIds: List<Long>)
+
     // History
     @Query("SELECT songId FROM play_history ORDER BY lastPlayedAt DESC LIMIT 100")
     abstract fun observeRecentIds(): Flow<List<Long>>

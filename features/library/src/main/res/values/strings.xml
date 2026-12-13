@@ -61,4 +61,6 @@
     <string name="action_change_cover">Change cover</string>
     <string name="action_restore_cover">Restore original cover</string>
     <string name="cover_failed">This picture could not be used as a cover.</string>
+    <string name="action_vault">Move to vault</string>
+    <string name="vault_needs_lock">Set a PIN or pattern first: Settings → Vault.</string>
 </resources>

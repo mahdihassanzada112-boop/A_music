@@ -61,4 +61,6 @@
     <string name="action_change_cover">تغییر جلد</string>
     <string name="action_restore_cover">بازگرداندن جلد اصلی</string>
     <string name="cover_failed">این تصویر برای جلد قابل استفاده نبود.</string>
+    <string name="action_vault">انتقال به گاوصندوق</string>
+    <string name="vault_needs_lock">اول یک پین یا الگو بساز: تنظیمات ← گاوصندوق.</string>
 </resources>

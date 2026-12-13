@@ -157,3 +157,9 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - 2026-12-11: the release APK closed itself when playing on the user's phone, though it ran fine
   on both emulators (a tone file). Release builds now keep readable names, and the app shows
   the last crash text on its next start so the cause can be found.
+
+## 0.10.0 — Vault
+- New vault for songs, locked by a PIN (4–8 digits) or a pattern (≥4 dots). Songs moved in are hidden everywhere in the app (library, search, favorites, recents, playlists, home) because `LibraryRepository.songs` and `playlistItems` filter by the `vault` table (Room 5→6). `songsByIds` stays unfiltered so the player and video still work.
+- The secret is stored only as a salted PBKDF2WithHmacSHA256 hash (`VaultLock`); five wrong tries in a row start a growing wait (30 s … 15 min), persisted.
+- The vault locks again when the app stops or the screen is left, and uses FLAG_SECURE.
+- Limits, by design: files stay in MediaStore (other apps can see them); no recovery if the secret is forgotten except clearing app data.

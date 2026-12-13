@@ -14,8 +14,8 @@ android {
         applicationId = "com.amusic.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.9.1"
+        versionCode = 14
+        versionName = "0.10.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("string", "app_name", providers.gradleProperty("APP_NAME").get())
     }
@@ -61,6 +61,7 @@ dependencies {
     implementation(project(":features:player"))
     implementation(project(":features:studio"))
     implementation(project(":features:video"))
+    implementation(project(":features:vault"))
     implementation(project(":features:online"))
     implementation(project(":features:customize"))
     implementation(project(":core:audio"))

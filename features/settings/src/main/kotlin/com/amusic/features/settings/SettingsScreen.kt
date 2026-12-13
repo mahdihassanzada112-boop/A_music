@@ -53,6 +53,7 @@ fun SettingsScreen(
     onOpenStudio: () -> Unit,
     onOpenEqualizer: () -> Unit,
     onOpenLayoutEditor: () -> Unit,
+    onOpenVault: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val mode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -88,6 +89,7 @@ fun SettingsScreen(
                 R.drawable.ic_settings_layout, stringResource(ThemingR.string.layout_customize),
                 onClick = onOpenLayoutEditor,
             )
+            Item(R.drawable.ic_settings_vault, stringResource(R.string.settings_vault), onClick = onOpenVault)
             Item(R.drawable.ic_settings_sleep, stringResource(ThemingR.string.sleep_timer), sleepName) {
                 dialog = Dialog.SLEEP
             }

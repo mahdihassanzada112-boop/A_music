@@ -81,6 +81,13 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
             scope.launch { coverFailed = !CustomCovers.set(context, album, picked) }
         }
     }
+    if (viewModel.vaultNeedsLock) {
+        AlertDialog(
+            onDismissRequest = viewModel::vaultNoticeSeen,
+            confirmButton = { TextButton(viewModel::vaultNoticeSeen) { Text(stringResource(R.string.action_close)) } },
+            text = { Text(stringResource(R.string.vault_needs_lock)) },
+        )
+    }
     if (coverFailed) {
         AlertDialog(
             onDismissRequest = { coverFailed = false },
@@ -111,6 +118,7 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
             MenuAction(R.string.action_favorite) { viewModel.setFavorite(listOf(song), true) }
         },
         MenuAction(R.string.action_add_to_playlist) { adding = listOf(song) },
+        MenuAction(R.string.action_vault) { viewModel.moveToVault(listOf(song)) },
         MenuAction(R.string.action_change_cover) {
             coverFor = song.albumId
             picker.launch("image/*")
@@ -139,6 +147,9 @@ fun LibraryScreen(viewModel: LibraryViewModel = hiltViewModel()) {
                     },
                     MenuAction(R.string.action_favorite) {
                         viewModel.setFavorite(selected, true); viewModel.clearSelection()
+                    },
+                    MenuAction(R.string.action_vault) {
+                        viewModel.moveToVault(selected); viewModel.clearSelection()
                     },
                     MenuAction(R.string.action_add_to_playlist) { adding = selected },
                 ),

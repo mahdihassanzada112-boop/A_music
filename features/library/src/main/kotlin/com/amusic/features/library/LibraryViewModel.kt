@@ -19,6 +19,8 @@ import com.amusic.core.common.sortedBy
 import com.amusic.core.database.PlaylistSummary
 import com.amusic.core.storage.SettingsRepository
 import com.amusic.data.LibraryRepository
+import com.amusic.data.VaultLock
+import com.amusic.data.VaultRepository
 import com.amusic.data.PlaylistItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -88,7 +90,25 @@ class LibraryViewModel @Inject constructor(
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
     private val player: PlayerController,
+    private val vault: VaultRepository,
+    private val vaultLock: VaultLock,
 ) : ViewModel() {
+    /** True after a song was refused because the vault has no lock yet. */
+    var vaultNeedsLock by mutableStateOf(false)
+        private set
+
+    fun moveToVault(songs: List<Song>) {
+        if (!vaultLock.isSet) {
+            vaultNeedsLock = true
+            return
+        }
+        viewModelScope.launch { vault.add(songs.map { it.id }) }
+    }
+
+    fun vaultNoticeSeen() {
+        vaultNeedsLock = false
+    }
+
     private val browse = MutableStateFlow(Browse())
 
     /**
