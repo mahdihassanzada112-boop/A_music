@@ -8,6 +8,7 @@ import com.amusic.core.database.AMusicDatabase
 import com.amusic.core.database.MIGRATION_2_3
 import com.amusic.core.database.MIGRATION_3_4
 import com.amusic.core.database.MIGRATION_4_5
+import com.amusic.core.database.MIGRATION_5_6
 import com.amusic.core.common.EqPreset
 import com.amusic.core.common.LandscapeLayout
 import com.amusic.core.common.ThemeId
@@ -53,7 +54,7 @@ class LyricsStorageTest {
     @Test fun upgradeKeepsUserDataAndAddsLaterTables() = runBlocking {
         createVersion2("upgrade.db")
         val db = Room.databaseBuilder(context, AMusicDatabase::class.java, "upgrade.db")
-            .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+            .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
             .allowMainThreadQueries()
             .build()
         try {
