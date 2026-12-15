@@ -104,4 +104,8 @@
     <string name="eq_acoustic">Acoustic</string>
     <string name="eq_custom">Custom</string>
     <string name="player_video">Make video</string>
+    <string name="lyrics_style_classic">Style: Classic</string>
+    <string name="lyrics_style_bold">Style: Bold lines</string>
+    <string name="lyrics_style_glow">Style: Glow</string>
+    <string name="lyrics_style_marker">Style: Marker</string>
 </resources>

@@ -163,3 +163,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - The secret is stored only as a salted PBKDF2WithHmacSHA256 hash (`VaultLock`); five wrong tries in a row start a growing wait (30 s … 15 min), persisted.
 - The vault locks again when the app stops or the screen is left, and uses FLAG_SECURE.
 - Limits, by design: files stay in MediaStore (other apps can see them); no recovery if the secret is forgotten except clearing app data.
+
+## 0.10.1 — Lyrics styles
+- Synced lyrics can now be shown in four styles, chosen from the lyrics menu (kept in SharedPreferences "lyrics_style"): Classic (the old centred list), Bold lines (big left-aligned lines, active one solid, others dim and blurred by distance; blur needs Android 12+, older versions just dim), Glow (active line bright on slowly moving coloured light taken from the theme), Marker (translucent marker sweeping across the active line, timed between its time tag and the next; no word timing exists in LRC, so the sweep is spread evenly). Unsynced lyrics always use Classic.

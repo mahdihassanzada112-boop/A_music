@@ -104,4 +104,8 @@
     <string name="eq_acoustic">آکوستیک</string>
     <string name="eq_custom">دلخواه</string>
     <string name="player_video">ساخت ویدیو</string>
+    <string name="lyrics_style_classic">سبک: کلاسیک</string>
+    <string name="lyrics_style_bold">سبک: خط‌های درشت</string>
+    <string name="lyrics_style_glow">سبک: نور رنگی</string>
+    <string name="lyrics_style_marker">سبک: هایلایت</string>
 </resources>
