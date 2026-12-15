@@ -32,6 +32,7 @@ object LyricsStyleStore {
                 }.getOrNull()
                 chosen.value = LyricsStyle.entries.firstOrNull { it.name == saved } ?: LyricsStyle.BOLD
             }
+            app
         }
         return chosen.value ?: LyricsStyle.BOLD
     }
