@@ -80,7 +80,10 @@ fun LyricsPanel(ui: PlayerUi, position: Position, actions: PlayerActions, modifi
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(stringResource(R.string.lyrics_none), textAlign = TextAlign.Center)
-                Button(onClick = actions::importLyrics) { Text(stringResource(R.string.lyrics_import)) }
+                Button(onClick = actions::findLyricsOnline) { Text(stringResource(R.string.lyrics_find_online)) }
+                TextButton(onClick = actions::importLyrics) {
+                    Text(stringResource(R.string.lyrics_import), color = LocalContentColor.current)
+                }
                 TextButton(onClick = actions::openVideoCreator) {
                     Text(stringResource(R.string.player_video), color = LocalContentColor.current)
                 }
@@ -324,6 +327,7 @@ private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions) {
                         )
                     }
                 }
+                item(R.string.lyrics_find_online, actions::findLyricsOnline)
                 item(R.string.lyrics_edit, actions::editLyrics)
                 item(R.string.lyrics_import, actions::importLyrics)
                 if (lyrics.offsetMs != 0L) item(R.string.lyrics_reset_timing) { actions.setLyricsOffset(0) }

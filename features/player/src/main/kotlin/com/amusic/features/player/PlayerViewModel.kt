@@ -230,6 +230,16 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch { importResult = lyricsRepository.import(songId, file) }
     }
 
+    fun findLyricsOnline() {
+        val id = currentSongId() ?: return
+        val state = player.state.value
+        val item = state.queue.getOrNull(state.index) ?: return
+        importResult = ImportResult.SEARCHING
+        viewModelScope.launch {
+            importResult = lyricsRepository.findOnline(id, item.title, item.artist, state.album, state.durationMs)
+        }
+    }
+
     fun importResultShown() {
         importResult = null
     }

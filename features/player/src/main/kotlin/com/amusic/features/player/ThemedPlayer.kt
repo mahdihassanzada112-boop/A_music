@@ -95,6 +95,7 @@ private class Actions(
     override fun openVideoCreator() = screens().video()
     override fun importLyrics() = onImport()
     override fun editLyrics() = vm.editLyrics()
+    override fun findLyricsOnline() = vm.findLyricsOnline()
     override fun removeLyrics() = vm.askToRemoveLyrics()
     override fun setLyricsOffset(offsetMs: Long) = vm.setLyricsOffset(offsetMs)
 }
@@ -231,9 +232,13 @@ private fun PlayerDialogs(ui: PlayerUi, vm: PlayerViewModel) {
             ImportResult.EMPTY -> ThemingR.string.lyrics_import_empty
             ImportResult.TOO_LARGE -> ThemingR.string.lyrics_import_too_large
             ImportResult.UNREADABLE -> ThemingR.string.lyrics_import_unreadable
+            ImportResult.SEARCHING -> ThemingR.string.lyrics_searching
+            ImportResult.NOT_FOUND -> ThemingR.string.lyrics_not_found
+            ImportResult.OFFLINE -> ThemingR.string.lyrics_offline
         }
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-        vm.importResultShown()
+        // Searching is only a notice; the real result follows and replaces it.
+        if (result != ImportResult.SEARCHING) vm.importResultShown()
     }
 }
 

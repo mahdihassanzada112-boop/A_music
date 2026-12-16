@@ -108,4 +108,8 @@
     <string name="lyrics_style_bold">سبک: خط‌های درشت</string>
     <string name="lyrics_style_glow">سبک: نور رنگی</string>
     <string name="lyrics_style_marker">سبک: هایلایت</string>
+    <string name="lyrics_find_online">پیدا کردن متن از اینترنت</string>
+    <string name="lyrics_searching">در حال جستجوی متن…</string>
+    <string name="lyrics_not_found">برای این آهنگ متنی پیدا نشد.</string>
+    <string name="lyrics_offline">به اینترنت وصل نشد.</string>
 </resources>

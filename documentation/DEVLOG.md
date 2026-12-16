@@ -166,3 +166,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.10.1 — Lyrics styles
 - Synced lyrics can now be shown in four styles, chosen from the lyrics menu (kept in SharedPreferences "lyrics_style"): Classic (the old centred list), Bold lines (big left-aligned lines, active one solid, others dim and blurred by distance; blur needs Android 12+, older versions just dim), Glow (active line bright on slowly moving coloured light taken from the theme), Marker (translucent marker sweeping across the active line, timed between its time tag and the next; no word timing exists in LRC, so the sweep is spread evenly). Unsynced lyrics always use Classic.
+
+## 0.10.2 — Find lyrics online
+- "Find lyrics online" in the lyrics panel (empty state and ⋮ menu) asks LRCLIB (free, no key) for timed lyrics using only title, artist, album and length: exact lookup first, then a search that accepts only timed entries within 5 s of the song's length. Result is saved like an imported file (timed text preferred, plain text as fallback). Not found / offline are reported with a toast. Coverage of Persian and rare songs is limited by the database.

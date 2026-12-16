@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
-enum class ImportResult { IMPORTED, EMPTY, TOO_LARGE, UNREADABLE }
+enum class ImportResult { IMPORTED, EMPTY, TOO_LARGE, UNREADABLE, SEARCHING, NOT_FOUND, OFFLINE }
 
 /** Lyrics the user typed or imported, stored on this device. */
 @Singleton
@@ -60,6 +60,22 @@ class LyricsRepository @Inject constructor(
         save(songId, text)
         ImportResult.IMPORTED
     }
+
+    /** Asks the internet for this song's lyrics and saves them. Existing lyrics are replaced only on success. */
+    suspend fun findOnline(songId: Long, title: String, artist: String, album: String, durationMs: Long): ImportResult =
+        withContext(Dispatchers.IO) {
+            val cleanArtist = artist.trim().takeIf { !it.equals("<unknown>", ignoreCase = true) }.orEmpty()
+            val text = try {
+                LyricsOnline.find(title.trim(), cleanArtist, album.trim(), durationMs)
+            } catch (e: IOException) {
+                return@withContext ImportResult.OFFLINE
+            } catch (e: SecurityException) {
+                return@withContext ImportResult.OFFLINE
+            }
+            if (text == null || text.length > MAX_BYTES) return@withContext ImportResult.NOT_FOUND
+            save(songId, text)
+            ImportResult.IMPORTED
+        }
 
     private companion object {
         const val MAX_BYTES = 256 * 1024

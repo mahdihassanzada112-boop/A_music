@@ -77,6 +77,8 @@ interface PlayerActions {
     fun openVideoCreator()
     fun importLyrics()
     fun editLyrics()
+    /** Looks the lyrics up on the internet. */
+    fun findLyricsOnline()
     /** Asks for confirmation first. */
     fun removeLyrics()
     fun setLyricsOffset(offsetMs: Long)

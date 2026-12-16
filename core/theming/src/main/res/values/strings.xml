@@ -108,4 +108,8 @@
     <string name="lyrics_style_bold">Style: Bold lines</string>
     <string name="lyrics_style_glow">Style: Glow</string>
     <string name="lyrics_style_marker">Style: Marker</string>
+    <string name="lyrics_find_online">Find lyrics online</string>
+    <string name="lyrics_searching">Searching for lyrics…</string>
+    <string name="lyrics_not_found">No lyrics found for this song.</string>
+    <string name="lyrics_offline">Could not reach the internet.</string>
 </resources>
