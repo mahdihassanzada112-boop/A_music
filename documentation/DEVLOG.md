@@ -169,3 +169,8 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.10.2 — Find lyrics online
 - "Find lyrics online" in the lyrics panel (empty state and ⋮ menu) asks LRCLIB (free, no key) for timed lyrics using only title, artist, album and length: exact lookup first, then a search that accepts only timed entries within 5 s of the song's length. Result is saved like an imported file (timed text preferred, plain text as fallback). Not found / offline are reported with a toast. Coverage of Persian and rare songs is limited by the database.
+
+## 0.10.3 — Player: no straight bar, cover change, clean lyrics
+- Arch and Botanical themes: the straight seek bar is gone. Arch keeps its arc (progress) and takes taps/drags on an invisible strip level with the arc's lowest point; Botanical's waveform is itself the seek control. Elapsed/remaining times stay (new `TimeRow`).
+- All four themes: tapping the cover opens a chooser (gallery picture / restore original) that uses `CustomCovers` per album.
+- Lyrics ⋮ menu: "Hide controls" removes the timeline and transport in the portrait lyrics view for a cleaner page.

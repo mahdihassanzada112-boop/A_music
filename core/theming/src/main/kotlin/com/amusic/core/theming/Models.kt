@@ -77,6 +77,8 @@ interface PlayerActions {
     fun openVideoCreator()
     fun importLyrics()
     fun editLyrics()
+    /** Offers a picture from the gallery as this song's cover. */
+    fun changeCover()
     /** Looks the lyrics up on the internet. */
     fun findLyricsOnline()
     /** Asks for confirmation first. */

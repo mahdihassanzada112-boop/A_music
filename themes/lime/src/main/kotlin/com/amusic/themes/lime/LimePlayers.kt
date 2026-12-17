@@ -23,6 +23,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,10 +85,16 @@ internal fun LimePortraitPlayer(ui: PlayerUi, position: Position, actions: Playe
         when (ui.panel) {
             PlayerPanel.QUEUE -> QueuePanel(ui, actions, Modifier.weight(1f).fillMaxWidth())
             PlayerPanel.LYRICS -> {
-                LyricsPanel(ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp))
-                Column(Modifier.padding(horizontal = 24.dp)) {
-                    Timeline(ui, position, actions)
-                    Transport(ui, actions, 60.dp)
+                var clean by rememberSaveable { mutableStateOf(false) }
+                LyricsPanel(
+                    ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp),
+                    clean = clean, onToggleClean = { clean = !clean },
+                )
+                if (!clean) {
+                    Column(Modifier.padding(horizontal = 24.dp)) {
+                        Timeline(ui, position, actions)
+                        Transport(ui, actions, 60.dp)
+                    }
                 }
             }
             PlayerPanel.NONE -> BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -207,7 +217,7 @@ internal fun LimeLandscapeBlock(
 ) {
     when (panel) {
         LandscapePanel.ARTWORK -> BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-            Art(ui, min(maxWidth, maxHeight))
+            Art(ui, actions, min(maxWidth, maxHeight))
         }
         LandscapePanel.INFO -> Titles(ui, TextAlign.Center, modifier)
         LandscapePanel.PROGRESS -> Box(modifier) { Timeline(ui, position, actions) }
@@ -239,7 +249,7 @@ private fun Stage(ui: PlayerUi, actions: PlayerActions, size: Dp) {
                 .background(MaterialTheme.colorScheme.surfaceContainer).padding(8.dp),
         )
     } else {
-        Art(ui, size)
+        Art(ui, actions, size)
     }
 }
 
@@ -261,10 +271,10 @@ private fun TopBar(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
 
 /** The artwork shrinks slightly while paused. */
 @Composable
-private fun Art(ui: PlayerUi, size: Dp) {
+private fun Art(ui: PlayerUi, actions: PlayerActions, size: Dp) {
     val scale by animateFloatAsState(if (ui.isPlaying) 1f else 0.9f, label = "art")
     Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-        FadingArtwork(ui, Modifier.size(size).clip(CircleShape))
+        FadingArtwork(ui, Modifier.size(size).clickable(onClick = actions::changeCover).clip(CircleShape))
     }
 }
 

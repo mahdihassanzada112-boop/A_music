@@ -136,6 +136,20 @@ fun BackButton(actions: PlayerActions) = IconButton(actions::back) {
     Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.player_back))
 }
 
+/** Elapsed time on the left and time left on the right, for a seek control drawn elsewhere. */
+@Composable
+fun TimeRow(ui: PlayerUi, shownMs: Long, modifier: Modifier = Modifier) {
+    LeftToRight {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(formatDuration(shownMs), style = MaterialTheme.typography.labelMedium)
+            Text(
+                "-" + formatDuration((ui.durationMs - shownMs).coerceAtLeast(0)),
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
+    }
+}
+
 /** Seek bar with elapsed and remaining time. */
 @Composable
 fun SeekBar(

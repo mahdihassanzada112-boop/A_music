@@ -112,4 +112,11 @@
     <string name="lyrics_searching">Searching for lyrics…</string>
     <string name="lyrics_not_found">No lyrics found for this song.</string>
     <string name="lyrics_offline">Could not reach the internet.</string>
+    <string name="lyrics_hide_controls">Hide controls</string>
+    <string name="lyrics_show_controls">Show controls</string>
+    <string name="cover_title">Cover</string>
+    <string name="cover_gallery">Choose from gallery</string>
+    <string name="cover_restore">Restore original cover</string>
+    <string name="cover_cancel">Cancel</string>
+    <string name="cover_failed">That picture could not be read.</string>
 </resources>

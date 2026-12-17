@@ -230,6 +230,9 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch { importResult = lyricsRepository.import(songId, file) }
     }
 
+    /** True while the cover chooser is on screen. */
+    var coverChooser by mutableStateOf(false)
+
     fun findLyricsOnline() {
         val id = currentSongId() ?: return
         val state = player.state.value

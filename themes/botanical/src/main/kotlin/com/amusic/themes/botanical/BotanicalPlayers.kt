@@ -26,6 +26,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.amusic.core.theming.TimeRow
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,7 +71,6 @@ import com.amusic.core.theming.Position
 import com.amusic.core.theming.PreviousButton
 import com.amusic.core.theming.QueuePanel
 import com.amusic.core.theming.RepeatButton
-import com.amusic.core.theming.SeekBar
 import com.amusic.core.theming.ShuffleButton
 import com.amusic.core.theming.StudioButton
 import com.amusic.core.theming.VideoButton
@@ -78,10 +86,16 @@ internal fun BotanicalPortraitPlayer(ui: PlayerUi, position: Position, actions: 
         when (ui.panel) {
             PlayerPanel.QUEUE -> QueuePanel(ui, actions, Modifier.weight(1f).fillMaxWidth())
             PlayerPanel.LYRICS -> {
-                LyricsPanel(ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp))
-                Column(Modifier.padding(horizontal = 24.dp)) {
-                    Timeline(ui, position, actions)
-                    Transport(ui, actions, 60.dp)
+                var clean by rememberSaveable { mutableStateOf(false) }
+                LyricsPanel(
+                    ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp),
+                    clean = clean, onToggleClean = { clean = !clean },
+                )
+                if (!clean) {
+                    Column(Modifier.padding(horizontal = 24.dp)) {
+                        Timeline(ui, position, actions)
+                        Transport(ui, actions, 60.dp)
+                    }
                 }
             }
             PlayerPanel.NONE -> BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -204,7 +218,7 @@ internal fun BotanicalLandscapeBlock(
 ) {
     when (panel) {
         LandscapePanel.ARTWORK -> BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-            Art(ui, min(maxWidth, maxHeight))
+            Art(ui, actions, min(maxWidth, maxHeight))
         }
         LandscapePanel.INFO -> Titles(ui, TextAlign.Center, modifier)
         LandscapePanel.PROGRESS -> Box(modifier) { Timeline(ui, position, actions) }
@@ -236,7 +250,7 @@ private fun Stage(ui: PlayerUi, actions: PlayerActions, size: Dp) {
                 .background(MaterialTheme.colorScheme.surfaceContainer).padding(8.dp),
         )
     } else {
-        Box(Modifier.raised(26.dp)) { Art(ui, size) }
+        Box(Modifier.raised(26.dp)) { Art(ui, actions, size) }
     }
 }
 
@@ -258,10 +272,10 @@ private fun TopBar(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
 
 /** The artwork shrinks slightly while paused. */
 @Composable
-private fun Art(ui: PlayerUi, size: Dp) {
+private fun Art(ui: PlayerUi, actions: PlayerActions, size: Dp) {
     val scale by animateFloatAsState(if (ui.isPlaying) 1f else 0.9f, label = "art")
     Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-        FadingArtwork(ui, Modifier.size(size).clip(MaterialTheme.shapes.large))
+        FadingArtwork(ui, Modifier.size(size).clickable(onClick = actions::changeCover).clip(MaterialTheme.shapes.large))
     }
 }
 
@@ -291,26 +305,44 @@ private fun Titles(ui: PlayerUi, align: TextAlign, modifier: Modifier) {
     }
 }
 
-/** The seek bar lies over a still waveform. */
+/** No straight bar: touching or dragging the waveform itself moves through the song. */
 @Composable
 private fun Timeline(ui: PlayerUi, position: Position, actions: PlayerActions) {
+    var dragging by remember(ui.title, ui.queueIndex) { mutableStateOf<Float?>(null) }
+    val duration = ui.durationMs.coerceAtLeast(1)
+    val shown = dragging?.times(duration)?.toLong() ?: position.value.coerceIn(0, duration)
     val played = MaterialTheme.colorScheme.primary
     val rest = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-    Box {
-        Canvas(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 10.dp)) {
-            val progress = position.value.toFloat() / ui.durationMs.coerceAtLeast(1)
-            val count = 48
-            repeat(count) { i ->
-                val x = size.width * (i + 0.5f) / count
-                val half = size.height * (0.12f + 0.36f * abs(sin(i * 0.7f) * cos(i * 0.23f)))
-                drawLine(
-                    if (i < progress * count) played else rest,
-                    Offset(x, size.height / 2 - half), Offset(x, size.height / 2 + half),
-                    strokeWidth = 2.dp.toPx(),
-                )
+    LeftToRight {
+        Column {
+            Canvas(
+                Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 10.dp).testTag("wave_seek")
+                    .pointerInput(duration) {
+                        detectTapGestures { at -> actions.seekTo((at.x / size.width * duration).toLong().coerceIn(0, duration)) }
+                    }
+                    .pointerInput(duration) {
+                        detectDragGestures(
+                            onDragStart = { at -> dragging = (at.x / size.width).coerceIn(0f, 1f) },
+                            onDrag = { change, _ -> dragging = (change.position.x / size.width).coerceIn(0f, 1f) },
+                            onDragEnd = { dragging?.let { actions.seekTo((it * duration).toLong()) }; dragging = null },
+                            onDragCancel = { dragging = null },
+                        )
+                    },
+            ) {
+                val progress = shown.toFloat() / duration
+                val count = 48
+                repeat(count) { i ->
+                    val x = size.width * (i + 0.5f) / count
+                    val half = size.height * (0.12f + 0.36f * abs(sin(i * 0.7f) * cos(i * 0.23f)))
+                    drawLine(
+                        if (i < progress * count) played else rest,
+                        Offset(x, size.height / 2 - half), Offset(x, size.height / 2 + half),
+                        strokeWidth = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    )
+                }
             }
+            TimeRow(ui, shown)
         }
-        SeekBar(ui, position, actions, color = played, track = Color.Transparent)
     }
 }
 

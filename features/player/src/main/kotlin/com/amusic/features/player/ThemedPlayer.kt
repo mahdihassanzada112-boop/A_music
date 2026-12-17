@@ -1,5 +1,10 @@
 package com.amusic.features.player
 
+import kotlinx.coroutines.launch
+import com.amusic.core.design.CustomCovers
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.AlertDialog
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -96,6 +101,9 @@ private class Actions(
     override fun importLyrics() = onImport()
     override fun editLyrics() = vm.editLyrics()
     override fun findLyricsOnline() = vm.findLyricsOnline()
+    override fun changeCover() {
+        vm.coverChooser = true
+    }
     override fun removeLyrics() = vm.askToRemoveLyrics()
     override fun setLyricsOffset(offsetMs: Long) = vm.setLyricsOffset(offsetMs)
 }
@@ -164,6 +172,15 @@ fun NowPlayingScreen(
         }
         Unit
     }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var coverFailed by remember { mutableStateOf(false) }
+    var coverTarget by rememberSaveable { mutableLongStateOf(-1) }
+    val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+        if (picked != null && coverTarget >= 0) {
+            scope.launch { coverFailed = !CustomCovers.set(context, coverTarget, picked) }
+        }
+    }
     val session = rememberSession(viewModel, onBack, pickFile, screens)
     if (session == null) {
         Column(Modifier.fillMaxSize().padding(24.dp)) {
@@ -209,6 +226,42 @@ fun NowPlayingScreen(
         }
     }
     PlayerDialogs(session.ui, viewModel)
+    val album = session.ui.artworkUri?.let(CustomCovers::albumOf)
+    if (viewModel.coverChooser && album != null) {
+        AlertDialog(
+            onDismissRequest = { viewModel.coverChooser = false },
+            title = { Text(stringResource(ThemingR.string.cover_title)) },
+            text = {
+                Column {
+                    TextButton(onClick = {
+                        viewModel.coverChooser = false
+                        coverTarget = album
+                        coverPicker.launch("image/*")
+                    }) { Text(stringResource(ThemingR.string.cover_gallery)) }
+                    if (CustomCovers.has(context, album)) {
+                        TextButton(onClick = {
+                            viewModel.coverChooser = false
+                            scope.launch { CustomCovers.remove(context, album) }
+                        }) { Text(stringResource(ThemingR.string.cover_restore)) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton({ viewModel.coverChooser = false }) { Text(stringResource(ThemingR.string.cover_cancel)) }
+            },
+        )
+    }
+    LaunchedEffect(viewModel.coverChooser, album) {
+        // Something from the internet has no gallery cover.
+        if (viewModel.coverChooser && album == null) viewModel.coverChooser = false
+    }
+    LaunchedEffect(coverFailed) {
+        if (coverFailed) {
+            Toast.makeText(context, ThemingR.string.cover_failed, Toast.LENGTH_LONG).show()
+            coverFailed = false
+        }
+    }
     }
     }
 }

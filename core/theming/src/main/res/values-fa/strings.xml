@@ -112,4 +112,11 @@
     <string name="lyrics_searching">در حال جستجوی متن…</string>
     <string name="lyrics_not_found">برای این آهنگ متنی پیدا نشد.</string>
     <string name="lyrics_offline">به اینترنت وصل نشد.</string>
+    <string name="lyrics_hide_controls">پنهان کردن کنترل‌ها</string>
+    <string name="lyrics_show_controls">نمایش کنترل‌ها</string>
+    <string name="cover_title">کاور</string>
+    <string name="cover_gallery">انتخاب از گالری</string>
+    <string name="cover_restore">برگرداندن کاور اصلی</string>
+    <string name="cover_cancel">انصراف</string>
+    <string name="cover_failed">این عکس خوانده نشد.</string>
 </resources>

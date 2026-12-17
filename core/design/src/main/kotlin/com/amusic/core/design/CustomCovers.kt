@@ -29,7 +29,7 @@ object CustomCovers {
 
     fun has(context: Context, albumId: Long) = file(context, albumId).exists()
 
-    internal fun albumOf(uri: Uri): Long? = runCatching { ContentUris.parseId(uri) }.getOrNull()
+    fun albumOf(uri: Uri): Long? = runCatching { ContentUris.parseId(uri) }.getOrNull()
 
     internal fun read(context: Context, uri: Uri): Bitmap? {
         val own = file(context, albumOf(uri) ?: return null)

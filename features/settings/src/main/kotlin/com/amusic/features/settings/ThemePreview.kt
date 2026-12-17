@@ -112,6 +112,7 @@ private object NoActions : PlayerActions {
     override fun openLayoutEditor() = Unit
     override fun importLyrics() = Unit
     override fun editLyrics() = Unit
+    override fun changeCover() = Unit
     override fun findLyricsOnline() = Unit
     override fun removeLyrics() = Unit
     override fun setLyricsOffset(offsetMs: Long) = Unit

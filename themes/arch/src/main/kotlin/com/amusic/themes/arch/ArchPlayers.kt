@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,6 +25,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.amusic.core.theming.TimeRow
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +70,6 @@ import com.amusic.core.theming.Position
 import com.amusic.core.theming.PreviousButton
 import com.amusic.core.theming.QueuePanel
 import com.amusic.core.theming.RepeatButton
-import com.amusic.core.theming.SeekBar
 import com.amusic.core.theming.ShuffleButton
 import com.amusic.core.theming.StudioButton
 import com.amusic.core.theming.VideoButton
@@ -76,10 +85,16 @@ internal fun ArchPortraitPlayer(ui: PlayerUi, position: Position, actions: Playe
         when (ui.panel) {
             PlayerPanel.QUEUE -> QueuePanel(ui, actions, Modifier.weight(1f).fillMaxWidth())
             PlayerPanel.LYRICS -> {
-                LyricsPanel(ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp))
-                Column(Modifier.padding(horizontal = 24.dp)) {
-                    Timeline(ui, position, actions)
-                    Transport(ui, actions, 60.dp)
+                var clean by rememberSaveable { mutableStateOf(false) }
+                LyricsPanel(
+                    ui, position, actions, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp),
+                    clean = clean, onToggleClean = { clean = !clean },
+                )
+                if (!clean) {
+                    Column(Modifier.padding(horizontal = 24.dp)) {
+                        Timeline(ui, position, actions)
+                        Transport(ui, actions, 60.dp)
+                    }
                 }
             }
             PlayerPanel.NONE -> BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -96,7 +111,7 @@ internal fun ArchPortraitPlayer(ui: PlayerUi, position: Position, actions: Playe
                         Titles(ui, TextAlign.Center, Modifier.weight(1f))
                         FavoriteButton(ui, actions, MaterialTheme.colorScheme.primary)
                     }
-                    Timeline(ui, position, actions)
+                    Timeline(ui, position, actions, showLine = ui.visualizer.enabled)
                     Transport(ui, actions, 76.dp)
                     Row(
                         Modifier.fillMaxWidth(),
@@ -149,7 +164,7 @@ internal fun ArchLandscapePlayer(ui: PlayerUi, position: Position, actions: Play
                     Titles(ui, TextAlign.Center, Modifier.weight(1f))
                     FavoriteButton(ui, actions, MaterialTheme.colorScheme.primary)
                 }
-                Timeline(ui, position, actions)
+                Timeline(ui, position, actions, showLine = ui.visualizer.enabled)
                 Transport(ui, actions, 60.dp)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     val accent = MaterialTheme.colorScheme.primary
@@ -202,10 +217,10 @@ internal fun ArchLandscapeBlock(
 ) {
     when (panel) {
         LandscapePanel.ARTWORK -> BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-            Art(ui, min(maxWidth, maxHeight))
+            Art(ui, actions, min(maxWidth, maxHeight))
         }
         LandscapePanel.INFO -> Titles(ui, TextAlign.Center, modifier)
-        LandscapePanel.PROGRESS -> Box(modifier) { Timeline(ui, position, actions) }
+        LandscapePanel.PROGRESS -> Box(modifier) { Timeline(ui, position, actions, showLine = true) }
         LandscapePanel.CONTROLS -> LandscapeControls(
             ui, actions, layout, MaterialTheme.colorScheme.primary, modifier,
         ) {
@@ -250,7 +265,7 @@ private fun Stage(ui: PlayerUi, position: Position, actions: PlayerActions, size
                 drawArc(track, 180f, -180f, false, corner.copy(y = top - gap), box, style = line)
                 drawArc(accent, 180f, -180f * progress.coerceIn(0f, 1f), false, corner.copy(y = top - gap), box, style = line)
             }.padding(bottom = 4.dp),
-        ) { Art(ui, size) }
+        ) { Art(ui, actions, size) }
     }
 }
 
@@ -272,10 +287,10 @@ private fun TopBar(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
 
 /** The artwork shrinks slightly while paused. */
 @Composable
-private fun Art(ui: PlayerUi, size: Dp) {
+private fun Art(ui: PlayerUi, actions: PlayerActions, size: Dp) {
     val scale by animateFloatAsState(if (ui.isPlaying) 1f else 0.9f, label = "art")
     Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-        FadingArtwork(ui, Modifier.size(size).clip(ArchShape))
+        FadingArtwork(ui, Modifier.size(size).clickable(onClick = actions::changeCover).clip(ArchShape))
     }
 }
 
@@ -305,12 +320,44 @@ private fun Titles(ui: PlayerUi, align: TextAlign, modifier: Modifier) {
     }
 }
 
+/**
+ * No straight bar: the arch around the artwork shows the progress. This strip, level with the
+ * lowest point of the arch, takes taps and drags from left to right to move through the song.
+ */
 @Composable
-private fun Timeline(ui: PlayerUi, position: Position, actions: PlayerActions) = SeekBar(
-    ui, position, actions,
-    color = MaterialTheme.colorScheme.primary,
-    track = MaterialTheme.colorScheme.surfaceVariant,
-)
+private fun Timeline(ui: PlayerUi, position: Position, actions: PlayerActions, showLine: Boolean = false) {
+    var dragging by remember(ui.title, ui.queueIndex) { mutableStateOf<Float?>(null) }
+    val duration = ui.durationMs.coerceAtLeast(1)
+    val shown = dragging?.times(duration)?.toLong() ?: position.value.coerceIn(0, duration)
+    val line = MaterialTheme.colorScheme.primary
+    val rest = MaterialTheme.colorScheme.surfaceVariant
+    LeftToRight {
+        Column {
+            Box(
+                Modifier.fillMaxWidth().height(40.dp).testTag("arch_seek")
+                    .pointerInput(duration) {
+                        detectTapGestures { at -> actions.seekTo((at.x / size.width * duration).toLong().coerceIn(0, duration)) }
+                    }
+                    .pointerInput(duration) {
+                        detectDragGestures(
+                            onDragStart = { at -> dragging = (at.x / size.width).coerceIn(0f, 1f) },
+                            onDrag = { change, _ -> dragging = (change.position.x / size.width).coerceIn(0f, 1f) },
+                            onDragEnd = { dragging?.let { actions.seekTo((it * duration).toLong()) }; dragging = null },
+                            onDragCancel = { dragging = null },
+                        )
+                    }
+                    .drawBehind {
+                        if (!showLine) return@drawBehind
+                        val y = size.height / 2
+                        val done = size.width * shown / duration
+                        drawLine(rest, Offset(0f, y), Offset(size.width, y), 4.dp.toPx(), StrokeCap.Round)
+                        drawLine(line, Offset(0f, y), Offset(done, y), 4.dp.toPx(), StrokeCap.Round)
+                    },
+            )
+            TimeRow(ui, shown)
+        }
+    }
+}
 
 @Composable
 private fun Transport(ui: PlayerUi, actions: PlayerActions, playSize: Dp) = LeftToRight {

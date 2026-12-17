@@ -70,7 +70,15 @@ private const val STEP_MS = 500L
 
 /** Lyrics of the current song with their tools, or the ways to add them. */
 @Composable
-fun LyricsPanel(ui: PlayerUi, position: Position, actions: PlayerActions, modifier: Modifier = Modifier) {
+fun LyricsPanel(
+    ui: PlayerUi,
+    position: Position,
+    actions: PlayerActions,
+    modifier: Modifier = Modifier,
+    /** When set, the tools offer to hide the player's controls; [clean] says they are hidden. */
+    clean: Boolean = false,
+    onToggleClean: (() -> Unit)? = null,
+) {
     val lyrics = ui.lyrics
     Column(modifier.testTag("lyrics_panel")) {
         if (lyrics == null) {
@@ -93,7 +101,7 @@ fun LyricsPanel(ui: PlayerUi, position: Position, actions: PlayerActions, modifi
             }
         } else {
             LyricsText(lyrics, position, actions, Modifier.weight(1f).fillMaxWidth())
-            LyricsTools(lyrics, actions)
+            LyricsTools(lyrics, actions, clean, onToggleClean)
         }
     }
 }
@@ -283,7 +291,7 @@ private fun GlowBackground(modifier: Modifier) {
 }
 
 @Composable
-private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions) {
+private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions, clean: Boolean, onToggleClean: (() -> Unit)?) {
     var open by remember { mutableStateOf(false) }
     val color = LocalContentColor.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -318,6 +326,9 @@ private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions) {
                     onClick = { open = false; action() },
                 )
                 item(R.string.player_video, actions::openVideoCreator)
+                if (onToggleClean != null) {
+                    item(if (clean) R.string.lyrics_show_controls else R.string.lyrics_hide_controls, onToggleClean)
+                }
                 if (lyrics.parsed.synced) {
                     val chosen = LyricsStyleStore.current()
                     LyricsStyle.entries.forEach { style ->
