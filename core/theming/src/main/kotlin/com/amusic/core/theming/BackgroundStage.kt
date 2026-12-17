@@ -175,9 +175,12 @@ fun BackgroundStage(
     }
 }
 
+/** Shades of the theme's own background and accent, so the player stays in step with the app. */
 internal fun themeBackgroundColors(scheme: ColorScheme): List<Int> = listOf(
-    scheme.primary, scheme.tertiary,
-    lerp(scheme.background, scheme.primary, 0.25f), scheme.secondary,
+    lerp(scheme.background, scheme.primary, 0.35f),
+    lerp(scheme.background, scheme.primary, 0.18f),
+    lerp(scheme.background, scheme.onBackground, 0.12f),
+    lerp(scheme.background, scheme.primary, 0.5f),
 ).map { it.toArgb() or 0xFF000000.toInt() }
 
 /** The adjusted colors each visible layer is drawn with. */

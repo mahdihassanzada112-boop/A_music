@@ -174,3 +174,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Arch and Botanical themes: the straight seek bar is gone. Arch keeps its arc (progress) and takes taps/drags on an invisible strip level with the arc's lowest point; Botanical's waveform is itself the seek control. Elapsed/remaining times stay (new `TimeRow`).
 - All four themes: tapping the cover opens a chooser (gallery picture / restore original) that uses `CustomCovers` per album.
 - Lyrics ⋮ menu: "Hide controls" removes the timeline and transport in the portrait lyrics view for a cleaner page.
+
+## 0.10.4 — Player background follows the app
+- The studio background's theme colours (used when a song has no cover) were taken from the scheme's primary/tertiary/secondary, which looked purple against Botanical's grey. They are now shades of the theme's own background and accent.
