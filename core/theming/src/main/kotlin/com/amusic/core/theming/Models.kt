@@ -79,6 +79,8 @@ interface PlayerActions {
     fun editLyrics()
     /** Offers a picture from the gallery as this song's cover. */
     fun changeCover()
+    /** Offers a picture from the gallery as the background of the player and of videos. */
+    fun changeBackground()
     /** Looks the lyrics up on the internet. */
     fun findLyricsOnline()
     /** Asks for confirmation first. */

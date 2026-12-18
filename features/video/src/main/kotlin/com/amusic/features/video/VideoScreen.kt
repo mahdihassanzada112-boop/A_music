@@ -52,6 +52,15 @@ import com.amusic.core.theming.R as ThemingR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import android.widget.Toast
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import com.amusic.core.design.CustomCovers
+import com.amusic.core.design.BackgroundPhoto
 
 @Composable
 fun VideoScreen(onBack: () -> Unit, viewModel: VideoViewModel = hiltViewModel()) {
@@ -146,6 +155,8 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
         Toggle(stringResource(R.string.video_studio), options.studio, !working) {
             vm.change(options.copy(studio = it))
         }
+
+        Pictures(source, vm, !working)
 
         Export(vm, state)
         Box(Modifier.height(16.dp))
@@ -252,3 +263,62 @@ private fun Context.share(video: Uri) {
 }
 
 private fun time(ms: Long) = "%d:%02d".format(ms / 60_000, ms / 1_000 % 60)
+
+/** Change the cover of this album or the background picture, here and in the player. */
+@Composable
+private fun Pictures(source: VideoSource, vm: VideoViewModel, enabled: Boolean) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val options = vm.options
+    val album = vm.albumId
+    var failed by remember { mutableStateOf(false) }
+    val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+        if (picked != null && album != null) {
+            scope.launch {
+                failed = !CustomCovers.set(context, album, picked)
+                vm.reload()
+            }
+        }
+    }
+    val backgroundPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+        if (picked != null) {
+            scope.launch {
+                failed = !BackgroundPhoto.set(context, picked)
+                vm.reload()
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (album != null) {
+                OutlinedButton({ coverPicker.launch("image/*") }, enabled = enabled) {
+                    Text(stringResource(R.string.video_pick_cover))
+                }
+            }
+            OutlinedButton({ backgroundPicker.launch("image/*") }, enabled = enabled) {
+                Text(stringResource(R.string.video_pick_background))
+            }
+        }
+        if (album != null && CustomCovers.has(context, album)) {
+            TextButton(
+                { scope.launch { CustomCovers.remove(context, album); vm.reload() } },
+                enabled = enabled,
+            ) { Text(stringResource(R.string.video_restore_cover)) }
+        }
+        if (source.photo != null) {
+            Toggle(stringResource(R.string.video_use_background), options.photo, enabled) {
+                vm.change(options.copy(photo = it))
+            }
+            TextButton(
+                { scope.launch { BackgroundPhoto.remove(context); vm.reload() } },
+                enabled = enabled,
+            ) { Text(stringResource(R.string.video_remove_background)) }
+        }
+    }
+    LaunchedEffect(failed) {
+        if (failed) {
+            Toast.makeText(context, R.string.video_picture_failed, Toast.LENGTH_LONG).show()
+            failed = false
+        }
+    }
+}

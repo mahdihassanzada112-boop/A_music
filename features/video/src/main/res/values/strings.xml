@@ -23,4 +23,10 @@
     <string name="video_style_clean">Clean</string>
     <string name="video_style_minimal">Minimal</string>
     <string name="video_style_classic">Classic</string>
+    <string name="video_pick_cover">Change cover</string>
+    <string name="video_pick_background">Background picture</string>
+    <string name="video_restore_cover">Restore original cover</string>
+    <string name="video_use_background">Use the background picture</string>
+    <string name="video_remove_background">Remove background picture</string>
+    <string name="video_picture_failed">That picture could not be read.</string>
 </resources>

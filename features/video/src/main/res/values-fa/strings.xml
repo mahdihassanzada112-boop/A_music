@@ -23,4 +23,10 @@
     <string name="video_style_clean">ساده</string>
     <string name="video_style_minimal">مینیمال</string>
     <string name="video_style_classic">کلاسیک</string>
+    <string name="video_pick_cover">تغییر کاور</string>
+    <string name="video_pick_background">عکس پس‌زمینه</string>
+    <string name="video_restore_cover">برگرداندن کاور اصلی</string>
+    <string name="video_use_background">استفاده از عکس پس‌زمینه</string>
+    <string name="video_remove_background">حذف عکس پس‌زمینه</string>
+    <string name="video_picture_failed">این عکس خوانده نشد.</string>
 </resources>

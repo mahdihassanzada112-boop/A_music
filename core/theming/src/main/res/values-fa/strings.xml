@@ -119,4 +119,7 @@
     <string name="cover_restore">برگرداندن کاور اصلی</string>
     <string name="cover_cancel">انصراف</string>
     <string name="cover_failed">این عکس خوانده نشد.</string>
+    <string name="background_title">عکس پس‌زمینه</string>
+    <string name="background_remove">حذف عکس پس‌زمینه</string>
+    <string name="player_cover_picture">عکس کاور</string>
 </resources>

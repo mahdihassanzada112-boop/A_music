@@ -181,3 +181,8 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 ## 0.11.0 — Lyric video styles, calmer player
 - Video export has a style row: Glass (Apple-like, big glowing active line, others fading), Clean (Spotify-like, left-aligned lines, past lines dimmer), Minimal (header + thin progress line on top) and Classic (old layout). Styles need timed lyrics, otherwise Classic is used. Header with small cover, title/artist; progress bar with elapsed/remaining. Lines glide with a smooth scroll (`lyricFocus`/`lyricAlpha` in core/common, tested). No real blur: distant lines just fade.
 - Player: speed, sleep timer, equalizer, background studio, video maker and orientation moved into one "⋯" button opening a bottom sheet (`MoreSheet.kt`) in all four themes.
+
+## 0.11.1 — Background picture, cover change in more places
+- New `BackgroundPhoto` (core/design): one gallery picture kept in app storage, used as the player's background (under the studio layers, dimmed 38%) and, optionally, as the video background (cropped to fill, dimmed). Picked from the player's ⋯ sheet ("Background picture") and from the video screen.
+- The ⋯ sheet also has "Cover picture" (same chooser as tapping the cover). The video screen has "Change cover" (per album, via `CustomCovers`) and a switch to use or ignore the background picture; changes reload the preview.
+- A studio background with zero transparency covers the picture; raise its transparency to see it.

@@ -1,7 +1,13 @@
 package com.amusic.features.player
 
 import android.app.Activity
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import com.amusic.core.design.rememberBackgroundPhoto
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -24,7 +30,9 @@ import com.amusic.core.theming.LocalPlayerTheme
 @Composable
 fun PlayerBackdrop(viewModel: PlayerViewModel = hiltViewModel()) {
     val background by viewModel.background.collectAsStateWithLifecycle()
-    val settings = background?.takeIf { it.enabled } ?: return
+    val photo = rememberBackgroundPhoto()
+    val settings = background?.takeIf { it.enabled }
+    if (settings == null && photo == null) return
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     LightSystemBarIcons()
     val theme = LocalPlayerTheme.current
@@ -36,9 +44,16 @@ fun PlayerBackdrop(viewModel: PlayerViewModel = hiltViewModel()) {
                 // A landscape arrangement may ask for a still picture.
                 val still = landscape && arrangement?.layout?.animatedBackground == false
                 theme.Background(Modifier.fillMaxSize())
-                BackgroundStage(
-                    settings, ui?.artworkUri, ui?.isPlaying == true && !still, Modifier.fillMaxSize(),
-                )
+                if (photo != null) {
+                    Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    // Keeps the player's white text readable over bright pictures.
+                    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)))
+                }
+                if (settings != null) {
+                    BackgroundStage(
+                        settings, ui?.artworkUri, ui?.isPlaying == true && !still, Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
     }

@@ -231,6 +231,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     /** True while the cover chooser is on screen. */
+    var backgroundChooser by mutableStateOf(false)
     var coverChooser by mutableStateOf(false)
 
     fun findLyricsOnline() {

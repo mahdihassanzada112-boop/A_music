@@ -119,4 +119,7 @@
     <string name="cover_restore">Restore original cover</string>
     <string name="cover_cancel">Cancel</string>
     <string name="cover_failed">That picture could not be read.</string>
+    <string name="background_title">Background picture</string>
+    <string name="background_remove">Remove background picture</string>
+    <string name="player_cover_picture">Cover picture</string>
 </resources>

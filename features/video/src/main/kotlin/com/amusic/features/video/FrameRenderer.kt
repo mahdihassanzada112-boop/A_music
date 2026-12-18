@@ -35,6 +35,7 @@ class FrameRenderer(
     private val lyricsOffsetMs: Long,
     private val background: OffscreenBackground?,
     private val accent: Int,
+    private val photo: Bitmap? = null,
     private val style: VideoStyle = VideoStyle.CLASSIC,
     private val songDurationMs: Long = 0,
 ) {
@@ -74,13 +75,32 @@ class FrameRenderer(
             }
         }
     }
+    /** The background picture, centred and cropped to fill the frame. */
+    private val photoPaint = photo?.let { source ->
+        val readable = source.copy(Bitmap.Config.ARGB_8888, false)
+        val scale = maxOf(width / readable.width, height / readable.height)
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(readable, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                setLocalMatrix(
+                    Matrix().apply {
+                        setScale(scale, scale)
+                        postTranslate((width - readable.width * scale) / 2, (height - readable.height * scale) / 2)
+                    },
+                )
+            }
+        }
+    }
     private val titleText = text(title, 42f, Color.WHITE, bold = true, lines = 2)
     private val artistText = text(artist, 28f, FADED, bold = false, lines = 1)
     private val lineCache = HashMap<Pair<Int, Boolean>, StaticLayout>()
 
     /** [positionMs] is the place in the song, [seconds] the time since the video began. */
     fun render(positionMs: Long, seconds: Float): Bitmap {
-        if (background != null) background.draw(canvas, seconds)
+        if (photoPaint != null) {
+            canvas.drawRect(0f, 0f, width, height, photoPaint)
+            // Darkens the picture so the white text stays readable.
+            canvas.drawRect(0f, 0f, width, height, Paint().apply { color = 0x70000000 })
+        } else if (background != null) background.draw(canvas, seconds)
         else canvas.drawRect(0f, 0f, width, height, plain)
         if (styled) {
             drawStyled(positionMs)

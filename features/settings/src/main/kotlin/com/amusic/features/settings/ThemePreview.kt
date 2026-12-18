@@ -106,6 +106,7 @@ private object NoActions : PlayerActions {
     override fun setVisualizer(settings: VisualizerSettings) = Unit
     override fun openVisualizerOptions() = Unit
     override fun openBackgroundStudio() = Unit
+    override fun changeBackground() = Unit
     override fun setEqualizer(settings: EqualizerSettings) = Unit
     override fun openEqualizer() = Unit
     override fun openVideoCreator() = Unit

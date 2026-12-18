@@ -19,6 +19,8 @@ import com.amusic.core.common.VideoFormat
 import com.amusic.core.common.VideoStyle
 import com.amusic.core.common.parseLyrics
 import com.amusic.core.common.videoClip
+import com.amusic.core.design.BackgroundPhoto
+import com.amusic.core.design.CustomCovers
 import com.amusic.core.design.loadArtwork
 import com.amusic.core.storage.SettingsRepository
 import com.amusic.core.theming.OffscreenBackground
@@ -40,6 +42,8 @@ class VideoSource(
     val lyrics: ParsedLyrics?,
     val lyricsOffsetMs: Long,
     val scene: BackgroundScene,
+    /** The listener's background picture, if one is set. */
+    val photo: Bitmap? = null,
 )
 
 data class VideoOptions(
@@ -50,6 +54,8 @@ data class VideoOptions(
     val lyrics: Boolean = true,
     val studio: Boolean = true,
     val style: VideoStyle = VideoStyle.GLASS,
+    /** Use the background picture, when there is one. */
+    val photo: Boolean = true,
 ) {
     fun clip(durationMs: Long) = videoClip(durationMs, startMs, lengthSeconds?.let { it * 1_000L })
 }
@@ -74,6 +80,7 @@ fun VideoSource.renderer(options: VideoOptions, scheme: ColorScheme) = FrameRend
         null
     },
     accent = scheme.primary.toArgb(),
+    photo = photo?.takeIf { options.photo },
     style = options.style,
     songDurationMs = song.durationMs,
 )
@@ -96,6 +103,20 @@ class VideoViewModel @Inject constructor(
         private set
     private var job: Job? = null
 
+    /** The album whose cover can be changed here; null for songs from the internet. */
+    var albumId by mutableStateOf<Long?>(null)
+        private set
+
+    /** Picks up a changed cover or background picture without losing the chosen options. */
+    fun reload() {
+        if (export is ExportState.Working) return
+        val keep = options
+        viewModelScope.launch {
+            load()
+            options = keep
+        }
+    }
+
     init {
         viewModelScope.launch { load() }
     }
@@ -112,7 +133,11 @@ class VideoViewModel @Inject constructor(
         val cover = player.state.value.artworkUri?.let { loadArtwork(context, it, 720) }
         val position = player.positionMs()
         options = options.copy(startMs = position)
-        source = VideoSource(song, cover, lyrics, stored?.offsetMs ?: 0, settings.background.first().scene)
+        source = VideoSource(
+            song, cover, lyrics, stored?.offsetMs ?: 0, settings.background.first().scene,
+            BackgroundPhoto.load(context),
+        )
+        albumId = player.state.value.artworkUri?.let(CustomCovers::albumOf)
     }
 
     fun change(changed: VideoOptions) {

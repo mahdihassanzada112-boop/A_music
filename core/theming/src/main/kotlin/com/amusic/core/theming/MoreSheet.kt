@@ -59,6 +59,10 @@ fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
                     SheetAction(R.drawable.ic_studio, R.string.player_studio) { open = false; actions.openBackgroundStudio() }
                     SheetAction(R.drawable.ic_video, R.string.player_video) { open = false; actions.openVideoCreator() }
                 }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    SheetAction(R.drawable.ic_photo, R.string.player_cover_picture) { open = false; actions.changeCover() }
+                    SheetAction(R.drawable.ic_photo, R.string.background_title) { open = false; actions.changeBackground() }
+                }
                 OrientationControls(ui, actions, isLandscape)
             }
         }

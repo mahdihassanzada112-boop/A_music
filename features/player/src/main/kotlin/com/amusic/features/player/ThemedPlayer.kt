@@ -1,6 +1,7 @@
 package com.amusic.features.player
 
 import kotlinx.coroutines.launch
+import com.amusic.core.design.BackgroundPhoto
 import com.amusic.core.design.CustomCovers
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -104,6 +105,9 @@ private class Actions(
     override fun changeCover() {
         vm.coverChooser = true
     }
+    override fun changeBackground() {
+        vm.backgroundChooser = true
+    }
     override fun removeLyrics() = vm.askToRemoveLyrics()
     override fun setLyricsOffset(offsetMs: Long) = vm.setLyricsOffset(offsetMs)
 }
@@ -181,6 +185,9 @@ fun NowPlayingScreen(
             scope.launch { coverFailed = !CustomCovers.set(context, coverTarget, picked) }
         }
     }
+    val backgroundPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+        if (picked != null) scope.launch { coverFailed = !BackgroundPhoto.set(context, picked) }
+    }
     val session = rememberSession(viewModel, onBack, pickFile, screens)
     if (session == null) {
         Column(Modifier.fillMaxSize().padding(24.dp)) {
@@ -195,7 +202,8 @@ fun NowPlayingScreen(
     val background by viewModel.background.collectAsStateWithLifecycle()
     val arrangement by viewModel.arrangement.collectAsStateWithLifecycle()
     // Studio backgrounds are dark, so the player on top of them uses the dark colors.
-    val dark = background?.enabled == true || LocalDarkTheme.current
+    val hasPhoto = BackgroundPhoto.version >= 0 && BackgroundPhoto.has(context)
+    val dark = background?.enabled == true || hasPhoto || LocalDarkTheme.current
     ApplyTheme(theme, dark) {
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -249,6 +257,30 @@ fun NowPlayingScreen(
             confirmButton = {},
             dismissButton = {
                 TextButton({ viewModel.coverChooser = false }) { Text(stringResource(ThemingR.string.cover_cancel)) }
+            },
+        )
+    }
+    if (viewModel.backgroundChooser) {
+        AlertDialog(
+            onDismissRequest = { viewModel.backgroundChooser = false },
+            title = { Text(stringResource(ThemingR.string.background_title)) },
+            text = {
+                Column {
+                    TextButton(onClick = {
+                        viewModel.backgroundChooser = false
+                        backgroundPicker.launch("image/*")
+                    }) { Text(stringResource(ThemingR.string.cover_gallery)) }
+                    if (hasPhoto) {
+                        TextButton(onClick = {
+                            viewModel.backgroundChooser = false
+                            scope.launch { BackgroundPhoto.remove(context) }
+                        }) { Text(stringResource(ThemingR.string.background_remove)) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton({ viewModel.backgroundChooser = false }) { Text(stringResource(ThemingR.string.cover_cancel)) }
             },
         )
     }
