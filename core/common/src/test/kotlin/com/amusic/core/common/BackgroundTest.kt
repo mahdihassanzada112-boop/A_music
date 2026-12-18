@@ -78,7 +78,7 @@ class BackgroundTest {
     }
 
     @Test fun autoChangePicksAnotherScene() {
-        val pool = listOf(BuiltInPreset.CALM.scene, BuiltInPreset.GALLERY.scene, BuiltInPreset.SHAPES.scene)
+        val pool = listOf(BuiltInPreset.CALM.scene, BuiltInPreset.GALLERY.scene, BuiltInPreset.DEEP_WATER.scene)
         assertEquals(pool[1], nextScene(pool, pool[0], AutoBackground.IN_ORDER))
         assertEquals(pool[0], nextScene(pool, pool[2], AutoBackground.IN_ORDER))
         assertEquals(pool[0], nextScene(pool, BackgroundScene(), AutoBackground.IN_ORDER))
