@@ -16,6 +16,7 @@ import com.amusic.core.common.BackgroundScene
 import com.amusic.core.common.ParsedLyrics
 import com.amusic.core.common.Song
 import com.amusic.core.common.VideoFormat
+import com.amusic.core.common.VideoStyle
 import com.amusic.core.common.parseLyrics
 import com.amusic.core.common.videoClip
 import com.amusic.core.design.loadArtwork
@@ -48,6 +49,7 @@ data class VideoOptions(
     val startMs: Long = 0,
     val lyrics: Boolean = true,
     val studio: Boolean = true,
+    val style: VideoStyle = VideoStyle.GLASS,
 ) {
     fun clip(durationMs: Long) = videoClip(durationMs, startMs, lengthSeconds?.let { it * 1_000L })
 }
@@ -72,6 +74,8 @@ fun VideoSource.renderer(options: VideoOptions, scheme: ColorScheme) = FrameRend
         null
     },
     accent = scheme.primary.toArgb(),
+    style = options.style,
+    songDurationMs = song.durationMs,
 )
 
 @HiltViewModel

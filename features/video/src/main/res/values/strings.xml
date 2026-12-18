@@ -19,4 +19,8 @@
     <string name="video_open">Open</string>
     <string name="video_share">Share</string>
     <string name="video_failed">The video could not be made or saved.</string>
+    <string name="video_style_glass">Glass</string>
+    <string name="video_style_clean">Clean</string>
+    <string name="video_style_minimal">Minimal</string>
+    <string name="video_style_classic">Classic</string>
 </resources>

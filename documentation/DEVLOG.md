@@ -177,3 +177,7 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.10.4 — Player background follows the app
 - The studio background's theme colours (used when a song has no cover) were taken from the scheme's primary/tertiary/secondary, which looked purple against Botanical's grey. They are now shades of the theme's own background and accent.
+
+## 0.11.0 — Lyric video styles, calmer player
+- Video export has a style row: Glass (Apple-like, big glowing active line, others fading), Clean (Spotify-like, left-aligned lines, past lines dimmer), Minimal (header + thin progress line on top) and Classic (old layout). Styles need timed lyrics, otherwise Classic is used. Header with small cover, title/artist; progress bar with elapsed/remaining. Lines glide with a smooth scroll (`lyricFocus`/`lyricAlpha` in core/common, tested). No real blur: distant lines just fade.
+- Player: speed, sleep timer, equalizer, background studio, video maker and orientation moved into one "⋯" button opening a bottom sheet (`MoreSheet.kt`) in all four themes.

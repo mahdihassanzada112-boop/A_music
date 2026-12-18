@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.amusic.core.common.VideoFormat
+import com.amusic.core.common.VideoStyle
 import com.amusic.core.theming.R as ThemingR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -96,6 +97,24 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
                 )
             },
         ) { vm.change(options.copy(format = it)) }
+
+        if (source.lyrics != null && options.lyrics) {
+            Choices(
+                VideoStyle.entries,
+                options.style,
+                !working,
+                label = {
+                    stringResource(
+                        when (it) {
+                            VideoStyle.GLASS -> R.string.video_style_glass
+                            VideoStyle.CLEAN -> R.string.video_style_clean
+                            VideoStyle.MINIMAL -> R.string.video_style_minimal
+                            VideoStyle.CLASSIC -> R.string.video_style_classic
+                        },
+                    )
+                },
+            ) { vm.change(options.copy(style = it)) }
+        }
 
         Choices(
             listOf(15, 30, 60, null),

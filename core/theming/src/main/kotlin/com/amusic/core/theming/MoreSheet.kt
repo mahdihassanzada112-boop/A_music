@@ -1,0 +1,74 @@
+package com.amusic.core.theming
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+
+/**
+ * One "more" button for the player's top bar. Everything that is not needed every moment
+ * (speed, sleep timer, equalizer, background studio, video, orientation) is in its sheet.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
+    var open by remember { mutableStateOf(false) }
+    IconButton({ open = true }, Modifier.testTag("player_more")) {
+        Icon(Icons.Filled.MoreHoriz, stringResource(R.string.player_more))
+    }
+    if (open) {
+        ModalBottomSheet(onDismissRequest = { open = false }) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    SpeedMenu(ui, actions)
+                    SleepMenu(ui, actions)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    SheetAction(R.drawable.ic_equalizer, R.string.player_equalizer) { open = false; actions.openEqualizer() }
+                    SheetAction(R.drawable.ic_studio, R.string.player_studio) { open = false; actions.openBackgroundStudio() }
+                    SheetAction(R.drawable.ic_video, R.string.player_video) { open = false; actions.openVideoCreator() }
+                }
+                OrientationControls(ui, actions, isLandscape)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SheetAction(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {
+    TextButton(onClick) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(painterResource(icon), null, tint = LocalContentColor.current)
+            Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current)
+        }
+    }
+}

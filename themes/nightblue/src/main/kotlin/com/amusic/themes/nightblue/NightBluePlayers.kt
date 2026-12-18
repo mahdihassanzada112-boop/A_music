@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.min
 import com.amusic.core.common.LandscapeLayout
 import com.amusic.core.common.LandscapePanel
 import com.amusic.core.design.artistLabel
-import com.amusic.core.theming.EqualizerButton
 import com.amusic.core.theming.LandscapeControls
 import com.amusic.core.theming.BackButton
 import com.amusic.core.theming.FadingArtwork
@@ -50,12 +49,12 @@ import com.amusic.core.theming.FavoriteButton
 import com.amusic.core.theming.LeftToRight
 import com.amusic.core.theming.NextButton
 import com.amusic.core.theming.LyricsButton
+import com.amusic.core.theming.MoreButton
 import com.amusic.core.theming.LyricsPanel
 import com.amusic.core.theming.PlayerPanel
 import com.amusic.core.theming.QueueButton
 import com.amusic.core.theming.VisualizerButton
 import com.amusic.core.theming.VisualizerStage
-import com.amusic.core.theming.OrientationControls
 import com.amusic.core.theming.PlayButton
 import com.amusic.core.theming.PlayerActions
 import com.amusic.core.theming.PlayerUi
@@ -65,10 +64,6 @@ import com.amusic.core.theming.QueuePanel
 import com.amusic.core.theming.RepeatButton
 import com.amusic.core.theming.SeekBar
 import com.amusic.core.theming.ShuffleButton
-import com.amusic.core.theming.StudioButton
-import com.amusic.core.theming.VideoButton
-import com.amusic.core.theming.SleepMenu
-import com.amusic.core.theming.SpeedMenu
 import com.amusic.core.theming.R as ThemingR
 
 /** Portrait: a square cover, centred titles, controls within thumb reach. */
@@ -113,15 +108,6 @@ internal fun NightBluePortraitPlayer(ui: PlayerUi, position: Position, actions: 
                     }
                     Timeline(ui, position, actions)
                     Transport(ui, actions, 76.dp)
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SpeedMenu(ui, actions)
-                        SleepMenu(ui, actions)
-                        EqualizerButton(ui, actions, MaterialTheme.colorScheme.primary)
-                    }
                 }
             }
         }
@@ -130,7 +116,6 @@ internal fun NightBluePortraitPlayer(ui: PlayerUi, position: Position, actions: 
             QueueButton(ui, actions, accent)
             LyricsButton(ui, actions, accent)
             VisualizerButton(ui, actions, accent, stageVisible = ui.panel == PlayerPanel.NONE)
-            StudioButton(actions)
         }
     }
 }
@@ -175,16 +160,6 @@ internal fun NightBlueLandscapePlayer(ui: PlayerUi, position: Position, actions:
                         ui, actions, accent,
                         stageVisible = threeColumns || ui.panel == PlayerPanel.NONE,
                     )
-                    StudioButton(actions)
-                }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    SpeedMenu(ui, actions)
-                    SleepMenu(ui, actions)
-                    EqualizerButton(ui, actions, MaterialTheme.colorScheme.primary)
                 }
             }
             if (threeColumns) {
@@ -264,8 +239,7 @@ private fun TopBar(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        VideoButton(actions)
-        OrientationControls(ui, actions, isLandscape)
+        MoreButton(ui, actions, isLandscape)
     }
 }
 

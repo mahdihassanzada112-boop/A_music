@@ -119,4 +119,5 @@
     <string name="cover_restore">Restore original cover</string>
     <string name="cover_cancel">Cancel</string>
     <string name="cover_failed">That picture could not be read.</string>
+    <string name="player_more">More</string>
 </resources>

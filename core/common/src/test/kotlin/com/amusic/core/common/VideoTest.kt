@@ -25,4 +25,21 @@ class VideoTest {
             assertEquals(0, format.width % 2 + format.height % 2)
         }
     }
+
+    @Test
+    fun focusGlidesToTheActiveLine() {
+        assertEquals(-1f, lyricFocus(-1, 0), 0.001f)
+        assertEquals(2f, lyricFocus(3, 0), 0.001f)
+        assertEquals(3f, lyricFocus(3, 5_000), 0.001f)
+        assertTrue(lyricFocus(3, 200) in 2f..3f)
+    }
+
+    @Test
+    fun farLinesFadeButStayAboveZero() {
+        assertEquals(1f, lyricAlpha(0f), 0.001f)
+        assertEquals(0.4f, lyricAlpha(1f), 0.001f)
+        assertTrue(lyricAlpha(2f) < lyricAlpha(1f))
+        assertTrue(lyricAlpha(50f) > 0f)
+        assertEquals(lyricAlpha(-2f), lyricAlpha(2f), 0.0001f)
+    }
 }

@@ -45,3 +45,26 @@ fun videoLayout(format: VideoFormat, lyrics: Boolean): VideoLayout = when (forma
         if (lyrics) VideoLayout(80, 120, 400, 540, 680, 120, 320)
         else VideoLayout(100, 110, 500, 660, 540, 290, null)
 }
+
+/** How the lyrics video looks. [CLASSIC] is the original centred layout. */
+enum class VideoStyle { GLASS, CLEAN, MINIMAL, CLASSIC }
+
+private const val SCROLL_MS = 450f
+
+/**
+ * Where the view is "looking" among the lyric lines: it moves from the previous line to the
+ * active one over a short, eased glide after each line starts. [sinceStartMs] is the time since
+ * the active line began.
+ */
+fun lyricFocus(active: Int, sinceStartMs: Long): Float {
+    if (active < 0) return -1f
+    val t = (sinceStartMs / SCROLL_MS).coerceIn(0f, 1f)
+    val eased = t * t * (3f - 2f * t)
+    return active - 1 + eased
+}
+
+/** Opacity of a line [distance] lines away from the focus: full at the focus, fading outwards. */
+fun lyricAlpha(distance: Float): Float {
+    val d = kotlin.math.abs(distance)
+    return if (d <= 1f) 1f - 0.6f * d else (0.4f - 0.12f * (d - 1f)).coerceAtLeast(0.06f)
+}
