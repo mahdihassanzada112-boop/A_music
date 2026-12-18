@@ -27,4 +27,5 @@
     <string name="settings_version">نسخه %s</string>
     <string name="settings_close">بستن</string>
     <string name="settings_vault">گاوصندوق</string>
+    <string name="settings_online_tab">تب آنلاین</string>
 </resources>

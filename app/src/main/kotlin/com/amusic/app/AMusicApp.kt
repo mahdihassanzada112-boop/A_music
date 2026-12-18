@@ -21,6 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import com.amusic.core.design.UiPrefs
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -68,11 +70,15 @@ fun AMusicApp(onLibraryAccess: () -> Unit) {
     val entry by navController.currentBackStackEntryAsState()
 
     val theme = LocalPlayerTheme.current
-    val items = Destination.entries.map { NavItem(stringResource(it.label), it.icon) }
+    val context = LocalContext.current
+    UiPrefs.load(context)
+    // The online tab can be hidden from settings.
+    val destinations = Destination.entries.filter { it != Destination.ONLINE || UiPrefs.showOnline }
+    val items = destinations.map { NavItem(stringResource(it.label), it.icon) }
     // The themes screen belongs to settings.
-    val selected = Destination.entries.indexOfFirst { destination ->
+    val selected = destinations.indexOfFirst { destination ->
         entry?.destination?.hierarchy?.any { it.route == destination.route } == true
-    }.let { if (it == -1) Destination.SETTINGS.ordinal else it }
+    }.let { if (it == -1) destinations.indexOf(Destination.SETTINGS) else it }
 
     fun open(route: String) = navController.navigate(route) { launchSingleTop = true }
 
@@ -90,7 +96,7 @@ fun AMusicApp(onLibraryAccess: () -> Unit) {
                         navController.navigate(PLAYER_ROUTE) { launchSingleTop = true }
                     })
                     theme.NavigationBar(items, selected) { index ->
-                        navController.navigate(Destination.entries[index].route) {
+                        navController.navigate(destinations[index].route) {
                             popUpTo(navController.graph.findStartDestination().id) {
                                 saveState = true
                             }

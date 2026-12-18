@@ -55,17 +55,9 @@
     <string name="bg_dynamic">Dynamic colors</string>
     <string name="bg_blur">Blurred artwork</string>
     <string name="bg_solid">Solid color</string>
-    <string name="bg_animated">Cinematic motion</string>
     <string name="bg_mesh">Gradient mesh</string>
-    <string name="bg_particles">Particles</string>
     <string name="bg_aurora">Aurora</string>
-    <string name="bg_liquid">Liquid flow</string>
-    <string name="bg_spectrum">Audio spectrum</string>
     <string name="bg_waveform">Waveform</string>
-    <string name="bg_geometric">Geometric motion</string>
-    <string name="bg_cinematic">Cinema atmosphere</string>
-    <string name="bg_album_3d">3D artwork</string>
-    <string name="bg_synthwave">Retro synthwave</string>
     <string name="palette_auto">Scene</string>
     <string name="palette_artwork">Artwork</string>
     <string name="palette_theme">Theme</string>
@@ -78,9 +70,9 @@
     <string name="palette_custom">Custom</string>
     <string name="preset_concert">Concert</string>
     <string name="preset_northern">Northern night</string>
-    <string name="preset_neon">Neon drive</string>
     <string name="preset_water">Deep water</string>
     <string name="preset_gallery">Gallery</string>
-    <string name="preset_shapes">Shapes</string>
     <string name="preset_calm">Calm</string>
+    <string name="studio_advanced_show">Show advanced settings</string>
+    <string name="studio_advanced_hide">Hide advanced settings</string>
 </resources>

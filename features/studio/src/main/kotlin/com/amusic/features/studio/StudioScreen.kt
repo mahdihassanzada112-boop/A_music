@@ -194,7 +194,10 @@ private fun Controls(settings: BackgroundSettings, viewModel: StudioViewModel, m
         ) { palette -> viewModel.editScene { it.copy(palette = palette) } }
 
         Heading(R.string.studio_settings)
-        LookSetting.entries.forEach { setting ->
+        // Only transparency matters to most people; the rest waits behind a button.
+        var advanced by rememberSaveable { mutableStateOf(false) }
+        val shown = if (advanced) LookSetting.entries else listOf(LookSetting.TRANSPARENCY)
+        shown.forEach { setting ->
             LevelSlider(
                 stringResource(settingName(setting)),
                 scene.look[setting],
@@ -202,6 +205,10 @@ private fun Controls(settings: BackgroundSettings, viewModel: StudioViewModel, m
                 onDrag = { value -> viewModel.previewScene { it.copy(look = it.look.with(setting, value)) } },
                 onDone = { value -> viewModel.editScene { it.copy(look = it.look.with(setting, value)) } },
             )
+        }
+
+        TextButton({ advanced = !advanced }) {
+            Text(stringResource(if (advanced) R.string.studio_advanced_hide else R.string.studio_advanced_show))
         }
 
         Heading(R.string.studio_auto)

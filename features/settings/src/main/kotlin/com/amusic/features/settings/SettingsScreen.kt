@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.amusic.core.common.OrientationMode
 import com.amusic.core.common.ThemeMode
 import com.amusic.core.design.ScreenScaffold
+import com.amusic.core.design.UiPrefs
 import com.amusic.core.theming.LocalPlayerTheme
 import com.amusic.core.theming.R as ThemingR
 
@@ -61,6 +62,7 @@ fun SettingsScreen(
     val sleep by viewModel.sleepMinutesLeft.collectAsStateWithLifecycle()
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
     val context = LocalContext.current
+    UiPrefs.load(context)
     // An empty tag means "follow the system language".
     val language = AppCompatDelegate.getApplicationLocales()[0]?.language.orEmpty()
     val languages = listOf(
@@ -90,6 +92,10 @@ fun SettingsScreen(
                 onClick = onOpenLayoutEditor,
             )
             Item(R.drawable.ic_settings_vault, stringResource(R.string.settings_vault), onClick = onOpenVault)
+            Item(
+                R.drawable.ic_settings_playback, stringResource(R.string.settings_online_tab),
+                stringResource(if (UiPrefs.showOnline) ThemingR.string.state_on else ThemingR.string.state_off),
+            ) { UiPrefs.setShowOnline(context, !UiPrefs.showOnline) }
             Item(R.drawable.ic_settings_sleep, stringResource(ThemingR.string.sleep_timer), sleepName) {
                 dialog = Dialog.SLEEP
             }

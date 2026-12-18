@@ -78,7 +78,7 @@ class VideoExportTest {
         val context = DeviceFixture.context
         val song = DeviceFixture.prepareSongs()[0]
         val scene = BackgroundScene(
-            listOf(BackgroundStyle.MESH, BackgroundStyle.PARTICLES).map(BackgroundScene::defaultLayer),
+            listOf(BackgroundStyle.MESH, BackgroundStyle.AURORA).map(BackgroundScene::defaultLayer),
         )
         val source = VideoSource(song, null, parseLyrics("[00:01.00]سلام\n[00:02.00]second line"), 0, scene)
         for (format in VideoFormat.entries) {

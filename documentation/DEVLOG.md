@@ -186,3 +186,10 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - New `BackgroundPhoto` (core/design): one gallery picture kept in app storage, used as the player's background (under the studio layers, dimmed 38%) and, optionally, as the video background (cropped to fill, dimmed). Picked from the player's ⋯ sheet ("Background picture") and from the video screen.
 - The ⋯ sheet also has "Cover picture" (same chooser as tapping the cover). The video screen has "Change cover" (per album, via `CustomCovers`) and a switch to use or ignore the background picture; changes reload the preview.
 - A studio background with zero transparency covers the picture; raise its transparency to see it.
+
+## 0.12.0 — Simpler app, smoother
+- Background styles cut from 14 to 6 (Dynamic, Blur, Solid, Mesh, Aurora, Waveform); drawing code of the removed ones deleted. Saved scenes skip removed styles; a scene made only of removed styles becomes the default. Built-in presets: Concert, Northern night, Deep water, Gallery, Calm.
+- Studio: only Transparency shows by default; the other ten sliders are behind "Show advanced settings".
+- Settings: "Online tab" row hides/shows the tab in the navigation bar (`UiPrefs`, SharedPreferences "ui_prefs"); default on.
+- Player screen: nothing added.
+- Smoothness: hand-written baseline profile for the app's own code (`app/src/main/baseline-prof.txt`), cover images no longer re-wrapped on every recomposition. No device profiling was possible, so the gain is expected, not measured.

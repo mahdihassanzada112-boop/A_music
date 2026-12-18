@@ -31,12 +31,13 @@ object BackgroundCodec {
         var look = BackgroundLook()
         var palette = BackgroundPalette.ARTWORK
         val layers = mutableListOf<BackgroundLayer>()
+        var skippedLayer = false
         for (part in parts.drop(1)) {
             val key = part.substringBefore('=')
             val value = part.substringAfter('=', "")
             when (key) {
                 "palette" -> palette = paletteNamed(value) ?: palette
-                "layer" -> decodeLayer(value)?.let { layer ->
+                "layer" -> decodeLayer(value).also { if (it == null) skippedLayer = true }?.let { layer ->
                     if (layers.size < BackgroundScene.MAX_LAYERS && layers.none { it.style == layer.style }) {
                         layers += layer
                     }
@@ -48,7 +49,9 @@ object BackgroundCodec {
                 }
             }
         }
-        return BackgroundScene(layers, look, palette)
+        // A scene made only of styles that no longer exist still shows something.
+        val shown = if (layers.isEmpty() && skippedLayer) BackgroundScene.Default.layers else layers
+        return BackgroundScene(shown, look, palette)
     }
 
     private fun decodeLayer(text: String): BackgroundLayer? {

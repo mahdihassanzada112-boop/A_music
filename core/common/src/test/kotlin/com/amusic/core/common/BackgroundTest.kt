@@ -11,8 +11,13 @@ class BackgroundTest {
     private val red = 0xFFFF0000.toInt()
     private val blue = 0xFF0000FF.toInt()
 
-    @Test fun allFourteenStylesExist() {
-        assertEquals(14, BackgroundStyle.entries.size)
+    @Test fun allSixStylesExist() {
+        assertEquals(6, BackgroundStyle.entries.size)
+    }
+
+    @Test fun aSceneOfRemovedStylesFallsBackToTheDefault() {
+        val scene = BackgroundCodec.decode("1;palette=ARTWORK;layer=PARTICLES,1,1.0,1.0,1.0,AUTO,ff2b2150")
+        assertEquals(BackgroundScene.Default.layers, scene?.layers)
     }
 
     @Test fun layersAreAddedOnceUpToTheLimit() {

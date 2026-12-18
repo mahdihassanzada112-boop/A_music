@@ -14,17 +14,9 @@ enum class BackgroundStyle(
     DYNAMIC(animated = false, usesArtwork = true),
     BLUR(animated = false, usesArtwork = true),
     SOLID(animated = false),
-    ANIMATED,
     MESH,
-    PARTICLES,
     AURORA,
-    LIQUID,
-    SPECTRUM(showsAudio = true),
     WAVEFORM(showsAudio = true),
-    GEOMETRIC,
-    CINEMATIC,
-    ALBUM_3D(usesArtwork = true),
-    SYNTHWAVE,
 }
 
 /** AUTO follows the scene's palette; CUSTOM uses the layer's own color. */
@@ -133,8 +125,7 @@ data class BackgroundScene(
             palette = if (style == BackgroundStyle.SOLID) BackgroundPalette.CUSTOM else BackgroundPalette.AUTO,
             opacity = when (style) {
                 BackgroundStyle.MESH -> 0.6f
-                BackgroundStyle.SPECTRUM, BackgroundStyle.WAVEFORM -> 0.8f
-                BackgroundStyle.CINEMATIC -> 0.85f
+                BackgroundStyle.WAVEFORM -> 0.8f
                 else -> 1f
             },
         )

@@ -4,18 +4,11 @@ import kotlin.random.Random
 
 /** Ready-made combinations that ship with the app. */
 enum class BuiltInPreset(val scene: BackgroundScene) {
-    /** The layered example: artwork, gradient mesh, particles, spectrum and cinema light. */
-    CONCERT(
-        scene(
-            BackgroundStyle.BLUR, BackgroundStyle.MESH, BackgroundStyle.PARTICLES,
-            BackgroundStyle.SPECTRUM, BackgroundStyle.CINEMATIC,
-        ),
-    ),
-    NORTHERN_NIGHT(scene(BackgroundStyle.ANIMATED, BackgroundStyle.AURORA, palette = BackgroundPalette.FOREST)),
-    NEON_DRIVE(scene(BackgroundStyle.SYNTHWAVE, BackgroundStyle.PARTICLES, palette = BackgroundPalette.NEON)),
-    DEEP_WATER(scene(BackgroundStyle.LIQUID, BackgroundStyle.WAVEFORM, palette = BackgroundPalette.OCEAN)),
-    GALLERY(scene(BackgroundStyle.DYNAMIC, BackgroundStyle.ALBUM_3D)),
-    SHAPES(scene(BackgroundStyle.DYNAMIC, BackgroundStyle.GEOMETRIC, BackgroundStyle.CINEMATIC)),
+    /** Artwork under a gradient mesh. */
+    CONCERT(scene(BackgroundStyle.BLUR, BackgroundStyle.MESH)),
+    NORTHERN_NIGHT(scene(BackgroundStyle.MESH, BackgroundStyle.AURORA, palette = BackgroundPalette.FOREST)),
+    DEEP_WATER(scene(BackgroundStyle.AURORA, BackgroundStyle.WAVEFORM, palette = BackgroundPalette.OCEAN)),
+    GALLERY(scene(BackgroundStyle.DYNAMIC)),
     CALM(scene(BackgroundStyle.SOLID)),
 }
 

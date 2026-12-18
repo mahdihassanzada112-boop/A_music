@@ -10,17 +10,9 @@ internal fun styleName(style: BackgroundStyle) = when (style) {
     BackgroundStyle.DYNAMIC -> R.string.bg_dynamic
     BackgroundStyle.BLUR -> R.string.bg_blur
     BackgroundStyle.SOLID -> R.string.bg_solid
-    BackgroundStyle.ANIMATED -> R.string.bg_animated
     BackgroundStyle.MESH -> R.string.bg_mesh
-    BackgroundStyle.PARTICLES -> R.string.bg_particles
     BackgroundStyle.AURORA -> R.string.bg_aurora
-    BackgroundStyle.LIQUID -> R.string.bg_liquid
-    BackgroundStyle.SPECTRUM -> R.string.bg_spectrum
     BackgroundStyle.WAVEFORM -> R.string.bg_waveform
-    BackgroundStyle.GEOMETRIC -> R.string.bg_geometric
-    BackgroundStyle.CINEMATIC -> R.string.bg_cinematic
-    BackgroundStyle.ALBUM_3D -> R.string.bg_album_3d
-    BackgroundStyle.SYNTHWAVE -> R.string.bg_synthwave
 }
 
 internal fun paletteName(palette: BackgroundPalette) = when (palette) {
@@ -53,10 +45,8 @@ internal fun settingName(setting: LookSetting) = when (setting) {
 internal fun presetName(preset: BuiltInPreset) = when (preset) {
     BuiltInPreset.CONCERT -> R.string.preset_concert
     BuiltInPreset.NORTHERN_NIGHT -> R.string.preset_northern
-    BuiltInPreset.NEON_DRIVE -> R.string.preset_neon
     BuiltInPreset.DEEP_WATER -> R.string.preset_water
     BuiltInPreset.GALLERY -> R.string.preset_gallery
-    BuiltInPreset.SHAPES -> R.string.preset_shapes
     BuiltInPreset.CALM -> R.string.preset_calm
 }
 

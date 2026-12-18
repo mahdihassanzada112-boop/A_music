@@ -55,17 +55,9 @@
     <string name="bg_dynamic">رنگ‌های پویا</string>
     <string name="bg_blur">جلد تارشده</string>
     <string name="bg_solid">رنگ ساده</string>
-    <string name="bg_animated">حرکت سینمایی</string>
     <string name="bg_mesh">شبکهٔ گرادیان</string>
-    <string name="bg_particles">ذرات</string>
     <string name="bg_aurora">شفق</string>
-    <string name="bg_liquid">جریان مایع</string>
-    <string name="bg_spectrum">طیف صدا</string>
     <string name="bg_waveform">شکل موج</string>
-    <string name="bg_geometric">اشکال هندسی</string>
-    <string name="bg_cinematic">فضای سینمایی</string>
-    <string name="bg_album_3d">جلد سه‌بعدی</string>
-    <string name="bg_synthwave">سینث‌ویو</string>
     <string name="palette_auto">مثل صحنه</string>
     <string name="palette_artwork">از جلد آلبوم</string>
     <string name="palette_theme">رنگ تم</string>
@@ -78,9 +70,9 @@
     <string name="palette_custom">دلخواه</string>
     <string name="preset_concert">کنسرت</string>
     <string name="preset_northern">شب قطبی</string>
-    <string name="preset_neon">جادهٔ نئون</string>
     <string name="preset_water">آب ژرف</string>
     <string name="preset_gallery">نگارخانه</string>
-    <string name="preset_shapes">شکل‌ها</string>
     <string name="preset_calm">آرام</string>
+    <string name="studio_advanced_show">نمایش تنظیمات پیشرفته</string>
+    <string name="studio_advanced_hide">پنهان کردن تنظیمات پیشرفته</string>
 </resources>
