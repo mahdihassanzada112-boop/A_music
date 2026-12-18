@@ -66,6 +66,8 @@ class LandscapeEqualizerTest {
                     compose.waitForNoTag("custom_landscape")
 
                     // From the landscape player to the editor.
+                    compose.onNodeWithTag("player_more").performClick()
+                    compose.waitForIdle()
                     val menu = compose.onNodeWithText(text(ThemingR.string.orientation_landscape))
                     // Only some themes keep this button in a scrolling column.
                     runCatching { menu.performScrollTo() }
