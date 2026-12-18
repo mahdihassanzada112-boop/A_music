@@ -103,6 +103,15 @@ class LyricsVisualizerTest {
     }
 
     private fun ComposeTestRule.click(description: Int) {
+        // Speed, equalizer, studio, video and orientation live in the "more" sheet.
+        if (description in listOf(
+                ThemingR.string.orientation_switch, ThemingR.string.player_studio,
+                ThemingR.string.player_equalizer, ThemingR.string.player_video,
+            )
+        ) {
+            onNodeWithTag("player_more").performClick()
+            waitForIdle()
+        }
         val node = onNodeWithContentDescription(DeviceFixture.context.getString(description))
         // On small screens some controls sit in a scrolling column.
         runCatching { node.performScrollTo() }

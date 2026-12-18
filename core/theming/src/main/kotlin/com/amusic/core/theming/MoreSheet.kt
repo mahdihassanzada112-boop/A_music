@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
     var open by remember { mutableStateOf(false) }
+    // Switching orientation rebuilds the screen; the sheet should not stay over it.
+    androidx.compose.runtime.LaunchedEffect(isLandscape) { open = false }
     IconButton({ open = true }, Modifier.testTag("player_more")) {
         Icon(Icons.Filled.MoreVert, stringResource(R.string.player_more))
     }
@@ -67,7 +69,7 @@ fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
 private fun SheetAction(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {
     TextButton(onClick) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(painterResource(icon), null, tint = LocalContentColor.current)
+            Icon(painterResource(icon), stringResource(label), tint = LocalContentColor.current)
             Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current)
         }
     }

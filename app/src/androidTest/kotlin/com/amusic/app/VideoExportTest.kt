@@ -53,6 +53,8 @@ class VideoExportTest {
                 waitForTag("mini_player")
                 compose.onNodeWithTag("mini_player").performClick()
                 waitForTag("player_portrait")
+                compose.onNodeWithTag("player_more").performClick()
+                compose.waitForIdle()
                 compose.onNodeWithContentDescription(
                     DeviceFixture.context.getString(ThemingR.string.player_video),
                 ).performClick()

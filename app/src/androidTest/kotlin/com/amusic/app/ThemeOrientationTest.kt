@@ -45,10 +45,14 @@ class ThemeOrientationTest {
                 compose.onNodeWithTag("mini_player").performClick()
                 compose.waitForTag("player_portrait")
 
+                compose.onNodeWithTag("player_more").performClick()
+                compose.waitForIdle()
                 compose.onNodeWithContentDescription(text(ThemingR.string.orientation_switch)).performClick()
                 compose.waitForTag("player_landscape")
                 compose.waitForDescription(text(ThemingR.string.player_pause))
 
+                compose.onNodeWithTag("player_more").performClick()
+                compose.waitForIdle()
                 compose.onNodeWithContentDescription(text(ThemingR.string.orientation_switch)).performClick()
                 compose.waitForTag("player_portrait")
 
