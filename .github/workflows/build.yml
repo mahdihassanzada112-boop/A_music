@@ -111,3 +111,30 @@ jobs:
       fail-fast: false
       matrix:
         api: [28, 34]
+
+  # Puts the newest apks on the repository's Releases page, where they can be downloaded
+  # without digging through a run. Only for the branch the app is built from.
+  publish:
+    needs: [build, device-test, release-play]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase7-themes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: A-Music-*-apk
+          path: apks
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          mkdir out
+          cp apks/A-Music-debug-apk/*.apk "out/A-Music-$version-debug.apk"
+          cp apks/A-Music-release-apk/*.apk "out/A-Music-$version-release.apk"
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest out/*.apk --prerelease --target "$GITHUB_SHA" \
+            --title "A-Music $version" \
+            --notes "Newest build from the phase7-themes branch. The debug apk is the one to install on a phone; both are signed with the same key as earlier builds."
