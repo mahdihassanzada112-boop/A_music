@@ -66,10 +66,10 @@ class SettingsRepositoryTest {
         val repository = SettingsRepository(store)
         assertEquals(VisualizerSettings(), repository.visualizer.first())
         repository.setVisualizer(
-            VisualizerSettings(true, VisualizerStyle.RETRO, VisualizerColor.CYAN, 9f, 0.7f, 0f),
+            VisualizerSettings(true, VisualizerStyle.CIRCULAR, VisualizerColor.CYAN, 9f, 0.7f, 0f),
         )
         assertEquals(
-            VisualizerSettings(true, VisualizerStyle.RETRO, VisualizerColor.CYAN, 1.5f, 0.7f, 0.5f),
+            VisualizerSettings(true, VisualizerStyle.CIRCULAR, VisualizerColor.CYAN, 1.5f, 0.7f, 0.5f),
             repository.visualizer.first(),
         )
     }

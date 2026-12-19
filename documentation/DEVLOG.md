@@ -198,3 +198,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Player: "Glass view" switch in the ⋯ sheet (`UiPrefs.glassView`, off by default, upright only). `GlassPlayer` (core/theming): sharp full-screen background picture (or the cover), a capsule 42% wide whose inside shows a blurred copy of the same picture lined up with the screen, with round cover, title, favourite, seek bar, controls and a small lyrics list at the bottom.
 - Video: new default style "Glass bar" (`VideoStyle.PANEL`), upright only (other shapes use Glass): the same capsule with progress line, controls and synced lyrics. Blur is a pre-blurred copy of the picture, not a live effect.
 - A toast confirms that the background picture was set.
+
+## 0.13.1 — Visualizer: two styles and cover only
+- Visualizer styles cut from 9 to Bars and Circular; drawing code of the rest deleted. The style dialog has a "Cover only" choice (visualizer off, the cover shows in the square). A stored removed style switches the visualizer off (cover only).

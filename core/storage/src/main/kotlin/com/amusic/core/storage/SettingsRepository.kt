@@ -96,7 +96,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map {
             VisualizerSettings(
-                enabled = it[VISUALIZER_ENABLED] ?: false,
+                // A removed style falls back to the cover alone.
+                enabled = (it[VISUALIZER_ENABLED] ?: false) && VisualizerStyle.isKnown(it[VISUALIZER_STYLE]),
                 style = VisualizerStyle.fromName(it[VISUALIZER_STYLE]),
                 color = VisualizerColor.fromName(it[VISUALIZER_COLOR]),
                 intensity = it[VISUALIZER_INTENSITY] ?: 1f,

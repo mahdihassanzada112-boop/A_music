@@ -1,10 +1,13 @@
 package com.amusic.core.common
 
 enum class VisualizerStyle {
-    BARS, CIRCULAR, WAVEFORM, NEON, PARTICLES, FLUID, DEPTH, RETRO, MINIMAL;
+    BARS, CIRCULAR;
 
     companion object {
         fun fromName(name: String?) = entries.firstOrNull { it.name == name } ?: BARS
+
+        /** A stored name that no longer exists (a removed style) is not a style any more. */
+        fun isKnown(name: String?) = name == null || entries.any { it.name == name }
     }
 }
 

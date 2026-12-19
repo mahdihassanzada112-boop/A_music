@@ -69,10 +69,15 @@ fun VisualizerDialog(settings: VisualizerSettings, onChange: (VisualizerSettings
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.visualizer_style), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = !settings.enabled,
+                        onClick = { onChange(settings.copy(enabled = false)) },
+                        label = { Text(stringResource(R.string.style_cover)) },
+                    )
                     VisualizerStyle.entries.forEach {
                         FilterChip(
-                            selected = it == settings.style,
-                            onClick = { onChange(settings.copy(style = it)) },
+                            selected = settings.enabled && it == settings.style,
+                            onClick = { onChange(settings.copy(style = it, enabled = true)) },
                             label = { Text(stringResource(styleName(it))) },
                         )
                     }
@@ -113,13 +118,6 @@ private fun Level(label: Int, value: Float, range: ClosedFloatingPointRange<Floa
 private fun styleName(style: VisualizerStyle) = when (style) {
     VisualizerStyle.BARS -> R.string.style_bars
     VisualizerStyle.CIRCULAR -> R.string.style_circular
-    VisualizerStyle.WAVEFORM -> R.string.style_waveform
-    VisualizerStyle.NEON -> R.string.style_neon
-    VisualizerStyle.PARTICLES -> R.string.style_particles
-    VisualizerStyle.FLUID -> R.string.style_fluid
-    VisualizerStyle.DEPTH -> R.string.style_depth
-    VisualizerStyle.RETRO -> R.string.style_retro
-    VisualizerStyle.MINIMAL -> R.string.style_minimal
 }
 
 private fun colorName(color: VisualizerColor) = when (color) {

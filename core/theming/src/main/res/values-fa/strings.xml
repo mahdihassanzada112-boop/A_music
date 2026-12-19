@@ -73,13 +73,6 @@
     <string name="visualizer_sensitivity">حساسیت</string>
     <string name="style_bars">میله‌های طیف</string>
     <string name="style_circular">دایره‌ای</string>
-    <string name="style_waveform">شکل موج</string>
-    <string name="style_neon">موج نئونی</string>
-    <string name="style_particles">ذرات</string>
-    <string name="style_fluid">موج سیال</string>
-    <string name="style_depth">سه‌بعدی</string>
-    <string name="style_retro">نشانگر قدیمی</string>
-    <string name="style_minimal">ساده</string>
     <string name="color_theme">رنگ تم</string>
     <string name="color_amber">کهربایی</string>
     <string name="color_cyan">فیروزه‌ای</string>
@@ -125,4 +118,5 @@
     <string name="glass_view">نمای شیشه‌ای</string>
     <string name="glass_lyrics">متن آهنگ</string>
     <string name="background_set">عکس پس‌زمینه گذاشته شد</string>
+    <string name="style_cover">فقط کاور</string>
 </resources>

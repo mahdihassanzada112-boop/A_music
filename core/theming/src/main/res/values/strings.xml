@@ -73,13 +73,6 @@
     <string name="visualizer_sensitivity">Sensitivity</string>
     <string name="style_bars">Spectrum bars</string>
     <string name="style_circular">Circular</string>
-    <string name="style_waveform">Waveform</string>
-    <string name="style_neon">Neon waves</string>
-    <string name="style_particles">Particles</string>
-    <string name="style_fluid">Fluid waves</string>
-    <string name="style_depth">3D</string>
-    <string name="style_retro">Retro meter</string>
-    <string name="style_minimal">Minimal</string>
     <string name="color_theme">Theme</string>
     <string name="color_amber">Amber</string>
     <string name="color_cyan">Cyan</string>
@@ -125,4 +118,5 @@
     <string name="glass_view">Glass view</string>
     <string name="glass_lyrics">Lyrics</string>
     <string name="background_set">Background picture set</string>
+    <string name="style_cover">Cover only</string>
 </resources>
