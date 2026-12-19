@@ -122,4 +122,7 @@
     <string name="background_title">Background picture</string>
     <string name="background_remove">Remove background picture</string>
     <string name="player_cover_picture">Cover picture</string>
+    <string name="glass_view">Glass view</string>
+    <string name="glass_lyrics">Lyrics</string>
+    <string name="background_set">Background picture set</string>
 </resources>

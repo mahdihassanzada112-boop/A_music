@@ -36,11 +36,15 @@ class FrameRenderer(
     private val background: OffscreenBackground?,
     private val accent: Int,
     private val photo: Bitmap? = null,
-    private val style: VideoStyle = VideoStyle.CLASSIC,
+    style: VideoStyle = VideoStyle.CLASSIC,
     private val songDurationMs: Long = 0,
 ) {
-    /** The new styles need timed lyrics; without them the original layout is used. */
-    private val styled = style != VideoStyle.CLASSIC && lyrics != null
+    /** The glass bar only exists upright; other shapes get the glass look. */
+    private val style = if (style == VideoStyle.PANEL && format != VideoFormat.PORTRAIT) VideoStyle.GLASS else style
+    private val panel = this.style == VideoStyle.PANEL
+
+    /** The new styles need timed lyrics, except the bar, which then simply has no lyrics part. */
+    private val styled = this.style != VideoStyle.CLASSIC && (lyrics != null || panel)
 
     private val layout = videoLayout(format, lyrics != null)
     private val frame = Bitmap.createBitmap(format.width, format.height, Bitmap.Config.ARGB_8888)
@@ -96,6 +100,10 @@ class FrameRenderer(
 
     /** [positionMs] is the place in the song, [seconds] the time since the video began. */
     fun render(positionMs: Long, seconds: Float): Bitmap {
+        if (panel) {
+            drawPanel(positionMs)
+            return frame
+        }
         if (photoPaint != null) {
             canvas.drawRect(0f, 0f, width, height, photoPaint)
             // Darkens the picture so the white text stays readable.
@@ -153,21 +161,23 @@ class FrameRenderer(
 
     // ---- Styled layouts: header with a small cover, progress line, lines that glide past. ----
 
-    private val margin = if (format == VideoFormat.LANDSCAPE) 72f else 48f
+    private val margin = if (panel) 26f else if (format == VideoFormat.LANDSCAPE) 72f else 48f
     private val headerCover = if (format == VideoFormat.LANDSCAPE) 84f else 96f
     private val headerTop = if (format == VideoFormat.PORTRAIT) 90f else margin
     private val headerBottom = headerTop + headerCover
     private val barY = if (style == VideoStyle.MINIMAL) headerBottom + 28f else height - 140f
-    private val regionTop = if (style == VideoStyle.MINIMAL) barY + 36f else headerBottom + 36f
-    private val regionBottom = if (style == VideoStyle.MINIMAL) height - 60f else barY - 40f
-    private val anchorY = regionTop + (regionBottom - regionTop) * (if (style == VideoStyle.CLEAN) 0.18f else 0.26f)
+    private val regionTop = if (panel) 880f else if (style == VideoStyle.MINIMAL) barY + 36f else headerBottom + 36f
+    private val regionBottom = if (panel) height - 70f else if (style == VideoStyle.MINIMAL) height - 60f else barY - 40f
+    private val anchorY = if (panel) regionTop + 20f else regionTop + (regionBottom - regionTop) * (if (style == VideoStyle.CLEAN) 0.18f else 0.26f)
     private val lyricSize = when {
+        panel -> 25f
         style == VideoStyle.GLASS -> 46f
         format == VideoFormat.LANDSCAPE -> 44f
         else -> 40f
     }
-    private val textWidthStyled = (width - 2 * margin).toInt()
-    private val lineGap = 26f
+    private val barWidth = width * 0.42f
+    private val textWidthStyled = ((if (panel) barWidth else width) - 2 * margin).toInt()
+    private val lineGap = if (panel) 14f else 26f
     private val styledLines = HashMap<Int, StaticLayout>()
 
     private val headerCoverPaint = cover?.let { source ->
@@ -294,6 +304,145 @@ class FrameRenderer(
         }
     }
 
+    // ---- Glass bar: a frosted capsule over a sharp full-frame picture. ----
+
+    /** The picture behind everything: the background picture, or else the cover. */
+    private val backdrop: Bitmap? = (photo ?: cover)?.let { it.copy(Bitmap.Config.ARGB_8888, false) }
+
+    private fun cropFill(source: Bitmap) = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+        val scale = maxOf(width / source.width, height / source.height)
+        shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(
+                Matrix().apply {
+                    setScale(scale, scale)
+                    postTranslate((width - source.width * scale) / 2, (height - source.height * scale) / 2)
+                },
+            )
+        }
+    }
+
+    private val sharpPaint = backdrop?.let { cropFill(it) }
+
+    /** A small blurred copy, stretched by the shader to the full frame. */
+    private val blurPaint = backdrop?.let { source ->
+        val w = 180
+        val h = (w.toFloat() * source.height / source.width).toInt().coerceAtLeast(1)
+        val small = Bitmap.createScaledBitmap(source, w, h, true)
+        val pixels = IntArray(w * h)
+        small.getPixels(pixels, 0, w, 0, 0, w, h)
+        cropFill(Bitmap.createBitmap(com.amusic.core.common.boxBlur(pixels, w, h, 5), w, h, Bitmap.Config.ARGB_8888))
+    }
+
+    private val barPath = android.graphics.Path().apply {
+        val r = barWidth / 2
+        addRoundRect(
+            RectF(0f, 0f, barWidth, height),
+            floatArrayOf(0f, 0f, r, r, r, r, 0f, 0f),
+            android.graphics.Path.Direction.CW,
+        )
+    }
+
+    private val circleCover = cover?.let { source ->
+        val readable = source.copy(Bitmap.Config.ARGB_8888, false)
+        val diameter = barWidth - 2 * margin - 36f
+        val scale = diameter / minOf(readable.width, readable.height)
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(readable, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                setLocalMatrix(
+                    Matrix().apply {
+                        setScale(scale, scale)
+                        postTranslate(
+                            (barWidth - diameter) / 2 - (readable.width * scale - diameter) / 2,
+                            COVER_TOP - (readable.height * scale - diameter) / 2,
+                        )
+                    },
+                )
+            }
+        }
+    }
+
+    private fun drawPanel(positionMs: Long) {
+        // Behind: the sharp picture, or the plain colours when there is none.
+        if (sharpPaint != null) {
+            canvas.drawRect(0f, 0f, width, height, sharpPaint)
+            canvas.drawRect(0f, 0f, width, height, Paint().apply { color = 0x1F000000 })
+        } else canvas.drawRect(0f, 0f, width, height, plain)
+        // The bar: the same picture blurred, a light veil and a thin edge.
+        canvas.save()
+        canvas.clipPath(barPath)
+        if (blurPaint != null) canvas.drawRect(0f, 0f, barWidth, height, blurPaint)
+        canvas.drawRect(0f, 0f, barWidth, height, Paint().apply { color = 0x1AFFFFFF })
+        canvas.restore()
+        canvas.drawPath(
+            barPath,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 2f
+                color = 0x48FFFFFF
+            },
+        )
+        val inner = barWidth - 2 * margin
+        val centre = barWidth / 2
+        // The round cover.
+        val diameter = inner - 36f
+        val middle = COVER_TOP + diameter / 2
+        if (circleCover != null) canvas.drawCircle(centre, middle, diameter / 2, circleCover)
+        else canvas.drawCircle(centre, middle, diameter / 2, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = blend(accent, Color.BLACK, 0.5f) })
+        var y = COVER_TOP + diameter + 36f
+        val name = styledText(title, 30f, true, 2, inner.toInt())
+        canvas.save(); canvas.translate(margin, y); name.draw(canvas); canvas.restore()
+        y += name.height + 4f
+        val by = styledText(artist, 24f, false, 1, inner.toInt()).also { it.paint.alpha = 205 }
+        canvas.save(); canvas.translate(margin, y); by.draw(canvas); canvas.restore()
+        y += by.height + 26f
+        // Progress line with its knob and the times.
+        val total = songDurationMs.coerceAtLeast(1)
+        val done = (positionMs.toFloat() / total).coerceIn(0f, 1f)
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND; strokeWidth = 4f }
+        line.color = 0x66FFFFFF
+        canvas.drawLine(margin, y, barWidth - margin, y, line)
+        line.color = Color.WHITE
+        canvas.drawLine(margin, y, margin + inner * done, y, line)
+        canvas.drawCircle(margin + inner * done, y, 8f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+        val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 18f }
+        canvas.drawText(clock(positionMs), margin, y + 28f, small)
+        small.textAlign = Paint.Align.RIGHT
+        canvas.drawText(clock(total), barWidth - margin, y + 28f, small)
+        y += 78f
+        drawControls(centre, y)
+        // Lyrics at the bottom of the bar.
+        if (lyrics != null) {
+            val heading = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 32f; isFakeBoldText = true }
+            canvas.drawText("Lyrics", margin, regionTop - 20f, heading)
+            drawStyledLyrics(positionMs)
+        }
+    }
+
+    private fun drawControls(centre: Float, y: Float) {
+        val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+        // Play button: a white disc with two dark bars (the song is playing).
+        canvas.drawCircle(centre, y, 30f, white)
+        val dark = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF15171B.toInt() }
+        canvas.drawRoundRect(centre - 11f, y - 14f, centre - 3f, y + 14f, 2f, 2f, dark)
+        canvas.drawRoundRect(centre + 3f, y - 14f, centre + 11f, y + 14f, 2f, 2f, dark)
+        // Previous and next: a bar and a triangle each.
+        fun skip(x: Float, direction: Float) {
+            val path = android.graphics.Path().apply {
+                moveTo(x - 11f * direction, y - 14f)
+                lineTo(x + 11f * direction, y)
+                lineTo(x - 11f * direction, y + 14f)
+                close()
+            }
+            canvas.drawPath(path, white)
+            canvas.drawRect(
+                minOf(x + 13f * direction, x + 17f * direction), y - 14f,
+                maxOf(x + 13f * direction, x + 17f * direction), y + 14f, white,
+            )
+        }
+        skip(centre - 76f, -1f)
+        skip(centre + 76f, 1f)
+    }
+
     private fun text(value: String, size: Float, color: Int, bold: Boolean, lines: Int): StaticLayout {
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             this.color = color
@@ -319,6 +468,7 @@ class FrameRenderer(
 
     private companion object {
         const val FADED = 0xB3FFFFFF.toInt()
+        const val COVER_TOP = 240f
 
         fun blend(from: Int, to: Int, amount: Float): Int {
             fun mix(a: Int, b: Int) = (a + (b - a) * amount).toInt()

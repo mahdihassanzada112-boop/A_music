@@ -115,6 +115,7 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
                 label = {
                     stringResource(
                         when (it) {
+                            VideoStyle.PANEL -> R.string.video_style_panel
                             VideoStyle.GLASS -> R.string.video_style_glass
                             VideoStyle.CLEAN -> R.string.video_style_clean
                             VideoStyle.MINIMAL -> R.string.video_style_minimal

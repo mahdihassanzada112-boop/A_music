@@ -29,4 +29,5 @@
     <string name="video_use_background">Use the background picture</string>
     <string name="video_remove_background">Remove background picture</string>
     <string name="video_picture_failed">That picture could not be read.</string>
+    <string name="video_style_panel">Glass bar</string>
 </resources>

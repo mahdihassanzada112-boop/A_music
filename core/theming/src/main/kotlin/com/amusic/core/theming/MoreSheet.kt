@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amusic.core.design.UiPrefs
 
 /**
  * One "more" button for the player's top bar. Everything that is not needed every moment
@@ -62,6 +63,18 @@ fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     SheetAction(R.drawable.ic_photo, R.string.player_cover_picture) { open = false; actions.changeCover() }
                     SheetAction(R.drawable.ic_photo, R.string.background_title) { open = false; actions.changeBackground() }
+                }
+                val context = androidx.compose.ui.platform.LocalContext.current
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.glass_view))
+                    androidx.compose.material3.Switch(
+                        UiPrefs.glassView,
+                        { UiPrefs.setGlassView(context, it) },
+                    )
                 }
                 OrientationControls(ui, actions, isLandscape)
             }

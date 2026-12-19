@@ -122,4 +122,7 @@
     <string name="background_title">عکس پس‌زمینه</string>
     <string name="background_remove">حذف عکس پس‌زمینه</string>
     <string name="player_cover_picture">عکس کاور</string>
+    <string name="glass_view">نمای شیشه‌ای</string>
+    <string name="glass_lyrics">متن آهنگ</string>
+    <string name="background_set">عکس پس‌زمینه گذاشته شد</string>
 </resources>

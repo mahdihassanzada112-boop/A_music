@@ -193,3 +193,8 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Settings: "Online tab" row hides/shows the tab in the navigation bar (`UiPrefs`, SharedPreferences "ui_prefs"); default on.
 - Player screen: nothing added.
 - Smoothness: hand-written baseline profile for the app's own code (`app/src/main/baseline-prof.txt`), cover images no longer re-wrapped on every recomposition. No device profiling was possible, so the gain is expected, not measured.
+
+## 0.13.0 — Glass bar
+- Player: "Glass view" switch in the ⋯ sheet (`UiPrefs.glassView`, off by default, upright only). `GlassPlayer` (core/theming): sharp full-screen background picture (or the cover), a capsule 42% wide whose inside shows a blurred copy of the same picture lined up with the screen, with round cover, title, favourite, seek bar, controls and a small lyrics list at the bottom.
+- Video: new default style "Glass bar" (`VideoStyle.PANEL`), upright only (other shapes use Glass): the same capsule with progress line, controls and synced lyrics. Blur is a pre-blurred copy of the picture, not a live effect.
+- A toast confirms that the background picture was set.

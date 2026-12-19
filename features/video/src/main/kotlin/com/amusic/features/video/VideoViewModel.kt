@@ -53,7 +53,7 @@ data class VideoOptions(
     val startMs: Long = 0,
     val lyrics: Boolean = true,
     val studio: Boolean = true,
-    val style: VideoStyle = VideoStyle.GLASS,
+    val style: VideoStyle = VideoStyle.PANEL,
     /** Use the background picture, when there is one. */
     val photo: Boolean = true,
 ) {

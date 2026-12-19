@@ -3,6 +3,8 @@ package com.amusic.features.player
 import kotlinx.coroutines.launch
 import com.amusic.core.design.BackgroundPhoto
 import com.amusic.core.design.CustomCovers
+import com.amusic.core.design.UiPrefs
+import com.amusic.core.theming.GlassPlayer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.AlertDialog
@@ -186,7 +188,13 @@ fun NowPlayingScreen(
         }
     }
     val backgroundPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
-        if (picked != null) scope.launch { coverFailed = !BackgroundPhoto.set(context, picked) }
+        if (picked != null) {
+            scope.launch {
+                val ok = BackgroundPhoto.set(context, picked)
+                coverFailed = !ok
+                if (ok) Toast.makeText(context, ThemingR.string.background_set, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
     val session = rememberSession(viewModel, onBack, pickFile, screens)
     if (session == null) {
@@ -217,7 +225,9 @@ fun NowPlayingScreen(
         }
         Box(frame) {
             CompositionLocalProvider(LocalAudioFeed provides viewModel.audioFeed) {
-                if (!landscape) {
+                if (!landscape && UiPrefs.glassView) {
+                    GlassPlayer(session.ui, session.position, session.actions)
+                } else if (!landscape) {
                     theme.PortraitPlayer(session.ui, session.position, session.actions)
                 } else {
                     // Nothing is drawn until the stored arrangement of this theme is known.
