@@ -43,16 +43,16 @@ class SettingsRepositoryTest {
         }
         val repository = SettingsRepository(store)
         repository.setThemeMode(ThemeMode.LIGHT)
-        repository.setThemeId(ThemeId.LIME)
+        repository.setThemeId(ThemeId.ARCH)
         repository.setOrientationMode(OrientationMode.LANDSCAPE)
-        repository.setAccent(ThemeId.LIME, AccentColor.BLUE)
-        assertEquals(AccentColor.BLUE, repository.accent(ThemeId.LIME).first())
+        repository.setAccent(ThemeId.ARCH, AccentColor.BLUE)
+        assertEquals(AccentColor.BLUE, repository.accent(ThemeId.ARCH).first())
         assertEquals(AccentColor.THEME, repository.accent(ThemeId.BOTANICAL).first())
-        assertEquals(ThemeId.LIME, repository.themeId.first())
+        assertEquals(ThemeId.ARCH, repository.themeId.first())
         assertEquals(OrientationMode.LANDSCAPE, repository.orientationMode.first())
 
         repository.resetThemeSettings()
-        assertEquals(AccentColor.THEME, repository.accent(ThemeId.LIME).first())
+        assertEquals(AccentColor.THEME, repository.accent(ThemeId.ARCH).first())
         assertEquals(ThemeId.BOTANICAL, repository.themeId.first())
         assertEquals(OrientationMode.AUTO, repository.orientationMode.first())
         assertEquals(ThemeMode.LIGHT, repository.themeMode.first())
@@ -114,16 +114,16 @@ class SettingsRepositoryTest {
             folder.root.resolve("layout.preferences_pb")
         }
         val repository = SettingsRepository(store)
-        assertEquals(null, repository.landscapeLayout(ThemeId.LIME).first())
-        repository.updateLandscapeLayout(ThemeId.LIME) { LandscapeLayout.ThreeColumns }
+        assertEquals(null, repository.landscapeLayout(ThemeId.ARCH).first())
+        repository.updateLandscapeLayout(ThemeId.ARCH) { LandscapeLayout.ThreeColumns }
         repository.updateLandscapeLayout(ThemeId.BOTANICAL) { LandscapeLayout.TwoColumns }
-        repository.updateLandscapeLayout(ThemeId.LIME) { it!!.hide(LandscapePanel.QUEUE) }
+        repository.updateLandscapeLayout(ThemeId.ARCH) { it!!.hide(LandscapePanel.QUEUE) }
         assertEquals(
             LandscapeLayout.ThreeColumns.hide(LandscapePanel.QUEUE),
-            repository.landscapeLayout(ThemeId.LIME).first(),
+            repository.landscapeLayout(ThemeId.ARCH).first(),
         )
         assertEquals(LandscapeLayout.TwoColumns, repository.landscapeLayout(ThemeId.BOTANICAL).first())
-        repository.updateLandscapeLayout(ThemeId.LIME) { null }
-        assertEquals(null, repository.landscapeLayout(ThemeId.LIME).first())
+        repository.updateLandscapeLayout(ThemeId.ARCH) { null }
+        assertEquals(null, repository.landscapeLayout(ThemeId.ARCH).first())
     }
 }

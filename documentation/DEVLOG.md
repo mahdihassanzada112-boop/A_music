@@ -201,3 +201,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.13.1 — Visualizer: two styles and cover only
 - Visualizer styles cut from 9 to Bars and Circular; drawing code of the rest deleted. The style dialog has a "Cover only" choice (visualizer off, the cover shows in the square). A stored removed style switches the visualizer off (cover only).
+
+## 0.13.2 — Lime theme removed
+- The Lime theme and its module are gone; themes are Botanical, Arch and Night Blue. A stored Lime choice falls back to Botanical (`ThemeId.fromName`).
