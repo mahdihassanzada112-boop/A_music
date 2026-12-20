@@ -204,3 +204,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.13.2 — Lime theme removed
 - The Lime theme and its module are gone; themes are Botanical, Arch and Night Blue. A stored Lime choice falls back to Botanical (`ThemeId.fromName`).
+
+## 0.13.3 — Hand-set video length
+- Video length choices got "Manual": a two-handled range slider over the whole song plus ±1 s nudges for the start and the end, with the chosen range and length shown. Shortest part 3 s (`videoClipBetween`, tested). Choosing Manual starts from the part shown before.

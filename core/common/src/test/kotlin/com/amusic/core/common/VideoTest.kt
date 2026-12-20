@@ -27,6 +27,16 @@ class VideoTest {
     }
 
     @Test
+    fun aHandPickedPartStaysInsideTheSong() {
+        assertEquals(VideoClip(10_000, 40_000), videoClipBetween(200_000, 10_000, 40_000))
+        // The end cannot come before the start plus the shortest part.
+        assertEquals(VideoClip(10_000, 13_000), videoClipBetween(200_000, 10_000, 11_000))
+        // Past the end of the song both are pulled back.
+        assertEquals(VideoClip(197_000, 200_000), videoClipBetween(200_000, 250_000, 300_000))
+        assertEquals(VideoClip(0, 2_000), videoClipBetween(2_000, 0, 9_000))
+    }
+
+    @Test
     fun focusGlidesToTheActiveLine() {
         assertEquals(-1f, lyricFocus(-1, 0), 0.001f)
         assertEquals(2f, lyricFocus(3, 0), 0.001f)

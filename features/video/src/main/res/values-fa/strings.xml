@@ -30,4 +30,6 @@
     <string name="video_remove_background">حذف عکس پس‌زمینه</string>
     <string name="video_picture_failed">این عکس خوانده نشد.</string>
     <string name="video_style_panel">نوار شیشه‌ای</string>
+    <string name="video_manual">دستی</string>
+    <string name="video_length">مدت: %1$s</string>
 </resources>

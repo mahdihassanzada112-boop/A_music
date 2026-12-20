@@ -19,6 +19,7 @@ import com.amusic.core.common.VideoFormat
 import com.amusic.core.common.VideoStyle
 import com.amusic.core.common.parseLyrics
 import com.amusic.core.common.videoClip
+import com.amusic.core.common.videoClipBetween
 import com.amusic.core.design.BackgroundPhoto
 import com.amusic.core.design.CustomCovers
 import com.amusic.core.design.loadArtwork
@@ -51,14 +52,23 @@ data class VideoOptions(
     /** null for the whole song. */
     val lengthSeconds: Int? = 30,
     val startMs: Long = 0,
+    /** Where a hand-picked part ends; used when [lengthSeconds] is [MANUAL_LENGTH]. */
+    val endMs: Long = 0,
     val lyrics: Boolean = true,
     val studio: Boolean = true,
     val style: VideoStyle = VideoStyle.PANEL,
     /** Use the background picture, when there is one. */
     val photo: Boolean = true,
 ) {
-    fun clip(durationMs: Long) = videoClip(durationMs, startMs, lengthSeconds?.let { it * 1_000L })
+    val manual get() = lengthSeconds == MANUAL_LENGTH
+
+    fun clip(durationMs: Long) =
+        if (manual) videoClipBetween(durationMs, startMs, endMs)
+        else videoClip(durationMs, startMs, lengthSeconds?.let { it * 1_000L })
 }
+
+/** Stands for "the start and end are set by hand" among the length choices. */
+const val MANUAL_LENGTH = -1
 
 sealed interface ExportState {
     data object Idle : ExportState

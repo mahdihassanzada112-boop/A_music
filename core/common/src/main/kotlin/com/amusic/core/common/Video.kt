@@ -22,6 +22,20 @@ fun videoClip(durationMs: Long, startMs: Long, lengthMs: Long?): VideoClip {
     return VideoClip(start, start + lengthMs)
 }
 
+/** The shortest part that can be picked by hand. */
+const val MIN_CLIP_MS = 3_000L
+
+/**
+ * The part from [startMs] to [endMs] picked by hand: both stay inside the song, the start comes
+ * first and the part is at least [MIN_CLIP_MS] long (or the whole song when that is shorter).
+ */
+fun videoClipBetween(durationMs: Long, startMs: Long, endMs: Long): VideoClip {
+    val duration = durationMs.coerceAtLeast(1_000)
+    val least = minOf(MIN_CLIP_MS, duration)
+    val start = startMs.coerceIn(0, duration - least)
+    return VideoClip(start, endMs.coerceIn(start + least, duration))
+}
+
 /** Where things go in the frame, in pixels. Text is centred in a column from [textX]. */
 data class VideoLayout(
     val coverX: Int,

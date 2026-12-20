@@ -61,6 +61,9 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import com.amusic.core.design.CustomCovers
 import com.amusic.core.design.BackgroundPhoto
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.amusic.core.common.VideoClip
 
 @Composable
 fun VideoScreen(onBack: () -> Unit, viewModel: VideoViewModel = hiltViewModel()) {
@@ -127,16 +130,29 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
         }
 
         Choices(
-            listOf(15, 30, 60, null),
+            listOf(15, 30, 60, null, MANUAL_LENGTH),
             options.lengthSeconds,
             !working,
             label = {
-                if (it == null) stringResource(R.string.video_whole)
-                else stringResource(R.string.video_seconds, it)
+                when (it) {
+                    null -> stringResource(R.string.video_whole)
+                    MANUAL_LENGTH -> stringResource(R.string.video_manual)
+                    else -> stringResource(R.string.video_seconds, it)
+                }
             },
-        ) { vm.change(options.copy(lengthSeconds = it)) }
+        ) {
+            // Choosing "manual" starts from the part that is shown now.
+            vm.change(
+                if (it == MANUAL_LENGTH) options.copy(lengthSeconds = it, startMs = clip.startMs, endMs = clip.endMs)
+                else options.copy(lengthSeconds = it),
+            )
+        }
 
-        if (clip.lengthMs < source.song.durationMs) {
+        if (options.manual) {
+            ManualRange(clip, source.song.durationMs, !working) { start, end ->
+                vm.change(options.copy(startMs = start, endMs = end))
+            }
+        } else if (clip.lengthMs < source.song.durationMs) {
             Column(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.video_range, time(clip.startMs), time(clip.endMs)))
                 Slider(
@@ -320,6 +336,33 @@ private fun Pictures(source: VideoSource, vm: VideoViewModel, enabled: Boolean) 
         if (failed) {
             Toast.makeText(context, R.string.video_picture_failed, Toast.LENGTH_LONG).show()
             failed = false
+        }
+    }
+}
+
+/** Start and end of the video set by hand: a two-handled slider and one-second nudges. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ManualRange(clip: VideoClip, durationMs: Long, enabled: Boolean, onChange: (Long, Long) -> Unit) {
+    val duration = durationMs.coerceAtLeast(1_000)
+    Column(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.video_range, time(clip.startMs), time(clip.endMs)))
+        Text(stringResource(R.string.video_length, time(clip.lengthMs)))
+        RangeSlider(
+            value = clip.startMs.toFloat()..clip.endMs.toFloat(),
+            onValueChange = { onChange(it.start.toLong(), it.endInclusive.toLong()) },
+            valueRange = 0f..duration.toFloat(),
+            enabled = enabled,
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row {
+                TextButton({ onChange(clip.startMs - 1_000, clip.endMs) }, enabled = enabled) { Text("\u2212 1 s") }
+                TextButton({ onChange(clip.startMs + 1_000, clip.endMs) }, enabled = enabled) { Text("+ 1 s") }
+            }
+            Row {
+                TextButton({ onChange(clip.startMs, clip.endMs - 1_000) }, enabled = enabled) { Text("\u2212 1 s") }
+                TextButton({ onChange(clip.startMs, clip.endMs + 1_000) }, enabled = enabled) { Text("+ 1 s") }
+            }
         }
     }
 }
