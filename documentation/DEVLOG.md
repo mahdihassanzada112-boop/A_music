@@ -207,3 +207,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.13.3 — Hand-set video length
 - Video length choices got "Manual": a two-handled range slider over the whole song plus ±1 s nudges for the start and the end, with the chosen range and length shown. Shortest part 3 s (`videoClipBetween`, tested). Choosing Manual starts from the part shown before.
+
+## 0.13.4 — Video screen chips wrap
+- The chip rows of the video screen (style, length, pictures) wrap onto more lines instead of squeezing the last chip ("Manual") into a thin column.

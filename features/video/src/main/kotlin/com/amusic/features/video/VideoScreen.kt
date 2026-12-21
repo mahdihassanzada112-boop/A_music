@@ -64,6 +64,8 @@ import com.amusic.core.design.BackgroundPhoto
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.amusic.core.common.VideoClip
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 
 @Composable
 fun VideoScreen(onBack: () -> Unit, viewModel: VideoViewModel = hiltViewModel()) {
@@ -199,6 +201,7 @@ private fun Preview(source: VideoSource, options: VideoOptions) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> Choices(
     all: List<T>,
@@ -206,7 +209,10 @@ private fun <T> Choices(
     enabled: Boolean,
     label: @Composable (T) -> String,
     choose: (T) -> Unit,
-) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+) = FlowRow(
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp),
+) {
     all.forEach { FilterChip(it == chosen, { choose(it) }, { Text(label(it)) }, enabled = enabled) }
 }
 
@@ -282,6 +288,7 @@ private fun Context.share(video: Uri) {
 private fun time(ms: Long) = "%d:%02d".format(ms / 60_000, ms / 1_000 % 60)
 
 /** Change the cover of this album or the background picture, here and in the player. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Pictures(source: VideoSource, vm: VideoViewModel, enabled: Boolean) {
     val context = LocalContext.current
@@ -306,7 +313,7 @@ private fun Pictures(source: VideoSource, vm: VideoViewModel, enabled: Boolean) 
         }
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (album != null) {
                 OutlinedButton({ coverPicker.launch("image/*") }, enabled = enabled) {
                     Text(stringResource(R.string.video_pick_cover))
