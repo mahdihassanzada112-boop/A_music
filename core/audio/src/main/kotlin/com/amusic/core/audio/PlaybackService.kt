@@ -12,7 +12,10 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.TeeAudioProcessor
@@ -59,7 +62,9 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true)
         val player = ExoPlayer.Builder(this, renderers())
+            .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(this, http)))
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
@@ -205,6 +210,9 @@ class PlaybackService : MediaSessionService() {
             val resolved = mediaItems.mapNotNull { item ->
                 val uri = item.requestMetadata.mediaUri
                 if (uri?.scheme == "content" && uri.authority == "media") {
+                    item.buildUpon().setUri(uri).build()
+                } else if ((uri?.scheme == "http" || uri?.scheme == "https") && controller.packageName == packageName) {
+                    // Radio, podcasts and links queued by this app itself.
                     item.buildUpon().setUri(uri).build()
                 } else {
                     null

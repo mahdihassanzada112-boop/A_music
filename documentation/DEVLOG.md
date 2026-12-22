@@ -213,3 +213,7 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.14.0 — New logo
 - Launcher icon is now an adaptive icon (with a monochrome layer for themed icons): two beamed music notes in the old amber (#FFB454) on the old dark background (#101218). Replaces the equalizer bars.
+
+## 0.14.1 — User's gold logo, and online playback fix
+- The launcher icon and the launch screen now use the supplied gold music-note logo (adaptive icon, black background; Android 12+ splash icon, older versions a centred logo on black). The amber note icon of 0.14.0 is gone.
+- Online playback fix: `PlaybackService.onAddMediaItems` dropped every item that was not a device `content://media` song, so tapping a radio station, track, episode or link queued nothing. Web addresses (http/https) queued by this app itself are now accepted. The player also follows http→https redirects, which many radio streams use.
