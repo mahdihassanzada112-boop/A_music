@@ -76,7 +76,19 @@ class OnlineViewModel @Inject constructor(
         loadRadio(RadioKind.POPULAR)
     }
 
-    fun play(tracks: List<OnlineTrack>, index: Int) = player.playOnline(tracks, index)
+    fun play(tracks: List<OnlineTrack>, index: Int) {
+        val chosen = tracks.getOrNull(index) ?: return
+        if (!isPlaylistFile(chosen.url)) {
+            player.playOnline(tracks, index)
+            return
+        }
+        // A station that points at a .pls/.m3u file: open it and play the stream inside.
+        viewModelScope.launch {
+            val stream = runCatching { withContext(Dispatchers.IO) { firstStreamUrl(Http.get(chosen.url)) } }.getOrNull()
+            val fixed = if (stream == null) chosen else onlineTrack(stream, chosen.title, chosen.artist, chosen.artworkUrl)
+            player.playOnline(listOf(fixed), 0)
+        }
+    }
 
     // ---- radio
     fun loadRadio(kind: RadioKind, query: String = "") {

@@ -22,6 +22,7 @@ dependencies {
     implementation(project(":core:storage"))
     implementation(project(":data"))
     implementation(libs.media3.exoplayer)
+    implementation(libs.media3.hls)
     api(libs.media3.session)
     implementation(libs.guava)
     implementation(libs.androidx.annotation.experimental)

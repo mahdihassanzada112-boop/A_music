@@ -217,3 +217,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 ## 0.14.1 — User's gold logo, and online playback fix
 - The launcher icon and the launch screen now use the supplied gold music-note logo (adaptive icon, black background; Android 12+ splash icon, older versions a centred logo on black). The amber note icon of 0.14.0 is gone.
 - Online playback fix: `PlaybackService.onAddMediaItems` dropped every item that was not a device `content://media` song, so tapping a radio station, track, episode or link queued nothing. Web addresses (http/https) queued by this app itself are now accepted. The player also follows http→https redirects, which many radio streams use.
+
+## 0.14.2 — Radio hardening
+- Radio still failed after 0.14.1 while podcasts played. Added HLS (.m3u8) support (`media3-exoplayer-hls`), a browser-like user agent and longer timeouts for streams (some servers refuse the default agent), and stations whose address is a .pls/.m3u file are opened and their inner stream is played.
