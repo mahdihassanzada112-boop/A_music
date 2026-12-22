@@ -210,3 +210,6 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.13.4 — Video screen chips wrap
 - The chip rows of the video screen (style, length, pictures) wrap onto more lines instead of squeezing the last chip ("Manual") into a thin column.
+
+## 0.14.0 — New logo
+- Launcher icon is now an adaptive icon (with a monochrome layer for themed icons): two beamed music notes in the old amber (#FFB454) on the old dark background (#101218). Replaces the equalizer bars.
