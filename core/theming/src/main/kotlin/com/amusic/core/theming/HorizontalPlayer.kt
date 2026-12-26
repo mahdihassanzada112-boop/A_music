@@ -68,7 +68,11 @@ fun HorizontalPlayer(ui: PlayerUi, position: Position, actions: PlayerActions) {
                 ) {
                     Left(ui, position, actions, Modifier.weight(0.42f).fillMaxHeight())
                     Box(Modifier.weight(0.58f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
-                        BigLyrics(ui, position, actions)
+                        if (ui.panel == PlayerPanel.QUEUE) {
+                            QueuePanel(ui, actions, Modifier.fillMaxSize())
+                        } else {
+                            BigLyrics(ui, position, actions)
+                        }
                     }
                 }
                 Row(Modifier.align(Alignment.TopEnd).statusBarsPadding()) {
@@ -84,15 +88,19 @@ fun HorizontalPlayer(ui: PlayerUi, position: Position, actions: PlayerActions) {
 private fun Left(ui: PlayerUi, position: Position, actions: PlayerActions, modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         // The cover takes what the title, bar and buttons leave of the height.
-        val cover = min(maxWidth * 0.75f, (maxHeight - 170.dp).coerceAtLeast(72.dp))
+        val cover = min(maxWidth * 0.75f, (maxHeight - 210.dp).coerceAtLeast(72.dp))
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Artwork(
-                ui.artworkUri,
-                Modifier.size(cover).clip(RoundedCornerShape(8.dp)).clickable(onClick = actions::changeCover),
-            )
+            if (ui.visualizer.enabled) {
+                VisualizerStage(ui, actions, Modifier.size(cover).clip(RoundedCornerShape(8.dp)).padding(4.dp))
+            } else {
+                Artwork(
+                    ui.artworkUri,
+                    Modifier.size(cover).clip(RoundedCornerShape(8.dp)).clickable(onClick = actions::changeCover),
+                )
+            }
             Text(
                 ui.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -113,6 +121,10 @@ private fun Left(ui: PlayerUi, position: Position, actions: PlayerActions, modif
                 PlayButton(ui, actions, 44.dp, Color.White, Color(0xFF15171B))
                 NextButton(actions, 28.dp)
                 RepeatButton(ui, actions, Color.White)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                QueueButton(ui, actions, Color.White)
+                VisualizerButton(ui, actions, Color.White, stageVisible = true)
             }
         }
     }
