@@ -3,6 +3,9 @@ package com.amusic.features.settings
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -25,6 +28,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +48,9 @@ import com.amusic.core.design.ScreenScaffold
 import com.amusic.core.design.UiPrefs
 import com.amusic.core.theming.LocalPlayerTheme
 import com.amusic.core.theming.R as ThemingR
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private enum class Dialog { SLEEP, PLAYBACK, LANGUAGE, ABOUT }
 
@@ -79,6 +86,40 @@ fun SettingsScreen(
     )
     val sleepName = sleep?.let { stringResource(ThemingR.string.sleep_left, it) }
         ?: stringResource(ThemingR.string.state_off)
+
+    val scope = rememberCoroutineScope()
+    val toast = { message: Int -> Toast.makeText(context, message, Toast.LENGTH_LONG).show() }
+    val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) scope.launch {
+            val text = viewModel.makeBackup()
+            val saved = text != null && withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) } != null
+                }.getOrDefault(false)
+            }
+            toast(if (saved) R.string.settings_backup_saved else R.string.settings_backup_failed)
+        }
+    }
+    val restoreBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val text = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } }.getOrNull()
+            }
+            val result = text?.let { viewModel.restoreBackup(it) }
+            if (result == null) {
+                toast(R.string.settings_backup_failed)
+            } else {
+                Toast.makeText(
+                    context,
+                    context.getString(
+                        R.string.settings_backup_restored,
+                        result.favorites, result.playlists, result.songsInPlaylists,
+                    ),
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
 
     ScreenScaffold(stringResource(R.string.settings_title)) {
         Group {
@@ -121,6 +162,14 @@ fun SettingsScreen(
                 R.drawable.ic_settings_language, stringResource(R.string.settings_language),
                 languages.firstOrNull { it.first == language }?.second.orEmpty(),
             ) { dialog = Dialog.LANGUAGE }
+        }
+        Group {
+            Item(R.drawable.ic_settings_vault, stringResource(R.string.settings_backup_save)) {
+                saveBackup.launch("a-music-backup.json")
+            }
+            Item(R.drawable.ic_settings_vault, stringResource(R.string.settings_backup_restore)) {
+                restoreBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+            }
         }
         Group {
             Item(R.drawable.ic_settings_about, stringResource(R.string.settings_about)) { dialog = Dialog.ABOUT }

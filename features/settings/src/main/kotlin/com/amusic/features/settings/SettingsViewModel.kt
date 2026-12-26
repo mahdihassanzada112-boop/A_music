@@ -7,6 +7,8 @@ import com.amusic.core.audio.SleepTimer
 import com.amusic.core.common.OrientationMode
 import com.amusic.core.common.ThemeMode
 import com.amusic.core.storage.SettingsRepository
+import com.amusic.data.BackupRepository
+import com.amusic.data.RestoreResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,6 +23,7 @@ import kotlinx.coroutines.launch
 class SettingsViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val sleepTimer: SleepTimer,
+    private val backup: BackupRepository,
 ) : ViewModel() {
     val themeMode = settings.themeMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
@@ -47,4 +50,10 @@ class SettingsViewModel @Inject constructor(
     fun setOrientation(mode: OrientationMode) {
         viewModelScope.launch { settings.setOrientationMode(mode) }
     }
+
+    /** The backup text, or null when it could not be made. */
+    suspend fun makeBackup(): String? = runCatching { backup.export() }.getOrNull()
+
+    /** What came back, or null when [text] is not a backup of this app. */
+    suspend fun restoreBackup(text: String): RestoreResult? = runCatching { backup.restore(text) }.getOrNull()
 }

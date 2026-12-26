@@ -28,6 +28,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(project(":core:audio"))
     implementation(project(":core:common"))
+    implementation(project(":data"))
     implementation(project(":core:design"))
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
@@ -35,5 +36,6 @@ dependencies {
     implementation(project(":core:storage"))
     implementation(project(":core:theming"))
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
 }

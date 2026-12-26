@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -18,6 +19,22 @@ abstract class LibraryDao {
 
     @Query("DELETE FROM favorites WHERE songId = :songId")
     abstract suspend fun removeFavorite(songId: Long)
+
+    // For backups
+    @Query("SELECT * FROM favorites")
+    abstract suspend fun allFavorites(): List<FavoriteEntity>
+
+    @Query("SELECT * FROM playlists ORDER BY createdAt")
+    abstract suspend fun allPlaylists(): List<PlaylistEntity>
+
+    @Query("SELECT * FROM playlist_songs ORDER BY playlistId, position")
+    abstract suspend fun allPlaylistSongs(): List<PlaylistSongEntity>
+
+    @Query("SELECT * FROM play_history")
+    abstract suspend fun allHistory(): List<PlayHistoryEntity>
+
+    @Upsert
+    abstract suspend fun upsertHistory(entries: List<PlayHistoryEntity>)
 
     // Vault
     @Query("SELECT songId FROM vault ORDER BY addedAt DESC")

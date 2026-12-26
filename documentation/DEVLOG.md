@@ -225,3 +225,7 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 - Glass view has five styles, chosen with chips in the ⋯ sheet (`UiPrefs.glassStyle`): Bar (as before), Centered (title and sung line over the picture), Cards (player card + lyrics card), Frame (frosted card with a cut-out showing the picture) and Card (frosted card with a rounded cover). Card styles have a volume slider.
 - New default landscape player for every theme (`HorizontalPlayer`): cover, title and controls left, big lyrics right, over a blurred, cover-coloured background. A landscape arrangement the listener made in the layout editor still wins.
 - Home: the "Home" card is replaced by a cover carousel (`HomeCarousel`) from recently played (newest songs while nothing was played), with song count, shuffle all and rescan below it. Tapping the middle card plays from it; a side card first scrolls to the middle.
+
+## 0.16.0 — Release key setup and backups
+- CI decodes the permanent keystore from secrets (when set), builds the release apk and an `.aab` bundle, prints the release certificate, and publishes both on the Releases page. See `documentation/RELEASE_KEY.md`.
+- Backup and restore (Settings): playlists, favorites and play counts are saved to / read from a JSON file picked by the listener. Songs are matched by title, artist and length (`backupKey`), then by id. Restoring only adds; play counts keep the larger value.

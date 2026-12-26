@@ -28,4 +28,9 @@
     <string name="settings_close">Close</string>
     <string name="settings_vault">Vault</string>
     <string name="settings_online_tab">Online tab</string>
+    <string name="settings_backup_save">Save a backup</string>
+    <string name="settings_backup_restore">Restore a backup</string>
+    <string name="settings_backup_saved">Backup saved: playlists, favorites and play counts.</string>
+    <string name="settings_backup_failed">That did not work. Is it a backup made by A-Music?</string>
+    <string name="settings_backup_restored">Restored: %1$d favorites, %2$d playlists, %3$d songs added to playlists.</string>
 </resources>

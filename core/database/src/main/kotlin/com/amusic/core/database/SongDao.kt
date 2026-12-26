@@ -11,6 +11,9 @@ abstract class SongDao {
     @Query("SELECT * FROM songs")
     abstract fun observeAll(): Flow<List<SongEntity>>
 
+    @Query("SELECT * FROM songs")
+    abstract suspend fun all(): List<SongEntity>
+
     @Query("SELECT id FROM songs")
     abstract suspend fun allIds(): List<Long>
 

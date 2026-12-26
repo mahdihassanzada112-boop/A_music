@@ -28,4 +28,9 @@
     <string name="settings_close">بستن</string>
     <string name="settings_vault">گاوصندوق</string>
     <string name="settings_online_tab">تب آنلاین</string>
+    <string name="settings_backup_save">ذخیرهٔ نسخهٔ پشتیبان</string>
+    <string name="settings_backup_restore">بازیابی نسخهٔ پشتیبان</string>
+    <string name="settings_backup_saved">پشتیبان ذخیره شد: پلی‌لیست‌ها، علاقه‌مندی‌ها و تعداد پخش.</string>
+    <string name="settings_backup_failed">انجام نشد. آیا این فایل پشتیبانِ A-Music است؟</string>
+    <string name="settings_backup_restored">بازیابی شد: %1$d علاقه‌مندی، %2$d پلی‌لیست، %3$d آهنگ در پلی‌لیست‌ها.</string>
 </resources>
