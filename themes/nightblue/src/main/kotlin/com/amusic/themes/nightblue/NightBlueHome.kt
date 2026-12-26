@@ -29,6 +29,7 @@ import com.amusic.core.design.Artwork
 import com.amusic.core.design.SongRow
 import com.amusic.core.design.albumArtUri
 import com.amusic.core.theming.HomeActions
+import com.amusic.core.theming.HomeCarousel
 import com.amusic.core.theming.HomeStatus
 import com.amusic.core.theming.HomeUi
 import com.amusic.core.theming.R as ThemingR
@@ -38,33 +39,7 @@ import com.amusic.core.theming.R as ThemingR
 internal fun NightBlueHome(ui: HomeUi, actions: HomeActions) {
     LazyColumn(Modifier.fillMaxSize()) {
         item {
-            Column(
-                Modifier.padding(16.dp).fillMaxWidth().clip(MaterialTheme.shapes.large)
-                    .background(MaterialTheme.colorScheme.secondaryContainer).padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(stringResource(ThemingR.string.home_title), style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    pluralStringResource(ThemingR.plurals.home_song_count, ui.songCount, ui.songCount),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                when {
-                    ui.status == HomeStatus.SCANNING -> Text(stringResource(ThemingR.string.home_scanning))
-                    ui.status == HomeStatus.FAILED -> Text(
-                        stringResource(ThemingR.string.home_scan_failed),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    ui.songCount == 0 -> Text(stringResource(ThemingR.string.home_empty))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = actions::shuffleAll, enabled = ui.songCount > 0) {
-                        Text(stringResource(ThemingR.string.home_shuffle_all))
-                    }
-                    TextButton(onClick = actions::rescan, enabled = ui.status != HomeStatus.SCANNING) {
-                        Text(stringResource(ThemingR.string.home_rescan))
-                    }
-                }
-            }
+            HomeCarousel(ui, actions)
         }
         if (ui.recentlyAdded.isNotEmpty()) {
             item { Heading(ThemingR.string.home_recently_added) }

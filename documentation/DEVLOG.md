@@ -220,3 +220,8 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 
 ## 0.14.2 — Radio hardening
 - Radio still failed after 0.14.1 while podcasts played. Added HLS (.m3u8) support (`media3-exoplayer-hls`), a browser-like user agent and longer timeouts for streams (some servers refuse the default agent), and stations whose address is a .pls/.m3u file are opened and their inner stream is played.
+
+## 0.15.0 — Glass styles, new landscape player, cover carousel on Home
+- Glass view has five styles, chosen with chips in the ⋯ sheet (`UiPrefs.glassStyle`): Bar (as before), Centered (title and sung line over the picture), Cards (player card + lyrics card), Frame (frosted card with a cut-out showing the picture) and Card (frosted card with a rounded cover). Card styles have a volume slider.
+- New default landscape player for every theme (`HorizontalPlayer`): cover, title and controls left, big lyrics right, over a blurred, cover-coloured background. A landscape arrangement the listener made in the layout editor still wins.
+- Home: the "Home" card is replaced by a cover carousel (`HomeCarousel`) from recently played (newest songs while nothing was played), with song count, shuffle all and rescan below it. Tapping the middle card plays from it; a side card first scrolls to the middle.

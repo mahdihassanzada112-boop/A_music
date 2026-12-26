@@ -119,4 +119,10 @@
     <string name="glass_lyrics">متن آهنگ</string>
     <string name="background_set">عکس پس‌زمینه گذاشته شد</string>
     <string name="style_cover">فقط کاور</string>
+    <string name="glass_style">سبک شیشه‌ای</string>
+    <string name="glass_style_bar">نوار</string>
+    <string name="glass_style_center">وسط‌چین</string>
+    <string name="glass_style_cards">کارت‌ها</string>
+    <string name="glass_style_frame">قاب</string>
+    <string name="glass_style_card">کارت</string>
 </resources>

@@ -119,4 +119,10 @@
     <string name="glass_lyrics">Lyrics</string>
     <string name="background_set">Background picture set</string>
     <string name="style_cover">Cover only</string>
+    <string name="glass_style">Glass style</string>
+    <string name="glass_style_bar">Bar</string>
+    <string name="glass_style_center">Centered</string>
+    <string name="glass_style_cards">Cards</string>
+    <string name="glass_style_frame">Frame</string>
+    <string name="glass_style_card">Card</string>
 </resources>

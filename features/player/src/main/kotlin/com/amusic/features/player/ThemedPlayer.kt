@@ -5,6 +5,7 @@ import com.amusic.core.design.BackgroundPhoto
 import com.amusic.core.design.CustomCovers
 import com.amusic.core.design.UiPrefs
 import com.amusic.core.theming.GlassPlayer
+import com.amusic.core.theming.HorizontalPlayer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.AlertDialog
@@ -234,7 +235,7 @@ fun NowPlayingScreen(
                     arrangement?.takeIf { it.theme == theme.id }?.let { saved ->
                         val layout = saved.layout
                         if (layout == null) {
-                            theme.LandscapePlayer(session.ui, session.position, session.actions)
+                            HorizontalPlayer(session.ui, session.position, session.actions)
                         } else {
                             CustomLandscape(layout, session.ui, session.position, session.actions)
                         }

@@ -30,13 +30,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amusic.core.design.GlassStyle
 import com.amusic.core.design.UiPrefs
 
 /**
  * One "more" button for the player's top bar. Everything that is not needed every moment
  * (speed, sleep timer, equalizer, background studio, video, orientation) is in its sheet.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
     var open by remember { mutableStateOf(false) }
@@ -75,6 +76,25 @@ fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
                         UiPrefs.glassView,
                         { UiPrefs.setGlassView(context, it) },
                     )
+                }
+                if (UiPrefs.glassView) {
+                    Text(stringResource(R.string.glass_style))
+                    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val styles = listOf(
+                            GlassStyle.BAR to R.string.glass_style_bar,
+                            GlassStyle.CENTER to R.string.glass_style_center,
+                            GlassStyle.CARDS to R.string.glass_style_cards,
+                            GlassStyle.FRAME to R.string.glass_style_frame,
+                            GlassStyle.CARD to R.string.glass_style_card,
+                        )
+                        styles.forEach { (style, label) ->
+                            androidx.compose.material3.FilterChip(
+                                selected = UiPrefs.glassStyle == style,
+                                onClick = { UiPrefs.setGlassStyle(context, style) },
+                                label = { Text(stringResource(label)) },
+                            )
+                        }
+                    }
                 }
                 OrientationControls(ui, actions, isLandscape)
             }
