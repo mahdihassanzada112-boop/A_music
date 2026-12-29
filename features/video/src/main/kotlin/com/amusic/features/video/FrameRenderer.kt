@@ -494,7 +494,8 @@ class FrameRenderer(
     private fun drawGlass(positionMs: Long) {
         if (sharpPaint != null) {
             canvas.drawRect(0f, 0f, width, height, sharpPaint)
-            canvas.drawRect(0f, 0f, width, height, Paint().apply { color = if (style == VideoStyle.CENTER) 0x55000000 else 0x1F000000 })
+            val veil = if (this.style == VideoStyle.CENTER) 0x55000000 else 0x1F000000
+            canvas.drawRect(0f, 0f, width, height, Paint().apply { color = veil })
         } else canvas.drawRect(0f, 0f, width, height, plain)
         val side = 60f
         when (style) {
