@@ -114,8 +114,7 @@ fun GlassPlayer(ui: PlayerUi, position: Position, actions: PlayerActions) {
                     GlassStyle.BAR -> GlassBar(ui, position, actions, pics)
                     GlassStyle.CENTER -> GlassCenter(ui, position, actions, pics)
                     GlassStyle.CARDS -> GlassCards(ui, position, actions, pics)
-                    GlassStyle.FRAME -> GlassFrosted(ui, position, actions, pics, origin, size, window = true)
-                    GlassStyle.CARD -> GlassFrosted(ui, position, actions, pics, origin, size, window = false)
+                    GlassStyle.CARD -> GlassFrosted(ui, position, actions, pics)
                 }
                 Row(Modifier.align(Alignment.TopEnd).statusBarsPadding()) {
                     MoreButton(ui, actions, isLandscape = false)

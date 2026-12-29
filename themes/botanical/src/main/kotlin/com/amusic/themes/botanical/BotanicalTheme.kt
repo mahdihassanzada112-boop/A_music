@@ -60,19 +60,20 @@ object BotanicalTheme : PlayerTheme {
     )
 
     private val light = lightColorScheme(
-        primary = Color(0xFF8E4A3C),
+        primary = Color(0xFF9A4B3C),
         onPrimary = Color(0xFFFFFFFF),
-        secondaryContainer = Color(0xFFF2D6CD),
+        secondaryContainer = Color(0xFFF6DDD4),
         onSecondaryContainer = Color(0xFF3B1A12),
-        background = Color(0xFFEDE9E3),
-        onBackground = Color(0xFF25272C),
-        surface = Color(0xFFEDE9E3),
-        onSurface = Color(0xFF25272C),
-        surfaceVariant = Color(0xFFDBD5CC),
-        onSurfaceVariant = Color(0xFF4F525A),
-        surfaceContainer = Color(0xFFE5E0D8),
-        surfaceContainerHigh = Color(0xFFDED8CF),
-        surfaceContainerHighest = Color(0xFFD6CFC5),
+        background = Color(0xFFF8F4EF),
+        onBackground = Color(0xFF2A2523),
+        surface = Color(0xFFF8F4EF),
+        onSurface = Color(0xFF2A2523),
+        surfaceVariant = Color(0xFFEADFD8),
+        onSurfaceVariant = Color(0xFF5C534F),
+        outline = Color(0xFF8C807A),
+        surfaceContainer = Color(0xFFF1EAE4),
+        surfaceContainerHigh = Color(0xFFEBE2DB),
+        surfaceContainerHighest = Color(0xFFE4D9D1),
     )
 
     override fun colors(dark: Boolean) = if (dark) this.dark else light

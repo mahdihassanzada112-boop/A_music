@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.amusic.core.common.OrientationMode
 import com.amusic.core.common.ThemeMode
 import com.amusic.core.design.ScreenScaffold
 import com.amusic.core.design.UiPrefs
@@ -52,7 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class Dialog { SLEEP, PLAYBACK, LANGUAGE, ABOUT }
+private enum class Dialog { SLEEP, LANGUAGE, ABOUT }
 
 /** Rounded groups of rows: an icon, a name, the current value and an arrow. */
 @Composable
@@ -65,7 +64,6 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val mode by viewModel.themeMode.collectAsStateWithLifecycle()
-    val orientation by viewModel.orientation.collectAsStateWithLifecycle()
     val sleep by viewModel.sleepMinutesLeft.collectAsStateWithLifecycle()
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
     val context = LocalContext.current
@@ -128,10 +126,6 @@ fun SettingsScreen(
                 "${stringResource(LocalPlayerTheme.current.name)} / $modeName", onOpenThemes,
             )
             Item(R.drawable.ic_settings_studio, stringResource(ThemingR.string.player_studio), onClick = onOpenStudio)
-            Item(
-                R.drawable.ic_settings_layout, stringResource(ThemingR.string.layout_customize),
-                onClick = onOpenLayoutEditor,
-            )
             Item(R.drawable.ic_settings_vault, stringResource(R.string.settings_vault), onClick = onOpenVault)
             Item(
                 R.drawable.ic_settings_playback, stringResource(R.string.settings_online_tab),
@@ -146,9 +140,6 @@ fun SettingsScreen(
                 R.drawable.ic_settings_equalizer, stringResource(ThemingR.string.player_equalizer),
                 onClick = onOpenEqualizer,
             )
-            Item(R.drawable.ic_settings_playback, stringResource(R.string.settings_playback)) {
-                dialog = Dialog.PLAYBACK
-            }
             Item(R.drawable.ic_settings_keep_playing, stringResource(R.string.settings_keep_playing)) {
                 context.openSystem(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             }
@@ -186,18 +177,6 @@ fun SettingsScreen(
                 // A running timer counts down, so no choice stays marked.
                 selected = if (sleep == null) null else -1,
                 onSelect = { viewModel.setSleepTimer(it); close() },
-            )
-        }
-        Dialog.PLAYBACK -> Popup(close) {
-            ChoiceGroup(
-                title = stringResource(R.string.settings_orientation),
-                options = listOf(
-                    OrientationMode.AUTO to stringResource(ThemingR.string.orientation_auto),
-                    OrientationMode.PORTRAIT to stringResource(ThemingR.string.orientation_portrait),
-                    OrientationMode.LANDSCAPE to stringResource(ThemingR.string.orientation_landscape),
-                ),
-                selected = orientation,
-                onSelect = { viewModel.setOrientation(it); close() },
             )
         }
         Dialog.LANGUAGE -> Popup(close) {

@@ -41,10 +41,6 @@ import com.amusic.core.theming.R as ThemingR
 internal fun BotanicalHome(ui: HomeUi, actions: HomeActions) {
     LazyColumn(Modifier.fillMaxSize()) {
         item {
-            Flowers(
-                Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp).fillMaxWidth().height(150.dp)
-                    .clip(MaterialTheme.shapes.large).background(Color(0xFFF6F3DC)),
-            )
             HomeCarousel(ui, actions)
         }
         if (ui.recentlyAdded.isNotEmpty()) {

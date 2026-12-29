@@ -64,7 +64,12 @@ fun videoLayout(format: VideoFormat, lyrics: Boolean): VideoLayout = when (forma
  * How the lyrics video looks. [CLASSIC] is the original centred layout; [PANEL] is a frosted
  * bar over a full picture and only exists upright (other shapes use [GLASS]).
  */
-enum class VideoStyle { PANEL, GLASS, CLEAN, MINIMAL, CLASSIC }
+enum class VideoStyle {
+    PANEL, CENTER, CARDS, CARD, GLASS, CLEAN, MINIMAL, CLASSIC;
+
+    /** The glass looks made for an upright video; other shapes use [GLASS]. */
+    val uprightOnly get() = this == PANEL || this == CENTER || this == CARDS || this == CARD
+}
 
 private const val SCROLL_MS = 450f
 

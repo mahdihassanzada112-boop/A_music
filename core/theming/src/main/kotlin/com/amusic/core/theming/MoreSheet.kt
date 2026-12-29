@@ -84,7 +84,6 @@ fun MoreButton(ui: PlayerUi, actions: PlayerActions, isLandscape: Boolean) {
                             GlassStyle.BAR to R.string.glass_style_bar,
                             GlassStyle.CENTER to R.string.glass_style_center,
                             GlassStyle.CARDS to R.string.glass_style_cards,
-                            GlassStyle.FRAME to R.string.glass_style_frame,
                             GlassStyle.CARD to R.string.glass_style_card,
                         )
                         styles.forEach { (style, label) ->

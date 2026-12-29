@@ -32,4 +32,7 @@
     <string name="video_style_panel">Glass bar</string>
     <string name="video_manual">Manual</string>
     <string name="video_length">Length: %1$s</string>
+    <string name="video_style_center">Glass centered</string>
+    <string name="video_style_cards">Glass cards</string>
+    <string name="video_style_card">Glass card</string>
 </resources>

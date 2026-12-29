@@ -40,11 +40,14 @@ class FrameRenderer(
     private val songDurationMs: Long = 0,
 ) {
     /** The glass bar only exists upright; other shapes get the glass look. */
-    private val style = if (style == VideoStyle.PANEL && format != VideoFormat.PORTRAIT) VideoStyle.GLASS else style
+    private val style = if (style.uprightOnly && format != VideoFormat.PORTRAIT) VideoStyle.GLASS else style
     private val panel = this.style == VideoStyle.PANEL
 
+    /** The other upright glass looks, drawn by [drawGlass]. */
+    private val glass = this.style == VideoStyle.CENTER || this.style == VideoStyle.CARDS || this.style == VideoStyle.CARD
+
     /** The new styles need timed lyrics, except the bar, which then simply has no lyrics part. */
-    private val styled = this.style != VideoStyle.CLASSIC && (lyrics != null || panel)
+    private val styled = this.style != VideoStyle.CLASSIC && (lyrics != null || panel || glass)
 
     private val layout = videoLayout(format, lyrics != null)
     private val frame = Bitmap.createBitmap(format.width, format.height, Bitmap.Config.ARGB_8888)
@@ -102,6 +105,10 @@ class FrameRenderer(
     fun render(positionMs: Long, seconds: Float): Bitmap {
         if (panel) {
             drawPanel(positionMs)
+            return frame
+        }
+        if (glass) {
+            drawGlass(positionMs)
             return frame
         }
         if (photoPaint != null) {
@@ -415,6 +422,147 @@ class FrameRenderer(
             val heading = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 32f; isFakeBoldText = true }
             canvas.drawText("Lyrics", margin, regionTop - 20f, heading)
             drawStyledLyrics(positionMs)
+        }
+    }
+
+    /** The cover filling [rect], cropped to fit. */
+    private fun coverFill(rect: RectF): Paint {
+        val source = cover?.copy(Bitmap.Config.ARGB_8888, false)
+            ?: return Paint(Paint.ANTI_ALIAS_FLAG).apply { color = blend(accent, Color.BLACK, 0.5f) }
+        val scale = maxOf(rect.width() / source.width, rect.height() / source.height)
+        return Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                setLocalMatrix(
+                    Matrix().apply {
+                        setScale(scale, scale)
+                        postTranslate(
+                            rect.left - (source.width * scale - rect.width()) / 2,
+                            rect.top - (source.height * scale - rect.height()) / 2,
+                        )
+                    },
+                )
+            }
+        }
+    }
+
+    /** A card of frosted glass: the blurred picture, a light veil and a thin edge. */
+    private fun drawGlassCard(rect: RectF, radius: Float) {
+        val path = android.graphics.Path().apply { addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW) }
+        canvas.save()
+        canvas.clipPath(path)
+        if (blurPaint != null) canvas.drawRect(rect, blurPaint)
+        canvas.drawRect(rect, Paint().apply { color = 0x33000000 })
+        canvas.restore()
+        canvas.drawPath(
+            path,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = 0x48FFFFFF },
+        )
+    }
+
+    private fun drawLine(left: Float, right: Float, y: Float, positionMs: Long) {
+        val total = songDurationMs.coerceAtLeast(1)
+        val done = (positionMs.toFloat() / total).coerceIn(0f, 1f)
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND; strokeWidth = 5f; color = 0x66FFFFFF }
+        canvas.drawLine(left, y, right, y, line)
+        line.color = Color.WHITE
+        canvas.drawLine(left, y, left + (right - left) * done, y, line)
+        canvas.drawCircle(left + (right - left) * done, y, 9f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+        val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 20f }
+        canvas.drawText(clock(positionMs), left, y + 32f, small)
+        small.textAlign = Paint.Align.RIGHT
+        canvas.drawText("-" + clock((total - positionMs).coerceAtLeast(0)), right, y + 32f, small)
+    }
+
+    /** The line before, the one being sung and the one after, from [x] and [top]; returns the end. */
+    private fun drawThreeLines(x: Float, top: Float, wide: Int, positionMs: Long, size: Float): Float {
+        val parsed = lyrics ?: return top
+        val active = parsed.activeIndex(positionMs, lyricsOffsetMs)
+        var y = top
+        for (index in active - 1..active + 1) {
+            val text = parsed.lines.getOrNull(index)?.text.orEmpty()
+            if (text.isEmpty()) { y += size; continue }
+            val current = index == active
+            val layoutLine = styledText(text, if (current) size else size * 0.78f, current, 2, wide)
+            if (!current) layoutLine.paint.alpha = 140
+            canvas.save(); canvas.translate(x, y); layoutLine.draw(canvas); canvas.restore()
+            y += layoutLine.height + 14f
+        }
+        return y
+    }
+
+    /** Centred, cards and card: over the sharp picture, as the glass views of the player. */
+    private fun drawGlass(positionMs: Long) {
+        if (sharpPaint != null) {
+            canvas.drawRect(0f, 0f, width, height, sharpPaint)
+            canvas.drawRect(0f, 0f, width, height, Paint().apply { color = if (style == VideoStyle.CENTER) 0x55000000 else 0x1F000000 })
+        } else canvas.drawRect(0f, 0f, width, height, plain)
+        val side = 60f
+        when (style) {
+            VideoStyle.CENTER -> {
+                val wide = (width - 2 * side).toInt()
+                val centred = { value: String, size: Float, bold: Boolean ->
+                    StaticLayout.Builder.obtain(
+                        value, 0, value.length,
+                        TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = size; isFakeBoldText = bold },
+                        wide,
+                    ).setAlignment(Layout.Alignment.ALIGN_CENTER).setMaxLines(2).setEllipsize(TextUtils.TruncateAt.END).build()
+                }
+                val name = centred(title, 46f, true)
+                val by = centred(artist, 30f, false).also { it.paint.alpha = 210 }
+                var y = 470f
+                canvas.save(); canvas.translate(side, y); name.draw(canvas); canvas.restore()
+                y += name.height + 10f
+                canvas.save(); canvas.translate(side, y); by.draw(canvas); canvas.restore()
+                y += by.height + 50f
+                drawLine(side, width - side, y, positionMs)
+                drawControls(width / 2, y + 120f)
+                val sung = lyrics?.let { parsed ->
+                    parsed.lines.getOrNull(parsed.activeIndex(positionMs, lyricsOffsetMs))?.text
+                }.orEmpty()
+                if (sung.isNotEmpty()) {
+                    val line = centred(sung, 38f, true)
+                    canvas.save(); canvas.translate(side, 1040f); line.draw(canvas); canvas.restore()
+                }
+            }
+            VideoStyle.CARD -> {
+                val card = RectF(side, 250f, width - side, 1060f)
+                drawGlassCard(card, 56f)
+                val pad = 30f
+                val art = RectF(card.left + pad, card.top + pad, card.right - pad, card.top + pad + (card.width() - 2 * pad))
+                canvas.drawRoundRect(art, 36f, 36f, coverFill(art))
+                val inner = (card.width() - 2 * pad).toInt()
+                var y = art.bottom + 26f
+                val name = styledText(title, 36f, true, 1, inner)
+                canvas.save(); canvas.translate(card.left + pad, y); name.draw(canvas); canvas.restore()
+                y += name.height + 2f
+                val by = styledText(artist, 26f, false, 1, inner).also { it.paint.alpha = 200 }
+                canvas.save(); canvas.translate(card.left + pad, y); by.draw(canvas); canvas.restore()
+                y += by.height + 40f
+                drawLine(card.left + pad, card.right - pad, y, positionMs)
+                drawControls(width / 2, y + 100f)
+            }
+            else -> { // CARDS
+                val card = RectF(side, 110f, width - side, 780f)
+                drawGlassCard(card, 52f)
+                val pad = 28f
+                val art = RectF(card.left + pad, card.top + pad, card.right - pad, card.top + pad + 330f)
+                canvas.drawRoundRect(art, 30f, 30f, coverFill(art))
+                val inner = (card.width() - 2 * pad).toInt()
+                var y = art.bottom + 20f
+                val name = styledText(title, 34f, true, 1, inner)
+                canvas.save(); canvas.translate(card.left + pad, y); name.draw(canvas); canvas.restore()
+                y += name.height + 2f
+                val by = styledText(artist, 25f, false, 1, inner).also { it.paint.alpha = 200 }
+                canvas.save(); canvas.translate(card.left + pad, y); by.draw(canvas); canvas.restore()
+                y += by.height + 36f
+                drawLine(card.left + pad, card.right - pad, y, positionMs)
+                drawControls(width / 2, y + 96f)
+                val lyricsCard = RectF(side, 810f, width - side, 1170f)
+                drawGlassCard(lyricsCard, 44f)
+                val heading = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 28f; isFakeBoldText = true }
+                canvas.drawText("LYRICS", lyricsCard.left + pad, lyricsCard.top + 56f, heading)
+                drawThreeLines(lyricsCard.left + pad, lyricsCard.top + 84f, inner, positionMs, 32f)
+            }
         }
     }
 

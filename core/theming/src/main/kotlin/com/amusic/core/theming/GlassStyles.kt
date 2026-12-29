@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.amusic.core.design.Artwork
 import kotlin.math.roundToInt
@@ -172,7 +174,9 @@ internal fun GlassCenter(ui: PlayerUi, position: Position, actions: PlayerAction
 /** Two frosted cards over a blurred picture: the player, and below it the lyrics. */
 @Composable
 internal fun GlassCards(ui: PlayerUi, position: Position, actions: PlayerActions, pics: GlassPictures) {
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // What the title, bar, buttons, lyrics card and margins need; the cover gets the rest.
+        val coverHeight = (maxHeight - 500.dp).coerceIn(90.dp, 300.dp)
         pics.blurred?.let {
             Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.25f)))
@@ -191,7 +195,7 @@ internal fun GlassCards(ui: PlayerUi, position: Position, actions: PlayerActions
             ) {
                 Artwork(
                     ui.artworkUri,
-                    Modifier.fillMaxWidth().aspectRatio(1.15f).clip(RoundedCornerShape(20.dp))
+                    Modifier.fillMaxWidth().height(coverHeight).clip(RoundedCornerShape(20.dp))
                         .clickable(onClick = actions::changeCover),
                 )
                 Spacer(Modifier.height(10.dp))
@@ -214,57 +218,45 @@ internal fun GlassCards(ui: PlayerUi, position: Position, actions: PlayerActions
     }
 }
 
-/**
- * One frosted card in the middle. With [window] the card has a cut-out in which the sharp
- * picture shows through; without, the cover sits in it as a rounded square.
- */
+/** One frosted card in the middle: a rounded cover, title, bar, buttons and the phone volume. */
 @Composable
-internal fun GlassFrosted(
-    ui: PlayerUi,
-    position: Position,
-    actions: PlayerActions,
-    pics: GlassPictures,
-    origin: Offset,
-    size: DpSize,
-    window: Boolean,
-) {
-    Box(Modifier.fillMaxSize()) {
-        val behind = if (window) pics.sharp else pics.blurred
-        behind?.let {
+internal fun GlassFrosted(ui: PlayerUi, position: Position, actions: PlayerActions, pics: GlassPictures) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        pics.blurred?.let {
             Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = if (window) 0.08f else 0.18f)))
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)))
         }
+        // The cover takes what the card's other rows and the margins leave of the height.
+        val cover = min(maxWidth - 80.dp, (maxHeight - 400.dp).coerceIn(90.dp, 420.dp))
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
                 .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(40.dp))
             val shape = RoundedCornerShape(34.dp)
-            val frost: @Composable () -> Unit = { Box(Modifier.fillMaxSize().background(Color(0xFF5A5650).copy(alpha = 0.55f))) }
-            Box(Modifier.widthIn(max = 420.dp).fillMaxWidth().clip(shape).border(1.dp, Color.White.copy(alpha = 0.25f), shape)) {
-                pics.blurred?.let { Backdrop(it, origin, size, Modifier.matchParentSize(), frost) }
-                    ?: Box(Modifier.matchParentSize().background(Color(0xFF5A5650)))
-                Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                    val inner = RoundedCornerShape(24.dp)
-                    val cover = Modifier.fillMaxWidth().aspectRatio(1f).clip(inner)
-                    val sharp = pics.sharp
-                    if (window && sharp != null) {
-                        Backdrop(sharp, origin, size, cover)
-                    } else {
-                        Artwork(ui.artworkUri, cover.clickable(onClick = actions::changeCover))
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        ui.title, fontSize = 24.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        fontFamily = if (window) FontFamily.Serif else FontFamily.Default,
-                        fontWeight = if (window) FontWeight.Normal else FontWeight.Bold,
-                    )
-                    Text(ui.artist, fontSize = 15.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    SeekBar(ui, position, actions, Color.White, Color.White.copy(alpha = 0.3f), Modifier.fillMaxWidth())
-                    Transport(ui, actions, big = false)
-                    VolumeBar(Modifier.fillMaxWidth())
-                }
+            Column(
+                Modifier.widthIn(max = 420.dp).fillMaxWidth().clip(shape)
+                    .background(Color(0xFF5A5650).copy(alpha = 0.5f))
+                    .border(1.dp, Color.White.copy(alpha = 0.25f), shape).padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Artwork(
+                    ui.artworkUri,
+                    Modifier.size(cover).clip(RoundedCornerShape(24.dp)).clickable(onClick = actions::changeCover),
+                )
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    ui.title, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    ui.artist, fontSize = 15.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
+                )
+                SeekBar(ui, position, actions, Color.White, Color.White.copy(alpha = 0.3f), Modifier.fillMaxWidth())
+                Transport(ui, actions, big = false)
+                VolumeBar(Modifier.fillMaxWidth())
             }
         }
     }

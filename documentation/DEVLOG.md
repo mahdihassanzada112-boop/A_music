@@ -229,3 +229,10 @@ Device check (reported by the owner, 2026-11-28): Phase 6 approved.
 ## 0.16.0 — Release key setup and backups
 - CI decodes the permanent keystore from secrets (when set), builds the release apk and an `.aab` bundle, prints the release certificate, and publishes both on the Releases page. See `documentation/RELEASE_KEY.md`.
 - Backup and restore (Settings): playlists, favorites and play counts are saved to / read from a JSON file picked by the listener. Songs are matched by title, artist and length (`backupKey`), then by id. Restoring only adds; play counts keep the larger value.
+
+## 0.17.0 — Cleanup and video glass styles
+- Glass view: the Frame style is gone (a stored Frame choice falls back to Bar); Cards and Card now size their cover to the screen height.
+- Landscape player now follows the classic 16:9 video: cover with bar and buttons left; title, artist and the line before / being sung / after on the right.
+- Video creator: length is always by hand (default first 30 s) and the length chips are gone; three new upright glass styles (centered, cards, card) next to the glass bar. Other shapes use Glass.
+- Removed: the lyrics highlight-style entries and the video entries in the lyrics panel, the banners on top of Home (all themes), "Playback settings" (orientation) and "Customize layout" in Settings.
+- Light mode colours of Botanical and Arch reworked (lighter surfaces, clearer text, outline colour); the Arch progress arch now hugs the cover (3 dp gap).

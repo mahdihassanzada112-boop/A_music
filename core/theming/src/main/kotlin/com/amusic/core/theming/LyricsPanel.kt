@@ -92,9 +92,6 @@ fun LyricsPanel(
                 TextButton(onClick = actions::importLyrics) {
                     Text(stringResource(R.string.lyrics_import), color = LocalContentColor.current)
                 }
-                TextButton(onClick = actions::openVideoCreator) {
-                    Text(stringResource(R.string.player_video), color = LocalContentColor.current)
-                }
                 TextButton(onClick = actions::editLyrics) {
                     Text(stringResource(R.string.lyrics_write), color = LocalContentColor.current)
                 }
@@ -108,9 +105,8 @@ fun LyricsPanel(
 
 @Composable
 private fun LyricsText(lyrics: LyricsUi, position: Position, actions: PlayerActions, modifier: Modifier) {
-    val style = LyricsStyleStore.current()
-    // Without timing the lines cannot be followed, so every style falls back to the plain one.
-    val shown = if (lyrics.parsed.synced) style else LyricsStyle.CLASSIC
+    // Without timing the lines cannot be followed, so they fall back to the plain style.
+    val shown = if (lyrics.parsed.synced) LyricsStyle.BOLD else LyricsStyle.CLASSIC
     Box(modifier) {
         if (shown == LyricsStyle.GLOW) GlowBackground(Modifier.fillMaxSize())
         LyricsList(lyrics, position, actions, shown)
@@ -325,18 +321,8 @@ private fun LyricsTools(lyrics: LyricsUi, actions: PlayerActions, clean: Boolean
                     text = { Text(stringResource(label)) },
                     onClick = { open = false; action() },
                 )
-                item(R.string.player_video, actions::openVideoCreator)
                 if (onToggleClean != null) {
                     item(if (clean) R.string.lyrics_show_controls else R.string.lyrics_hide_controls, onToggleClean)
-                }
-                if (lyrics.parsed.synced) {
-                    val chosen = LyricsStyleStore.current()
-                    LyricsStyle.entries.forEach { style ->
-                        DropdownMenuItem(
-                            text = { Text((if (style == chosen) "✓ " else "") + stringResource(style.label)) },
-                            onClick = { open = false; LyricsStyleStore.choose(style) },
-                        )
-                    }
                 }
                 item(R.string.lyrics_find_online, actions::findLyricsOnline)
                 item(R.string.lyrics_edit, actions::editLyrics)

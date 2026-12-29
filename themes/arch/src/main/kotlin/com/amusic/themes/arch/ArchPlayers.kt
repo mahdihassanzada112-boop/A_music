@@ -228,8 +228,8 @@ private fun Stage(ui: PlayerUi, position: Position, actions: PlayerActions, size
         val track = MaterialTheme.colorScheme.surfaceVariant
         Box(
             Modifier.drawBehind {
-                val stroke = 5.dp.toPx()
-                val gap = 9.dp.toPx()
+                val stroke = 4.dp.toPx()
+                val gap = 3.dp.toPx()
                 val radius = this.size.width / 2 + gap
                 val top = this.size.height - this.size.width / 2 - gap
                 val corner = Offset(-gap, top)

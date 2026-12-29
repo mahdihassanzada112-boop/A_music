@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /** How the glass player looks: the tall bar, or one of the card layouts. */
-enum class GlassStyle { BAR, CENTER, CARDS, FRAME, CARD }
+enum class GlassStyle { BAR, CENTER, CARDS, CARD }
 
 /** Small interface choices that need no database: what the navigation bar shows. */
 object UiPrefs {

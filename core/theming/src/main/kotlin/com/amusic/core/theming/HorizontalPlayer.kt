@@ -11,13 +11,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -88,7 +86,7 @@ fun HorizontalPlayer(ui: PlayerUi, position: Position, actions: PlayerActions) {
 private fun Left(ui: PlayerUi, position: Position, actions: PlayerActions, modifier: Modifier) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         // The cover takes what the title, bar and buttons leave of the height.
-        val cover = min(maxWidth * 0.75f, (maxHeight - 210.dp).coerceAtLeast(72.dp))
+        val cover = min(maxWidth * 0.75f, (maxHeight - 170.dp).coerceAtLeast(72.dp))
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -101,15 +99,7 @@ private fun Left(ui: PlayerUi, position: Position, actions: PlayerActions, modif
                     Modifier.size(cover).clip(RoundedCornerShape(8.dp)).clickable(onClick = actions::changeCover),
                 )
             }
-            Text(
-                ui.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-            )
-            Text(
-                "${ui.artist}${if (ui.album.isNotBlank()) " — " + ui.album else ""}",
-                fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                color = Color.White.copy(alpha = 0.75f), modifier = Modifier.fillMaxWidth(),
-            )
+            Spacer(Modifier.height(10.dp))
             SeekBar(ui, position, actions, Color.White, Color.White.copy(alpha = 0.3f), Modifier.fillMaxWidth())
             Row(
                 Modifier.fillMaxWidth(),
@@ -130,37 +120,43 @@ private fun Left(ui: PlayerUi, position: Position, actions: PlayerActions, modif
     }
 }
 
-/** The lyrics in large type: the line being sung is bright, the others fade. */
+/**
+ * Like the classic 16:9 video: the title and artist, then the line being sung big and bright
+ * with the one before and after it faded.
+ */
 @Composable
 private fun BigLyrics(ui: PlayerUi, position: Position, actions: PlayerActions) {
     val lyrics = ui.lyrics
-    if (lyrics == null) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.lyrics_none), fontSize = 16.sp, textAlign = TextAlign.Center)
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(ui.title, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            ui.artist, fontSize = 16.sp, color = Color.White.copy(alpha = 0.7f),
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(14.dp))
+        if (lyrics == null) {
+            Text(stringResource(R.string.lyrics_none), fontSize = 16.sp)
             TextButton(actions::findLyricsOnline) {
                 Text(stringResource(R.string.lyrics_find_online), color = Color.White)
             }
-        }
-        return
-    }
-    val lines = lyrics.parsed.lines
-    val active by remember(lyrics) {
-        derivedStateOf { lyrics.parsed.activeIndex(position.value, lyrics.offsetMs) }
-    }
-    val state = rememberLazyListState()
-    LaunchedEffect(active) {
-        if (active >= 0) state.animateScrollToItem((active - 1).coerceAtLeast(0))
-    }
-    LazyColumn(Modifier.fillMaxSize(), state, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        itemsIndexed(lines) { index, line ->
-            val current = index == active || !lyrics.parsed.synced
-            Text(
-                line.text.ifEmpty { " " },
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White.copy(alpha = if (current) 1f else 0.35f),
-                style = TextStyle(textDirection = TextDirection.Content),
-            )
+        } else {
+            val lines = lyrics.parsed.lines
+            val active by remember(lyrics) {
+                derivedStateOf { lyrics.parsed.activeIndex(position.value, lyrics.offsetMs) }
+            }
+            val shown = if (lyrics.parsed.synced) (active - 1)..(active + 1) else 0..2
+            for (index in shown) {
+                val line = lines.getOrNull(index)?.text.orEmpty()
+                val current = !lyrics.parsed.synced || index == active
+                Text(
+                    line.ifEmpty { " " },
+                    fontSize = if (current && lyrics.parsed.synced) 30.sp else 20.sp,
+                    fontWeight = if (current && lyrics.parsed.synced) FontWeight.Bold else FontWeight.Normal,
+                    color = Color.White.copy(alpha = if (current) 1f else 0.55f),
+                    style = TextStyle(textDirection = TextDirection.Content),
+                    maxLines = 3, overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

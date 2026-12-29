@@ -62,17 +62,18 @@ object ArchTheme : PlayerTheme {
     private val light = lightColorScheme(
         primary = Color(0xFF6D1FB0),
         onPrimary = Color(0xFFFFFFFF),
-        secondaryContainer = Color(0xFFE5D3F5),
+        secondaryContainer = Color(0xFFE9DCFA),
         onSecondaryContainer = Color(0xFF2A0A47),
-        background = Color(0xFFD3D9DF),
-        onBackground = Color(0xFF252B3B),
-        surface = Color(0xFFD3D9DF),
-        onSurface = Color(0xFF252B3B),
-        surfaceVariant = Color(0xFFBCC4CD),
-        onSurfaceVariant = Color(0xFF454D60),
-        surfaceContainer = Color(0xFFCBD2D9),
-        surfaceContainerHigh = Color(0xFFC5CCD4),
-        surfaceContainerHighest = Color(0xFFBEC6CF),
+        background = Color(0xFFF3F1FA),
+        onBackground = Color(0xFF1F1B2E),
+        surface = Color(0xFFF3F1FA),
+        onSurface = Color(0xFF1F1B2E),
+        surfaceVariant = Color(0xFFE3DEF2),
+        onSurfaceVariant = Color(0xFF4E4866),
+        outline = Color(0xFF857E9E),
+        surfaceContainer = Color(0xFFEBE7F6),
+        surfaceContainerHigh = Color(0xFFE5E0F2),
+        surfaceContainerHighest = Color(0xFFDED8EE),
     )
 
     override fun colors(dark: Boolean) = if (dark) this.dark else light

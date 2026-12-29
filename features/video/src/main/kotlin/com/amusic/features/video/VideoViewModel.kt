@@ -50,10 +50,10 @@ class VideoSource(
 data class VideoOptions(
     val format: VideoFormat = VideoFormat.PORTRAIT,
     /** null for the whole song. */
-    val lengthSeconds: Int? = 30,
+    val lengthSeconds: Int? = MANUAL_LENGTH,
     val startMs: Long = 0,
     /** Where a hand-picked part ends; used when [lengthSeconds] is [MANUAL_LENGTH]. */
-    val endMs: Long = 0,
+    val endMs: Long = 30_000,
     val lyrics: Boolean = true,
     val studio: Boolean = true,
     val style: VideoStyle = VideoStyle.PANEL,

@@ -121,6 +121,9 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
                     stringResource(
                         when (it) {
                             VideoStyle.PANEL -> R.string.video_style_panel
+                            VideoStyle.CENTER -> R.string.video_style_center
+                            VideoStyle.CARDS -> R.string.video_style_cards
+                            VideoStyle.CARD -> R.string.video_style_card
                             VideoStyle.GLASS -> R.string.video_style_glass
                             VideoStyle.CLEAN -> R.string.video_style_clean
                             VideoStyle.MINIMAL -> R.string.video_style_minimal
@@ -131,39 +134,8 @@ private fun Content(source: VideoSource, vm: VideoViewModel) {
             ) { vm.change(options.copy(style = it)) }
         }
 
-        Choices(
-            listOf(15, 30, 60, null, MANUAL_LENGTH),
-            options.lengthSeconds,
-            !working,
-            label = {
-                when (it) {
-                    null -> stringResource(R.string.video_whole)
-                    MANUAL_LENGTH -> stringResource(R.string.video_manual)
-                    else -> stringResource(R.string.video_seconds, it)
-                }
-            },
-        ) {
-            // Choosing "manual" starts from the part that is shown now.
-            vm.change(
-                if (it == MANUAL_LENGTH) options.copy(lengthSeconds = it, startMs = clip.startMs, endMs = clip.endMs)
-                else options.copy(lengthSeconds = it),
-            )
-        }
-
-        if (options.manual) {
-            ManualRange(clip, source.song.durationMs, !working) { start, end ->
-                vm.change(options.copy(startMs = start, endMs = end))
-            }
-        } else if (clip.lengthMs < source.song.durationMs) {
-            Column(Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.video_range, time(clip.startMs), time(clip.endMs)))
-                Slider(
-                    value = clip.startMs.toFloat(),
-                    onValueChange = { vm.change(options.copy(startMs = it.toLong())) },
-                    valueRange = 0f..(source.song.durationMs - clip.lengthMs).toFloat(),
-                    enabled = !working,
-                )
-            }
+        ManualRange(clip, source.song.durationMs, !working) { start, end ->
+            vm.change(options.copy(startMs = start, endMs = end))
         }
 
         Toggle(

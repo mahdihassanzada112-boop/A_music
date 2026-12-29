@@ -39,10 +39,6 @@ import com.amusic.core.theming.R as ThemingR
 internal fun ArchHome(ui: HomeUi, actions: HomeActions) {
     LazyColumn(Modifier.fillMaxSize()) {
         item {
-            Moonrise(
-                Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp).fillMaxWidth().height(150.dp)
-                    .clip(MaterialTheme.shapes.large),
-            )
             HomeCarousel(ui, actions)
         }
         if (ui.recentlyAdded.isNotEmpty()) {
